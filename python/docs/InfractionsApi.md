@@ -421,7 +421,7 @@ with payzu_pix.ApiClient(configuration) as api_client:
     api_instance = payzu_pix.InfractionsApi(api_client)
     id = 'cm3w7n2p60002q8f2h7d3z5cf' # str | ID da infração
     defense = 'defense_example' # str | Texto da defesa (máx: 1000 caracteres)
-    files = None # List[bytes] | Arquivos de evidência: até 5 arquivos, 10 MB cada e 10 MB no total. Arquivos .exe, .msi, .bat, .sh e .cmd são recusados. (optional)
+    files = None # List[bytes] | Arquivos de evidência: até 5 arquivos, 10 MB cada e 10 MB no total. Aceita .pdf, .png, .jpg, .jpeg, .webp, .txt e .csv; a extensão precisa bater com o tipo MIME e com o conteúdo do arquivo. (optional)
 
     try:
         # Criar Defesa
@@ -441,7 +441,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**| ID da infração | 
  **defense** | **str**| Texto da defesa (máx: 1000 caracteres) | 
- **files** | **List[bytes]**| Arquivos de evidência: até 5 arquivos, 10 MB cada e 10 MB no total. Arquivos .exe, .msi, .bat, .sh e .cmd são recusados. | [optional] 
+ **files** | **List[bytes]**| Arquivos de evidência: até 5 arquivos, 10 MB cada e 10 MB no total. Aceita .pdf, .png, .jpg, .jpeg, .webp, .txt e .csv; a extensão precisa bater com o tipo MIME e com o conteúdo do arquivo. | [optional] 
 
 ### Return type
 
@@ -461,7 +461,7 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **201** | Defesa criada |  -  |
-**400** | Requisição ou arquivo inválido: arquivos acima de 10 MB no total ou com extensão bloqueada |  -  |
+**400** | Requisição ou arquivo inválido: arquivos acima de 10 MB no total ou com extensão fora da lista aceita ou que não bate com o tipo MIME e o conteúdo do arquivo |  -  |
 **401** | Falha de autenticação |  -  |
 **403** | Operação não permitida |  -  |
 **404** | Infração não encontrada |  -  |

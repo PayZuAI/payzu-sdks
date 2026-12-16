@@ -1,6 +1,6 @@
 /*
  * PayZu Pix API
- * API REST para operações Pix na plataforma PayZu, depósitos, saques, transferências internas, infrações, relatórios e inspeção de callback. Todos os valores estão em BRL (reais), salvo indicação explícita. A autenticação usa um token Bearer emitido durante o onboarding.  ## SDKs oficiais  - Node.js: `npm install @payzu/pix` - Python: `pip install payzu-pix` - PHP: `composer require payzu/pix` - Ruby: `gem install payzu-pix` - Java: `br.com.payzu:payzu-pix` (Maven Central) - Go: `go get github.com/PayZuAI/payzu-sdks/go/v3`  Repo: https://github.com/PayZuAI/payzu-sdks
+ * API REST para operações Pix na plataforma PayZu, depósitos, saques, transferências internas, infrações, relatórios e inspeção de callback. Todos os valores estão em BRL (reais), salvo indicação explícita. A autenticação usa um token Bearer emitido durante o onboarding.  ## SDKs oficiais  - Node.js: `npm install @payzu/pix` - Python: `pip install payzu-pix` - PHP: `composer require payzu/pix` - Ruby: `gem install payzu-pix` - Java: `br.com.payzu:payzu-pix` (Maven Central) - Go: `go get github.com/PayZuAI/payzu-sdks/go/v4`  Repo: https://github.com/PayZuAI/payzu-sdks
  *
  * The version of the OpenAPI document: 1.8.0
  * 
@@ -184,7 +184,7 @@ public class PostPixRequest {
   }
 
   /**
-   * CPF (11 dígitos) ou CNPJ (14 dígitos) do pagador, sem pontuação e com dígitos verificadores válidos. Obrigatório a partir do valor definido na conta (PZD602).
+   * CPF (11 dígitos) ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas) do pagador, sem pontuação e com dígitos verificadores válidos. Obrigatório a partir do valor definido na conta (PZD602).
    * @return generatedDocument
    */
   @javax.annotation.Nullable
@@ -208,7 +208,7 @@ public class PostPixRequest {
   }
 
   /**
-   * Segundos até o QR Code expirar, em número inteiro.
+   * Segundos até o QR Code expirar, em número inteiro. A conta pode ter um teto; valor acima dele é reduzido ao teto, e sem expiresIn vale o padrão da conta, quando houver.
    * minimum: 60
    * maximum: 172000
    * @return expiresIn

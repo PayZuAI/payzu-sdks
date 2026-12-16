@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Amount** | Pointer to **float32** | Valor a devolver. | [optional] 
+**Amount** | Pointer to **float32** | Valor a devolver, em reais, com no máximo 2 casas decimais. | [optional] 
 **Description** | Pointer to **string** | Descrição livre da devolução. | [optional] 
 **ClientReference** | Pointer to **string** | Chave de idempotência. | [optional] 
 

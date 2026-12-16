@@ -1,7 +1,7 @@
 =begin
 #PayZu Pix API
 
-#API REST para operações Pix na plataforma PayZu, depósitos, saques, transferências internas, infrações, relatórios e inspeção de callback. Todos os valores estão em BRL (reais), salvo indicação explícita. A autenticação usa um token Bearer emitido durante o onboarding.  ## SDKs oficiais  - Node.js: `npm install @payzu/pix` - Python: `pip install payzu-pix` - PHP: `composer require payzu/pix` - Ruby: `gem install payzu-pix` - Java: `br.com.payzu:payzu-pix` (Maven Central) - Go: `go get github.com/PayZuAI/payzu-sdks/go/v3`  Repo: https://github.com/PayZuAI/payzu-sdks
+#API REST para operações Pix na plataforma PayZu, depósitos, saques, transferências internas, infrações, relatórios e inspeção de callback. Todos os valores estão em BRL (reais), salvo indicação explícita. A autenticação usa um token Bearer emitido durante o onboarding.  ## SDKs oficiais  - Node.js: `npm install @payzu/pix` - Python: `pip install payzu-pix` - PHP: `composer require payzu/pix` - Ruby: `gem install payzu-pix` - Java: `br.com.payzu:payzu-pix` (Maven Central) - Go: `go get github.com/PayZuAI/payzu-sdks/go/v4`  Repo: https://github.com/PayZuAI/payzu-sdks
 
 The version of the OpenAPI document: 1.8.0
 
@@ -122,7 +122,7 @@ module PayZuPix
         invalid_properties.push('invalid value for "cnpj", cnpj cannot be nil.')
       end
 
-      pattern = Regexp.new(/^\d{14}$/)
+      pattern = Regexp.new(/^(\d{11}|[0-9A-Z]{12}\d{2})$/)
       if @cnpj !~ pattern
         invalid_properties.push("invalid value for \"cnpj\", must conform to the pattern #{pattern}.")
       end
@@ -144,7 +144,7 @@ module PayZuPix
       warn '[DEPRECATED] the `valid?` method is obsolete'
       return false if @id.nil?
       return false if @cnpj.nil?
-      return false if @cnpj !~ Regexp.new(/^\d{14}$/)
+      return false if @cnpj !~ Regexp.new(/^(\d{11}|[0-9A-Z]{12}\d{2})$/)
       return false if @active.nil?
       return false if @created_at.nil?
       true
@@ -167,7 +167,7 @@ module PayZuPix
         fail ArgumentError, 'cnpj cannot be nil'
       end
 
-      pattern = Regexp.new(/^\d{14}$/)
+      pattern = Regexp.new(/^(\d{11}|[0-9A-Z]{12}\d{2})$/)
       if cnpj !~ pattern
         fail ArgumentError, "invalid value for \"cnpj\", must conform to the pattern #{pattern}."
       end

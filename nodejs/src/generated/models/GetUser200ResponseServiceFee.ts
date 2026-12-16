@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * PayZu Pix API
- * API REST para operações Pix na plataforma PayZu, depósitos, saques, transferências internas, infrações, relatórios e inspeção de callback. Todos os valores estão em BRL (reais), salvo indicação explícita. A autenticação usa um token Bearer emitido durante o onboarding.  ## SDKs oficiais  - Node.js: `npm install @payzu/pix` - Python: `pip install payzu-pix` - PHP: `composer require payzu/pix` - Ruby: `gem install payzu-pix` - Java: `br.com.payzu:payzu-pix` (Maven Central) - Go: `go get github.com/PayZuAI/payzu-sdks/go/v3`  Repo: https://github.com/PayZuAI/payzu-sdks
+ * API REST para operações Pix na plataforma PayZu, depósitos, saques, transferências internas, infrações, relatórios e inspeção de callback. Todos os valores estão em BRL (reais), salvo indicação explícita. A autenticação usa um token Bearer emitido durante o onboarding.  ## SDKs oficiais  - Node.js: `npm install @payzu/pix` - Python: `pip install payzu-pix` - PHP: `composer require payzu/pix` - Ruby: `gem install payzu-pix` - Java: `br.com.payzu:payzu-pix` (Maven Central) - Go: `go get github.com/PayZuAI/payzu-sdks/go/v4`  Repo: https://github.com/PayZuAI/payzu-sdks
  *
  * The version of the OpenAPI document: 1.8.0
  * 
@@ -14,7 +14,7 @@
 
 import { mapValues } from '../runtime.js';
 /**
- * Tarifas de entrada e saída da conta, em reais.
+ * Tarifas de entrada, saída e transferência interna da conta, em reais.
  * @export
  * @interface GetUser200ResponseServiceFee
  */
@@ -55,6 +55,42 @@ export interface GetUser200ResponseServiceFee {
      * @memberof GetUser200ResponseServiceFee
      */
     cashOutPercent?: number;
+    /**
+     * Piso da tarifa do pagador na transferência interna, em reais.
+     * @type {number}
+     * @memberof GetUser200ResponseServiceFee
+     */
+    internalTransferOutMinimum?: number;
+    /**
+     * Parcela fixa da tarifa do pagador na transferência interna, em reais.
+     * @type {number}
+     * @memberof GetUser200ResponseServiceFee
+     */
+    internalTransferOutFixed?: number;
+    /**
+     * Percentual da tarifa do pagador na transferência interna.
+     * @type {number}
+     * @memberof GetUser200ResponseServiceFee
+     */
+    internalTransferOutPercent?: number;
+    /**
+     * Piso da tarifa do recebedor na transferência interna, em reais.
+     * @type {number}
+     * @memberof GetUser200ResponseServiceFee
+     */
+    internalTransferInMinimum?: number;
+    /**
+     * Parcela fixa da tarifa do recebedor na transferência interna, em reais.
+     * @type {number}
+     * @memberof GetUser200ResponseServiceFee
+     */
+    internalTransferInFixed?: number;
+    /**
+     * Percentual da tarifa do recebedor na transferência interna.
+     * @type {number}
+     * @memberof GetUser200ResponseServiceFee
+     */
+    internalTransferInPercent?: number;
 }
 
 /**
@@ -80,6 +116,12 @@ export function GetUser200ResponseServiceFeeFromJSONTyped(json: any, ignoreDiscr
         'cashOutMinimum': json['cashOutMinimum'] == null ? undefined : json['cashOutMinimum'],
         'cashOutFixed': json['cashOutFixed'] == null ? undefined : json['cashOutFixed'],
         'cashOutPercent': json['cashOutPercent'] == null ? undefined : json['cashOutPercent'],
+        'internalTransferOutMinimum': json['internalTransferOutMinimum'] == null ? undefined : json['internalTransferOutMinimum'],
+        'internalTransferOutFixed': json['internalTransferOutFixed'] == null ? undefined : json['internalTransferOutFixed'],
+        'internalTransferOutPercent': json['internalTransferOutPercent'] == null ? undefined : json['internalTransferOutPercent'],
+        'internalTransferInMinimum': json['internalTransferInMinimum'] == null ? undefined : json['internalTransferInMinimum'],
+        'internalTransferInFixed': json['internalTransferInFixed'] == null ? undefined : json['internalTransferInFixed'],
+        'internalTransferInPercent': json['internalTransferInPercent'] == null ? undefined : json['internalTransferInPercent'],
     };
 }
 
@@ -100,6 +142,12 @@ export function GetUser200ResponseServiceFeeToJSONTyped(value?: GetUser200Respon
         'cashOutMinimum': value['cashOutMinimum'],
         'cashOutFixed': value['cashOutFixed'],
         'cashOutPercent': value['cashOutPercent'],
+        'internalTransferOutMinimum': value['internalTransferOutMinimum'],
+        'internalTransferOutFixed': value['internalTransferOutFixed'],
+        'internalTransferOutPercent': value['internalTransferOutPercent'],
+        'internalTransferInMinimum': value['internalTransferInMinimum'],
+        'internalTransferInFixed': value['internalTransferInFixed'],
+        'internalTransferInPercent': value['internalTransferInPercent'],
     };
 }
 

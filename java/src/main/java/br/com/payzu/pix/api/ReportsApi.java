@@ -1,6 +1,6 @@
 /*
  * PayZu Pix API
- * API REST para operações Pix na plataforma PayZu, depósitos, saques, transferências internas, infrações, relatórios e inspeção de callback. Todos os valores estão em BRL (reais), salvo indicação explícita. A autenticação usa um token Bearer emitido durante o onboarding.  ## SDKs oficiais  - Node.js: `npm install @payzu/pix` - Python: `pip install payzu-pix` - PHP: `composer require payzu/pix` - Ruby: `gem install payzu-pix` - Java: `br.com.payzu:payzu-pix` (Maven Central) - Go: `go get github.com/PayZuAI/payzu-sdks/go/v3`  Repo: https://github.com/PayZuAI/payzu-sdks
+ * API REST para operações Pix na plataforma PayZu, depósitos, saques, transferências internas, infrações, relatórios e inspeção de callback. Todos os valores estão em BRL (reais), salvo indicação explícita. A autenticação usa um token Bearer emitido durante o onboarding.  ## SDKs oficiais  - Node.js: `npm install @payzu/pix` - Python: `pip install payzu-pix` - PHP: `composer require payzu/pix` - Ruby: `gem install payzu-pix` - Java: `br.com.payzu:payzu-pix` (Maven Central) - Go: `go get github.com/PayZuAI/payzu-sdks/go/v4`  Repo: https://github.com/PayZuAI/payzu-sdks
  *
  * The version of the OpenAPI document: 1.8.0
  * 
@@ -625,7 +625,7 @@ public class ReportsApi {
    * Listar depósitos via chave Pix
    * Lista os depósitos via chave Pix: Pix que entraram na conta pela chave, sem passar por uma cobrança criada por &#x60;POST /pix&#x60;.
    * @param status Status do depósito, vários separados por vírgula.  &#x60;PENDING&#x60; &#x60;APPROVED&#x60; &#x60;REJECTED&#x60; &#x60;EXPIRED&#x60; &#x60;COMPLETED&#x60; (optional)
-   * @param document CPF ou CNPJ, apenas dígitos. (optional)
+   * @param document CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato. (optional)
    * @param name Nome do pagador ou recebedor. (optional)
    * @param endToEndId ID end-to-end do Pix. (optional)
    * @param amountMin Valor mínimo. (optional)
@@ -645,7 +645,7 @@ public class ReportsApi {
    * Listar depósitos via chave Pix
    * Lista os depósitos via chave Pix: Pix que entraram na conta pela chave, sem passar por uma cobrança criada por &#x60;POST /pix&#x60;.
    * @param status Status do depósito, vários separados por vírgula.  &#x60;PENDING&#x60; &#x60;APPROVED&#x60; &#x60;REJECTED&#x60; &#x60;EXPIRED&#x60; &#x60;COMPLETED&#x60; (optional)
-   * @param document CPF ou CNPJ, apenas dígitos. (optional)
+   * @param document CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato. (optional)
    * @param name Nome do pagador ou recebedor. (optional)
    * @param endToEndId ID end-to-end do Pix. (optional)
    * @param amountMin Valor mínimo. (optional)
@@ -667,7 +667,7 @@ public class ReportsApi {
    * Listar depósitos via chave Pix
    * Lista os depósitos via chave Pix: Pix que entraram na conta pela chave, sem passar por uma cobrança criada por &#x60;POST /pix&#x60;.
    * @param status Status do depósito, vários separados por vírgula.  &#x60;PENDING&#x60; &#x60;APPROVED&#x60; &#x60;REJECTED&#x60; &#x60;EXPIRED&#x60; &#x60;COMPLETED&#x60; (optional)
-   * @param document CPF ou CNPJ, apenas dígitos. (optional)
+   * @param document CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato. (optional)
    * @param name Nome do pagador ou recebedor. (optional)
    * @param endToEndId ID end-to-end do Pix. (optional)
    * @param amountMin Valor mínimo. (optional)
@@ -687,7 +687,7 @@ public class ReportsApi {
    * Listar depósitos via chave Pix
    * Lista os depósitos via chave Pix: Pix que entraram na conta pela chave, sem passar por uma cobrança criada por &#x60;POST /pix&#x60;.
    * @param status Status do depósito, vários separados por vírgula.  &#x60;PENDING&#x60; &#x60;APPROVED&#x60; &#x60;REJECTED&#x60; &#x60;EXPIRED&#x60; &#x60;COMPLETED&#x60; (optional)
-   * @param document CPF ou CNPJ, apenas dígitos. (optional)
+   * @param document CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato. (optional)
    * @param name Nome do pagador ou recebedor. (optional)
    * @param endToEndId ID end-to-end do Pix. (optional)
    * @param amountMin Valor mínimo. (optional)
@@ -1315,7 +1315,7 @@ public class ReportsApi {
    * @param type Tipo da transação. Aceita CSV: DEPOSIT,WITHDRAW,COMMISSION,LIQUIDATION,ADJUSTMENT. (optional)
    * @param method Trilho da transação, vários separados por vírgula.  &#x60;PIX&#x60; &#x60;INTERNAL_TRANSFER&#x60; &#x60;BANK_SLIP&#x60; &#x60;TED&#x60; (optional)
    * @param amount Filtro por valor. Mínimo 0.01. (optional)
-   * @param document CPF (11 dígitos) ou CNPJ (14 dígitos), apenas números sem formatação. (optional)
+   * @param document CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato. (optional)
    * @param name Filtro por nome. (optional)
    * @param endToEndId ID end-to-end do Pix. (optional)
    * @param sortBy Campo pelo qual ordenar (optional, default to createdAt)
@@ -1342,7 +1342,7 @@ public class ReportsApi {
    * @param type Tipo da transação. Aceita CSV: DEPOSIT,WITHDRAW,COMMISSION,LIQUIDATION,ADJUSTMENT. (optional)
    * @param method Trilho da transação, vários separados por vírgula.  &#x60;PIX&#x60; &#x60;INTERNAL_TRANSFER&#x60; &#x60;BANK_SLIP&#x60; &#x60;TED&#x60; (optional)
    * @param amount Filtro por valor. Mínimo 0.01. (optional)
-   * @param document CPF (11 dígitos) ou CNPJ (14 dígitos), apenas números sem formatação. (optional)
+   * @param document CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato. (optional)
    * @param name Filtro por nome. (optional)
    * @param endToEndId ID end-to-end do Pix. (optional)
    * @param sortBy Campo pelo qual ordenar (optional, default to createdAt)
@@ -1371,7 +1371,7 @@ public class ReportsApi {
    * @param type Tipo da transação. Aceita CSV: DEPOSIT,WITHDRAW,COMMISSION,LIQUIDATION,ADJUSTMENT. (optional)
    * @param method Trilho da transação, vários separados por vírgula.  &#x60;PIX&#x60; &#x60;INTERNAL_TRANSFER&#x60; &#x60;BANK_SLIP&#x60; &#x60;TED&#x60; (optional)
    * @param amount Filtro por valor. Mínimo 0.01. (optional)
-   * @param document CPF (11 dígitos) ou CNPJ (14 dígitos), apenas números sem formatação. (optional)
+   * @param document CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato. (optional)
    * @param name Filtro por nome. (optional)
    * @param endToEndId ID end-to-end do Pix. (optional)
    * @param sortBy Campo pelo qual ordenar (optional, default to createdAt)
@@ -1398,7 +1398,7 @@ public class ReportsApi {
    * @param type Tipo da transação. Aceita CSV: DEPOSIT,WITHDRAW,COMMISSION,LIQUIDATION,ADJUSTMENT. (optional)
    * @param method Trilho da transação, vários separados por vírgula.  &#x60;PIX&#x60; &#x60;INTERNAL_TRANSFER&#x60; &#x60;BANK_SLIP&#x60; &#x60;TED&#x60; (optional)
    * @param amount Filtro por valor. Mínimo 0.01. (optional)
-   * @param document CPF (11 dígitos) ou CNPJ (14 dígitos), apenas números sem formatação. (optional)
+   * @param document CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato. (optional)
    * @param name Filtro por nome. (optional)
    * @param endToEndId ID end-to-end do Pix. (optional)
    * @param sortBy Campo pelo qual ordenar (optional, default to createdAt)

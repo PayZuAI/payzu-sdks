@@ -174,7 +174,7 @@ Name | Type | Description  | Notes
 **401** | Falha de autenticação |  -  |
 **403** | Sem permissão para transferir |  -  |
 **409** | Conflito com o estado atual do recurso |  -  |
-**422** | Saldo insuficiente |  -  |
+**422** | Operação recusada |  -  |
 **429** | Limite de requisições excedido |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

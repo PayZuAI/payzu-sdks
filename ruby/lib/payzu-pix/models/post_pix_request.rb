@@ -1,7 +1,7 @@
 =begin
 #PayZu Pix API
 
-#API REST para operações Pix na plataforma PayZu, depósitos, saques, transferências internas, infrações, relatórios e inspeção de callback. Todos os valores estão em BRL (reais), salvo indicação explícita. A autenticação usa um token Bearer emitido durante o onboarding.  ## SDKs oficiais  - Node.js: `npm install @payzu/pix` - Python: `pip install payzu-pix` - PHP: `composer require payzu/pix` - Ruby: `gem install payzu-pix` - Java: `br.com.payzu:payzu-pix` (Maven Central) - Go: `go get github.com/PayZuAI/payzu-sdks/go/v3`  Repo: https://github.com/PayZuAI/payzu-sdks
+#API REST para operações Pix na plataforma PayZu, depósitos, saques, transferências internas, infrações, relatórios e inspeção de callback. Todos os valores estão em BRL (reais), salvo indicação explícita. A autenticação usa um token Bearer emitido durante o onboarding.  ## SDKs oficiais  - Node.js: `npm install @payzu/pix` - Python: `pip install payzu-pix` - PHP: `composer require payzu/pix` - Ruby: `gem install payzu-pix` - Java: `br.com.payzu:payzu-pix` (Maven Central) - Go: `go get github.com/PayZuAI/payzu-sdks/go/v4`  Repo: https://github.com/PayZuAI/payzu-sdks
 
 The version of the OpenAPI document: 1.8.0
 
@@ -27,10 +27,10 @@ module PayZuPix
     # E-mail usado para montar a cobrança.
     attr_accessor :generated_email
 
-    # CPF (11 dígitos) ou CNPJ (14 dígitos) do pagador, sem pontuação e com dígitos verificadores válidos. Obrigatório a partir do valor definido na conta (PZD602).
+    # CPF (11 dígitos) ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas) do pagador, sem pontuação e com dígitos verificadores válidos. Obrigatório a partir do valor definido na conta (PZD602).
     attr_accessor :generated_document
 
-    # Segundos até o QR Code expirar, em número inteiro.
+    # Segundos até o QR Code expirar, em número inteiro. A conta pode ter um teto; valor acima dele é reduzido ao teto, e sem expiresIn vale o padrão da conta, quando houver.
     attr_accessor :expires_in
 
     # Referência externa (pedido, fatura etc.). Um clientReference já usado devolve a transação criada com ele.
@@ -161,7 +161,7 @@ module PayZuPix
         invalid_properties.push("invalid value for \"generated_name\", must conform to the pattern #{pattern}.")
       end
 
-      pattern = Regexp.new(/^(\d{11}|\d{14})$/)
+      pattern = Regexp.new(/^(\d{11}|[0-9A-Z]{12}\d{2})$/)
       if !@generated_document.nil? && @generated_document !~ pattern
         invalid_properties.push("invalid value for \"generated_document\", must conform to the pattern #{pattern}.")
       end
@@ -198,7 +198,7 @@ module PayZuPix
       return false if !@callback_url.nil? && @callback_url !~ Regexp.new(/^https?:\/\//)
       return false if !@generated_name.nil? && @generated_name.to_s.length < 1
       return false if !@generated_name.nil? && @generated_name !~ Regexp.new(/^[a-zA-Z À-ÿ]+$/)
-      return false if !@generated_document.nil? && @generated_document !~ Regexp.new(/^(\d{11}|\d{14})$/)
+      return false if !@generated_document.nil? && @generated_document !~ Regexp.new(/^(\d{11}|[0-9A-Z]{12}\d{2})$/)
       return false if !@expires_in.nil? && @expires_in > 172000
       return false if !@expires_in.nil? && @expires_in < 60
       return false if !@client_reference.nil? && @client_reference.to_s.length > 64
@@ -262,7 +262,7 @@ module PayZuPix
         fail ArgumentError, 'generated_document cannot be nil'
       end
 
-      pattern = Regexp.new(/^(\d{11}|\d{14})$/)
+      pattern = Regexp.new(/^(\d{11}|[0-9A-Z]{12}\d{2})$/)
       if generated_document !~ pattern
         fail ArgumentError, "invalid value for \"generated_document\", must conform to the pattern #{pattern}."
       end

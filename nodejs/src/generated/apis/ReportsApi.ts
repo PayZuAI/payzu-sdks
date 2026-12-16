@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * PayZu Pix API
- * API REST para operações Pix na plataforma PayZu, depósitos, saques, transferências internas, infrações, relatórios e inspeção de callback. Todos os valores estão em BRL (reais), salvo indicação explícita. A autenticação usa um token Bearer emitido durante o onboarding.  ## SDKs oficiais  - Node.js: `npm install @payzu/pix` - Python: `pip install payzu-pix` - PHP: `composer require payzu/pix` - Ruby: `gem install payzu-pix` - Java: `br.com.payzu:payzu-pix` (Maven Central) - Go: `go get github.com/PayZuAI/payzu-sdks/go/v3`  Repo: https://github.com/PayZuAI/payzu-sdks
+ * API REST para operações Pix na plataforma PayZu, depósitos, saques, transferências internas, infrações, relatórios e inspeção de callback. Todos os valores estão em BRL (reais), salvo indicação explícita. A autenticação usa um token Bearer emitido durante o onboarding.  ## SDKs oficiais  - Node.js: `npm install @payzu/pix` - Python: `pip install payzu-pix` - PHP: `composer require payzu/pix` - Ruby: `gem install payzu-pix` - Java: `br.com.payzu:payzu-pix` (Maven Central) - Go: `go get github.com/PayZuAI/payzu-sdks/go/v4`  Repo: https://github.com/PayZuAI/payzu-sdks
  *
  * The version of the OpenAPI document: 1.8.0
  * 
@@ -274,7 +274,7 @@ export interface ReportsApiInterface {
     /**
      * Creates request options for getUserDepositPending without sending the request
      * @param {string} [status] Status do depósito, vários separados por vírgula.  &#x60;PENDING&#x60; &#x60;APPROVED&#x60; &#x60;REJECTED&#x60; &#x60;EXPIRED&#x60; &#x60;COMPLETED&#x60;
-     * @param {string} [document] CPF ou CNPJ, apenas dígitos.
+     * @param {string} [document] CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato.
      * @param {string} [name] Nome do pagador ou recebedor.
      * @param {string} [endToEndId] ID end-to-end do Pix.
      * @param {number} [amountMin] Valor mínimo.
@@ -292,7 +292,7 @@ export interface ReportsApiInterface {
      * Lista os depósitos via chave Pix: Pix que entraram na conta pela chave, sem passar por uma cobrança criada por `POST /pix`.
      * @summary Listar depósitos via chave Pix
      * @param {string} [status] Status do depósito, vários separados por vírgula.  &#x60;PENDING&#x60; &#x60;APPROVED&#x60; &#x60;REJECTED&#x60; &#x60;EXPIRED&#x60; &#x60;COMPLETED&#x60;
-     * @param {string} [document] CPF ou CNPJ, apenas dígitos.
+     * @param {string} [document] CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato.
      * @param {string} [name] Nome do pagador ou recebedor.
      * @param {string} [endToEndId] ID end-to-end do Pix.
      * @param {number} [amountMin] Valor mínimo.
@@ -426,7 +426,7 @@ export interface ReportsApiInterface {
      * @param {string} [type] Tipo da transação. Aceita CSV: DEPOSIT,WITHDRAW,COMMISSION,LIQUIDATION,ADJUSTMENT.
      * @param {string} [method] Trilho da transação, vários separados por vírgula.  &#x60;PIX&#x60; &#x60;INTERNAL_TRANSFER&#x60; &#x60;BANK_SLIP&#x60; &#x60;TED&#x60;
      * @param {number} [amount] Filtro por valor. Mínimo 0.01.
-     * @param {string} [document] CPF (11 dígitos) ou CNPJ (14 dígitos), apenas números sem formatação.
+     * @param {string} [document] CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato.
      * @param {string} [name] Filtro por nome.
      * @param {string} [endToEndId] ID end-to-end do Pix.
      * @param {'createdAt' | 'updatedAt'} [sortBy] Campo pelo qual ordenar
@@ -451,7 +451,7 @@ export interface ReportsApiInterface {
      * @param {string} [type] Tipo da transação. Aceita CSV: DEPOSIT,WITHDRAW,COMMISSION,LIQUIDATION,ADJUSTMENT.
      * @param {string} [method] Trilho da transação, vários separados por vírgula.  &#x60;PIX&#x60; &#x60;INTERNAL_TRANSFER&#x60; &#x60;BANK_SLIP&#x60; &#x60;TED&#x60;
      * @param {number} [amount] Filtro por valor. Mínimo 0.01.
-     * @param {string} [document] CPF (11 dígitos) ou CNPJ (14 dígitos), apenas números sem formatação.
+     * @param {string} [document] CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato.
      * @param {string} [name] Filtro por nome.
      * @param {string} [endToEndId] ID end-to-end do Pix.
      * @param {'createdAt' | 'updatedAt'} [sortBy] Campo pelo qual ordenar

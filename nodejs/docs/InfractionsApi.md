@@ -409,7 +409,7 @@ async function example() {
     id: cm3w7n2p60002q8f2h7d3z5cf,
     // string | Texto da defesa (máx: 1000 caracteres)
     defense: defense_example,
-    // Array<Blob> | Arquivos de evidência: até 5 arquivos, 10 MB cada e 10 MB no total. Arquivos .exe, .msi, .bat, .sh e .cmd são recusados. (optional)
+    // Array<Blob> | Arquivos de evidência: até 5 arquivos, 10 MB cada e 10 MB no total. Aceita .pdf, .png, .jpg, .jpeg, .webp, .txt e .csv; a extensão precisa bater com o tipo MIME e com o conteúdo do arquivo. (optional)
     files: /path/to/file.txt,
   } satisfies PostInfractionsDefenseRequest;
 
@@ -432,7 +432,7 @@ example().catch(console.error);
 |------------- | ------------- | ------------- | -------------|
 | **id** | `string` | ID da infração | [Defaults to `undefined`] |
 | **defense** | `string` | Texto da defesa (máx: 1000 caracteres) | [Defaults to `undefined`] |
-| **files** | `Array<Blob>` | Arquivos de evidência: até 5 arquivos, 10 MB cada e 10 MB no total. Arquivos .exe, .msi, .bat, .sh e .cmd são recusados. | [Optional] |
+| **files** | `Array<Blob>` | Arquivos de evidência: até 5 arquivos, 10 MB cada e 10 MB no total. Aceita .pdf, .png, .jpg, .jpeg, .webp, .txt e .csv; a extensão precisa bater com o tipo MIME e com o conteúdo do arquivo. | [Optional] |
 
 ### Return type
 
@@ -452,7 +452,7 @@ example().catch(console.error);
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **201** | Defesa criada |  -  |
-| **400** | Requisição ou arquivo inválido: arquivos acima de 10 MB no total ou com extensão bloqueada |  -  |
+| **400** | Requisição ou arquivo inválido: arquivos acima de 10 MB no total ou com extensão fora da lista aceita ou que não bate com o tipo MIME e o conteúdo do arquivo |  -  |
 | **401** | Falha de autenticação |  -  |
 | **403** | Operação não permitida |  -  |
 | **404** | Infração não encontrada |  -  |

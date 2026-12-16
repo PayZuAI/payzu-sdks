@@ -45,7 +45,7 @@ Name | Type | Description | Notes
 **amount** | **float** | Valor da transação, em reais. | 
 **service_fee_charged** | **float** | Tarifa PayZu, em reais, que pode ter mais de duas casas decimais. Pode não vir, conforme a configuração da conta. | [optional] 
 **receiver_account_number** | **str** | Conta PayZu de destino. Não vem no saque para chave pago como transferência entre contas PayZu. | [optional] 
-**infraction** | [**InfractionChangedData**](InfractionChangedData.md) | Dados da infração. O reenvio pode vir sem &#x60;infraction&#x60;: consulte a infração em GET /user/infractions, com o &#x60;id&#x60; da transação no filtro &#x60;transactionId&#x60;. | [optional] 
+**infraction** | [**InfractionChangedData**](InfractionChangedData.md) | Dados da infração. | [optional] 
 
 ## Example
 

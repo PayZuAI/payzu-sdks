@@ -565,6 +565,7 @@ public class Example {
 | **403** |  |  -  |
 | **422** | Operação recusada |  -  |
 | **424** | Falha na instituição financeira |  -  |
+| **429** | Limite de requisições excedido |  -  |
 
 ## postPixWithHttpInfo
 
@@ -643,4 +644,5 @@ ApiResponse<[**Transaction**](Transaction.md)>
 | **403** |  |  -  |
 | **422** | Operação recusada |  -  |
 | **424** | Falha na instituição financeira |  -  |
+| **429** | Limite de requisições excedido |  -  |
 

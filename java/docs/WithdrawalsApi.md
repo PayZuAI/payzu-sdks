@@ -414,6 +414,7 @@ public class Example {
 | **409** | Conflito com o estado atual do recurso |  -  |
 | **422** | Operação recusada |  -  |
 | **424** | Falha na instituição financeira |  -  |
+| **429** | Limite de requisições excedido |  -  |
 
 ## postWithdrawWithHttpInfo
 
@@ -493,6 +494,7 @@ ApiResponse<[**Transaction**](Transaction.md)>
 | **409** | Conflito com o estado atual do recurso |  -  |
 | **422** | Operação recusada |  -  |
 | **424** | Falha na instituição financeira |  -  |
+| **429** | Limite de requisições excedido |  -  |
 
 
 ## postWithdrawQrcode

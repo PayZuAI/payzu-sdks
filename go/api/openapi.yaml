@@ -13,7 +13,7 @@ info:
     - PHP: `composer require payzu/pix`
     - Ruby: `gem install payzu-pix`
     - Java: `br.com.payzu:payzu-pix` (Maven Central)
-    - Go: `go get github.com/PayZuAI/payzu-sdks/go/v3`
+    - Go: `go get github.com/PayZuAI/payzu-sdks/go/v4`
 
     Repo: https://github.com/PayZuAI/payzu-sdks
   title: PayZu Pix API
@@ -540,6 +540,25 @@ paths:
               schema:
                 $ref: "#/components/schemas/ApiError"
           description: Falha na instituição financeira
+        "429":
+          content:
+            application/json:
+              examples:
+                PZG429:
+                  summary: Limite de criação de depósitos atingido. Tente novamente
+                    em breve.
+                  value:
+                    status: ERROR
+                    error: Too Many Requests
+                    errorCode: PZG429
+                    message: Limite de criação de depósitos atingido. Tente novamente
+                      em breve.
+                    statusCode: 429
+                    requestId: cmbz0f8qk0001js04hp3e2n0f
+                    retryAfterSeconds: 60
+              schema:
+                $ref: "#/components/schemas/ApiError"
+          description: Limite de requisições excedido
       security:
       - BearerAuth: []
       summary: Criar Cobrança (depósito Pix)
@@ -1902,6 +1921,58 @@ paths:
                     message: Limite diário não configurado para esta conta.
                     statusCode: 422
                     requestId: cmbz0f8qk0001js04hp3e2n0f
+                PZS209:
+                  summary: "Limite noturno de saque excedido. Disponível nesta noite:\
+                    \ R$ 500,00."
+                  value:
+                    status: ERROR
+                    error: Unprocessable Entity
+                    errorCode: PZS209
+                    message: "Limite noturno de saque excedido. Disponível nesta noite:\
+                      \ R$ 500,00."
+                    statusCode: 422
+                    requestId: cmbz0f8qk0001js04hp3e2n0f
+                PZS211:
+                  summary: "Limite mensal de saque excedido. Disponível neste mês:\
+                    \ R$ 500,00."
+                  value:
+                    status: ERROR
+                    error: Unprocessable Entity
+                    errorCode: PZS211
+                    message: "Limite mensal de saque excedido. Disponível neste mê\
+                      s: R$ 500,00."
+                    statusCode: 422
+                    requestId: cmbz0f8qk0001js04hp3e2n0f
+                PZS212:
+                  summary: "Quantidade máxima de operações do período atingida: 10."
+                  value:
+                    status: ERROR
+                    error: Unprocessable Entity
+                    errorCode: PZS212
+                    message: "Quantidade máxima de operações do período atingida:\
+                      \ 10."
+                    statusCode: 422
+                    requestId: cmbz0f8qk0001js04hp3e2n0f
+                PZS213:
+                  summary: "O valor máximo por operação na janela noturna é R$ 1.000,00."
+                  value:
+                    status: ERROR
+                    error: Unprocessable Entity
+                    errorCode: PZS213
+                    message: "O valor máximo por operação na janela noturna é R$ 1.000,00."
+                    statusCode: 422
+                    requestId: cmbz0f8qk0001js04hp3e2n0f
+                PZS214:
+                  summary: "Limite semanal de saque excedido. Disponível nesta semana:\
+                    \ R$ 500,00."
+                  value:
+                    status: ERROR
+                    error: Unprocessable Entity
+                    errorCode: PZS214
+                    message: "Limite semanal de saque excedido. Disponível nesta semana:\
+                      \ R$ 500,00."
+                    statusCode: 422
+                    requestId: cmbz0f8qk0001js04hp3e2n0f
               schema:
                 $ref: "#/components/schemas/ApiError"
           description: Operação recusada
@@ -1924,6 +1995,23 @@ paths:
               schema:
                 $ref: "#/components/schemas/ApiError"
           description: Falha na instituição financeira
+        "429":
+          content:
+            application/json:
+              examples:
+                PZG429:
+                  summary: Limite de saques atingido. Tente novamente em breve.
+                  value:
+                    status: ERROR
+                    error: Too Many Requests
+                    errorCode: PZG429
+                    message: Limite de saques atingido. Tente novamente em breve.
+                    statusCode: 429
+                    requestId: cmbz0f8qk0001js04hp3e2n0f
+                    retryAfterSeconds: 60
+              schema:
+                $ref: "#/components/schemas/ApiError"
+          description: Limite de requisições excedido
       security:
       - BearerAuth: []
       summary: Criar saque (chave Pix)
@@ -2683,6 +2771,12 @@ paths:
                       cashOutMinimum: 0
                       cashOutFixed: 0
                       cashOutPercent: 0
+                      internalTransferOutMinimum: 0
+                      internalTransferOutFixed: 0
+                      internalTransferOutPercent: 0
+                      internalTransferInMinimum: 0
+                      internalTransferInFixed: 0
+                      internalTransferInPercent: 0
                     DailyWithdrawLimit:
                       limit: 50000
                       used: 1200
@@ -2984,15 +3078,15 @@ paths:
           minimum: 0.01
           type: number
         style: form
-      - description: "CPF (11 dígitos) ou CNPJ (14 dígitos), apenas números sem formataç\
-          ão."
+      - description: "CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras\
+          \ maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato."
         example: "12345678901"
         explode: true
         in: query
         name: document
         required: false
         schema:
-          pattern: "^[0-9]{11,14}$"
+          pattern: "^(\\d{11,14}|[0-9A-Z]{12}\\d{2})$"
           type: string
         style: form
       - description: Filtro por nome.
@@ -4376,7 +4470,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/ApiError"
           description: "Requisição ou arquivo inválido: arquivos acima de 10 MB no\
-            \ total ou com extensão bloqueada"
+            \ total ou com extensão fora da lista aceita ou que não bate com o tipo\
+            \ MIME e o conteúdo do arquivo"
         "401":
           content:
             application/json:
@@ -5114,30 +5209,109 @@ paths:
                     statusCode: 422
                     requestId: cmbz0f8qk0001js04hp3e2n0f
                 PZC202:
-                  summary: O valor da transferência não cobre a taxa de cash-in do
-                    recebedor.
+                  summary: O valor da transferência não cobre a tarifa do recebedor.
                   value:
                     status: ERROR
                     error: Unprocessable Entity
                     errorCode: PZC202
-                    message: O valor da transferência não cobre a taxa de cash-in
-                      do recebedor.
+                    message: O valor da transferência não cobre a tarifa do recebedor.
+                    statusCode: 422
+                    requestId: cmbz0f8qk0001js04hp3e2n0f
+                PZC203:
+                  summary: Recebedor sem tarifa configurada.
+                  value:
+                    status: ERROR
+                    error: Unprocessable Entity
+                    errorCode: PZC203
+                    message: Recebedor sem tarifa configurada.
+                    statusCode: 422
+                    requestId: cmbz0f8qk0001js04hp3e2n0f
+                PZS202:
+                  summary: Limite diário de transferência interna excedido.
+                  value:
+                    status: ERROR
+                    error: Unprocessable Entity
+                    errorCode: PZS202
+                    message: Limite diário de transferência interna excedido.
+                    statusCode: 422
+                    requestId: cmbz0f8qk0001js04hp3e2n0f
+                PZS206:
+                  summary: Limite diário não configurado para esta conta.
+                  value:
+                    status: ERROR
+                    error: Unprocessable Entity
+                    errorCode: PZS206
+                    message: Limite diário não configurado para esta conta.
+                    statusCode: 422
+                    requestId: cmbz0f8qk0001js04hp3e2n0f
+                PZS209:
+                  summary: "Limite noturno de transferência interna excedido. Disponí\
+                    vel nesta noite: R$ 500,00."
+                  value:
+                    status: ERROR
+                    error: Unprocessable Entity
+                    errorCode: PZS209
+                    message: "Limite noturno de transferência interna excedido. Disponí\
+                      vel nesta noite: R$ 500,00."
+                    statusCode: 422
+                    requestId: cmbz0f8qk0001js04hp3e2n0f
+                PZS211:
+                  summary: "Limite mensal de transferência interna excedido. Disponí\
+                    vel neste mês: R$ 500,00."
+                  value:
+                    status: ERROR
+                    error: Unprocessable Entity
+                    errorCode: PZS211
+                    message: "Limite mensal de transferência interna excedido. Disponí\
+                      vel neste mês: R$ 500,00."
+                    statusCode: 422
+                    requestId: cmbz0f8qk0001js04hp3e2n0f
+                PZS212:
+                  summary: "Quantidade máxima de operações do período atingida: 10."
+                  value:
+                    status: ERROR
+                    error: Unprocessable Entity
+                    errorCode: PZS212
+                    message: "Quantidade máxima de operações do período atingida:\
+                      \ 10."
+                    statusCode: 422
+                    requestId: cmbz0f8qk0001js04hp3e2n0f
+                PZS213:
+                  summary: "O valor máximo por operação na janela noturna é R$ 1.000,00."
+                  value:
+                    status: ERROR
+                    error: Unprocessable Entity
+                    errorCode: PZS213
+                    message: "O valor máximo por operação na janela noturna é R$ 1.000,00."
+                    statusCode: 422
+                    requestId: cmbz0f8qk0001js04hp3e2n0f
+                PZS214:
+                  summary: "Limite semanal de transferência interna excedido. Disponí\
+                    vel nesta semana: R$ 500,00."
+                  value:
+                    status: ERROR
+                    error: Unprocessable Entity
+                    errorCode: PZS214
+                    message: "Limite semanal de transferência interna excedido. Disponí\
+                      vel nesta semana: R$ 500,00."
                     statusCode: 422
                     requestId: cmbz0f8qk0001js04hp3e2n0f
               schema:
                 $ref: "#/components/schemas/ApiError"
-          description: Saldo insuficiente
+          description: Operação recusada
         "429":
           content:
             application/json:
               examples:
                 PZG429:
-                  summary: Limite de requisições atingido. Tente novamente em breve.
+                  summary: Limite de transferências internas atingido. Tente novamente
+                    em breve.
                   value:
                     status: ERROR
                     error: Too Many Requests
                     errorCode: PZG429
-                    message: Limite de requisições atingido. Tente novamente em breve.
+                    message: Limite de transferências internas atingido. Tente novamente
+                      em breve.
                     statusCode: 429
                     requestId: cmbz0f8qk0001js04hp3e2n0f
                     retryAfterSeconds: 60
@@ -6769,6 +6943,18 @@ paths:
                     details:
                     - field: amount
                       message: "Too small: expected number to be >0"
+                centavos:
+                  summary: Valor com mais de 2 casas decimais
+                  value:
+                    status: ERROR
+                    error: Bad Request
+                    errorCode: PZV001
+                    message: Dados inválidos. Verifique os campos informados.
+                    statusCode: 400
+                    requestId: cmbz0f8qk0001js04hp3e2n0f
+                    details:
+                    - field: amount
+                      message: O valor deve ter no máximo 2 casas decimais (centavos).
                 PZC610:
                   summary: O valor de reembolso deve ser maior que zero.
                   value:
@@ -9399,14 +9585,15 @@ paths:
         schema:
           type: string
         style: form
-      - description: "CPF ou CNPJ, apenas dígitos."
+      - description: "CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras\
+          \ maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato."
         example: "12345678901"
         explode: true
         in: query
         name: document
         required: false
         schema:
-          pattern: "^[0-9]{11,14}$"
+          pattern: "^(\\d{11,14}|[0-9A-Z]{12}\\d{2})$"
           type: string
         style: form
       - description: Nome do pagador ou recebedor.
@@ -11247,14 +11434,16 @@ components:
           format: email
           type: string
         generatedDocument:
-          description: "CPF (11 dígitos) ou CNPJ (14 dígitos) do pagador, sem pontuaç\
-            ão e com dígitos verificadores válidos. Obrigatório a partir do valor\
-            \ definido na conta (PZD602)."
+          description: "CPF (11 dígitos) ou CNPJ (14 caracteres, numérico ou alfanumé\
+            rico com letras maiúsculas) do pagador, sem pontuação e com dígitos verificadores\
+            \ válidos. Obrigatório a partir do valor definido na conta (PZD602)."
           example: "12345678901"
-          pattern: "^(\\d{11}|\\d{14})$"
+          pattern: "^(\\d{11}|[0-9A-Z]{12}\\d{2})$"
           type: string
         expiresIn:
-          description: "Segundos até o QR Code expirar, em número inteiro."
+          description: "Segundos até o QR Code expirar, em número inteiro. A conta\
+            \ pode ter um teto; valor acima dele é reduzido ao teto, e sem expiresIn\
+            \ vale o padrão da conta, quando houver."
           example: 600
           maximum: 172000
           minimum: 60
@@ -11300,9 +11489,10 @@ components:
           minimum: 0.01
           type: number
         pixKey:
-          description: "Chave Pix de destino no formato do pixType: CPF ou CNPJ com\
-            \ dígitos verificadores válidos e sem pontuação, celular como +55 seguido\
-            \ de DDD e número, e-mail ou chave aleatória (EVP)."
+          description: "Chave Pix de destino no formato do pixType: CPF ou CNPJ (14\
+            \ caracteres, numérico ou alfanumérico com letras maiúsculas) com dígitos\
+            \ verificadores válidos e sem pontuação, celular como +55 seguido de DDD\
+            \ e número, e-mail ou chave aleatória (EVP)."
           example: teste@teste.com
           type: string
         pixType:
@@ -11398,7 +11588,8 @@ components:
           type: string
         files:
           description: "Arquivos de evidência: até 5 arquivos, 10 MB cada e 10 MB\
-            \ no total. Arquivos .exe, .msi, .bat, .sh e .cmd são recusados."
+            \ no total. Aceita .pdf, .png, .jpg, .jpeg, .webp, .txt e .csv; a extensã\
+            o precisa bater com o tipo MIME e com o conteúdo do arquivo."
           items:
             format: binary
             type: string
@@ -11650,7 +11841,7 @@ components:
         description: Devolução pedida pelo cliente
       properties:
         amount:
-          description: Valor a devolver.
+          description: "Valor a devolver, em reais, com no máximo 2 casas decimais."
           example: 30.5
           exclusiveMinimum: true
           minimum: 0
@@ -14636,9 +14827,7 @@ components:
         infraction:
           allOf:
           - $ref: "#/components/schemas/InfractionChangedData"
-          description: "Dados da infração. O reenvio pode vir sem `infraction`: consulte\
-            \ a infração em GET /user/infractions, com o `id` da transação no filtro\
-            \ `transactionId`."
+          description: Dados da infração.
       required:
       - amount
       - callbackUrl
@@ -14764,14 +14953,21 @@ components:
       - type
       - updatedAt
     get_user_200_response_ServiceFee:
-      description: "Tarifas de entrada e saída da conta, em reais."
+      description: "Tarifas de entrada, saída e transferência interna da conta, em\
+        \ reais."
       example:
         cashOutFixed: 4.145608029883936
         cashOutPercent: 7.386281948385884
+        internalTransferInFixed: 7.457744773683766
+        internalTransferOutMinimum: 1.2315135367772556
         cashOutMinimum: 2.027123023002322
+        internalTransferOutFixed: 1.0246457001441578
         cashInMinimum: 7.061401241503109
         cashInFixed: 9.301444243932576
+        internalTransferInPercent: 1.1730742509559433
+        internalTransferOutPercent: 1.4894159098541704
         cashInPercent: 3.616076749251911
+        internalTransferInMinimum: 6.84685269835264
       properties:
         cashInMinimum:
           description: "Piso da tarifa de entrada, em reais."
@@ -14791,11 +14987,31 @@ components:
         cashOutPercent:
           description: Percentual da tarifa de saque.
           type: number
+        internalTransferOutMinimum:
+          description: "Piso da tarifa do pagador na transferência interna, em reais."
+          type: number
+        internalTransferOutFixed:
+          description: "Parcela fixa da tarifa do pagador na transferência interna,\
+            \ em reais."
+          type: number
+        internalTransferOutPercent:
+          description: Percentual da tarifa do pagador na transferência interna.
+          type: number
+        internalTransferInMinimum:
+          description: "Piso da tarifa do recebedor na transferência interna, em reais."
+          type: number
+        internalTransferInFixed:
+          description: "Parcela fixa da tarifa do recebedor na transferência interna,\
+            \ em reais."
+          type: number
+        internalTransferInPercent:
+          description: Percentual da tarifa do recebedor na transferência interna.
+          type: number
     get_user_200_response_DailyWithdrawLimit:
       description: Controle do teto diário de saída.
       example:
-        limit: 1.2315135367772556
-        used: 1.0246457001441578
+        limit: 4.965218492984954
+        used: 5.025004791520295
         lastReset: 2000-01-23T04:56:07.000+00:00
         updatedAt: 2000-01-23T04:56:07.000+00:00
       properties:
@@ -14822,17 +15038,23 @@ components:
         ServiceFee:
           cashOutFixed: 4.145608029883936
           cashOutPercent: 7.386281948385884
+          internalTransferInFixed: 7.457744773683766
+          internalTransferOutMinimum: 1.2315135367772556
           cashOutMinimum: 2.027123023002322
+          internalTransferOutFixed: 1.0246457001441578
           cashInMinimum: 7.061401241503109
           cashInFixed: 9.301444243932576
+          internalTransferInPercent: 1.1730742509559433
+          internalTransferOutPercent: 1.4894159098541704
           cashInPercent: 3.616076749251911
+          internalTransferInMinimum: 6.84685269835264
         balanceBlocked: 6.027456183070403
         cashInTicketMax: 5.962133916683182
         cashOutTicketMax: 2.3021358869347655
         name: name
         DailyWithdrawLimit:
-          limit: 1.2315135367772556
-          used: 1.0246457001441578
+          limit: 4.965218492984954
+          used: 5.025004791520295
           lastReset: 2000-01-23T04:56:07.000+00:00
           updatedAt: 2000-01-23T04:56:07.000+00:00
         balanceAvailable: 0.8008281904610115
@@ -15223,7 +15445,7 @@ components:
           type: string
         cnpj:
           example: "12345678000199"
-          pattern: "^\\d{14}$"
+          pattern: "^(\\d{11}|[0-9A-Z]{12}\\d{2})$"
           type: string
         description:
           example: Empresa Distribuidora

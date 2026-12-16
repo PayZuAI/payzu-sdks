@@ -6,7 +6,7 @@ Só aceita amount, description e clientReference; outro campo é recusado com 40
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**amount** | **float** | Valor a devolver. | [optional] 
+**amount** | **float** | Valor a devolver, em reais, com no máximo 2 casas decimais. | [optional] 
 **description** | **str** | Descrição livre da devolução. | [optional] 
 **client_reference** | **str** | Chave de idempotência. | [optional] 
 

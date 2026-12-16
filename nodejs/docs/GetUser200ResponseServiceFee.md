@@ -1,7 +1,7 @@
 
 # GetUser200ResponseServiceFee
 
-Tarifas de entrada e saída da conta, em reais.
+Tarifas de entrada, saída e transferência interna da conta, em reais.
 
 ## Properties
 
@@ -13,6 +13,12 @@ Name | Type
 `cashOutMinimum` | number
 `cashOutFixed` | number
 `cashOutPercent` | number
+`internalTransferOutMinimum` | number
+`internalTransferOutFixed` | number
+`internalTransferOutPercent` | number
+`internalTransferInMinimum` | number
+`internalTransferInFixed` | number
+`internalTransferInPercent` | number
 
 ## Example
 
@@ -27,6 +33,12 @@ const example = {
   "cashOutMinimum": null,
   "cashOutFixed": null,
   "cashOutPercent": null,
+  "internalTransferOutMinimum": null,
+  "internalTransferOutFixed": null,
+  "internalTransferOutPercent": null,
+  "internalTransferInMinimum": null,
+  "internalTransferInFixed": null,
+  "internalTransferInPercent": null,
 } satisfies GetUser200ResponseServiceFee
 
 console.log(example)

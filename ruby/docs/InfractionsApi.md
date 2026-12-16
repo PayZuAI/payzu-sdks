@@ -360,7 +360,7 @@ api_instance = PayZuPix::InfractionsApi.new
 id = 'cm3w7n2p60002q8f2h7d3z5cf' # String | ID da infração
 defense = 'defense_example' # String | Texto da defesa (máx: 1000 caracteres)
 opts = {
-  files: [File.new('/path/to/some/file')] # Array<File> | Arquivos de evidência: até 5 arquivos, 10 MB cada e 10 MB no total. Arquivos .exe, .msi, .bat, .sh e .cmd são recusados.
+  files: [File.new('/path/to/some/file')] # Array<File> | Arquivos de evidência: até 5 arquivos, 10 MB cada e 10 MB no total. Aceita .pdf, .png, .jpg, .jpeg, .webp, .txt e .csv; a extensão precisa bater com o tipo MIME e com o conteúdo do arquivo.
 }
 
 begin
@@ -396,7 +396,7 @@ end
 | ---- | ---- | ----------- | ----- |
 | **id** | **String** | ID da infração |  |
 | **defense** | **String** | Texto da defesa (máx: 1000 caracteres) |  |
-| **files** | **Array&lt;File&gt;** | Arquivos de evidência: até 5 arquivos, 10 MB cada e 10 MB no total. Arquivos .exe, .msi, .bat, .sh e .cmd são recusados. | [optional] |
+| **files** | **Array&lt;File&gt;** | Arquivos de evidência: até 5 arquivos, 10 MB cada e 10 MB no total. Aceita .pdf, .png, .jpg, .jpeg, .webp, .txt e .csv; a extensão precisa bater com o tipo MIME e com o conteúdo do arquivo. | [optional] |
 
 ### Return type
 

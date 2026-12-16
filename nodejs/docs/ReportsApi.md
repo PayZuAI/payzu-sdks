@@ -304,7 +304,7 @@ async function example() {
   const body = {
     // string | Status do depósito, vários separados por vírgula.  `PENDING` `APPROVED` `REJECTED` `EXPIRED` `COMPLETED` (optional)
     status: PENDING,
-    // string | CPF ou CNPJ, apenas dígitos. (optional)
+    // string | CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato. (optional)
     document: 12345678901,
     // string | Nome do pagador ou recebedor. (optional)
     name: John Doe,
@@ -342,7 +342,7 @@ example().catch(console.error);
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **status** | `string` | Status do depósito, vários separados por vírgula.  &#x60;PENDING&#x60; &#x60;APPROVED&#x60; &#x60;REJECTED&#x60; &#x60;EXPIRED&#x60; &#x60;COMPLETED&#x60; | [Optional] [Defaults to `undefined`] |
-| **document** | `string` | CPF ou CNPJ, apenas dígitos. | [Optional] [Defaults to `undefined`] |
+| **document** | `string` | CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato. | [Optional] [Defaults to `undefined`] |
 | **name** | `string` | Nome do pagador ou recebedor. | [Optional] [Defaults to `undefined`] |
 | **endToEndId** | `string` | ID end-to-end do Pix. | [Optional] [Defaults to `undefined`] |
 | **amountMin** | `number` | Valor mínimo. | [Optional] [Defaults to `undefined`] |
@@ -727,7 +727,7 @@ async function example() {
     method: PIX,
     // number | Filtro por valor. Mínimo 0.01. (optional)
     amount: 15000,
-    // string | CPF (11 dígitos) ou CNPJ (14 dígitos), apenas números sem formatação. (optional)
+    // string | CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato. (optional)
     document: 12345678901,
     // string | Filtro por nome. (optional)
     name: Alice,
@@ -771,7 +771,7 @@ example().catch(console.error);
 | **type** | `string` | Tipo da transação. Aceita CSV: DEPOSIT,WITHDRAW,COMMISSION,LIQUIDATION,ADJUSTMENT. | [Optional] [Defaults to `undefined`] |
 | **method** | `string` | Trilho da transação, vários separados por vírgula.  &#x60;PIX&#x60; &#x60;INTERNAL_TRANSFER&#x60; &#x60;BANK_SLIP&#x60; &#x60;TED&#x60; | [Optional] [Defaults to `undefined`] |
 | **amount** | `number` | Filtro por valor. Mínimo 0.01. | [Optional] [Defaults to `undefined`] |
-| **document** | `string` | CPF (11 dígitos) ou CNPJ (14 dígitos), apenas números sem formatação. | [Optional] [Defaults to `undefined`] |
+| **document** | `string` | CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato. | [Optional] [Defaults to `undefined`] |
 | **name** | `string` | Filtro por nome. | [Optional] [Defaults to `undefined`] |
 | **endToEndId** | `string` | ID end-to-end do Pix. | [Optional] [Defaults to `undefined`] |
 | **sortBy** | `createdAt`, `updatedAt` | Campo pelo qual ordenar | [Optional] [Defaults to `&#39;createdAt&#39;`] [Enum: createdAt, updatedAt] |

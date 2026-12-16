@@ -10,6 +10,12 @@ Name | Type | Description | Notes
 **CashOutMinimum** | Pointer to **float32** | Piso da tarifa de saque, em reais. | [optional] 
 **CashOutFixed** | Pointer to **float32** | Parcela fixa da tarifa de saque, em reais. | [optional] 
 **CashOutPercent** | Pointer to **float32** | Percentual da tarifa de saque. | [optional] 
+**InternalTransferOutMinimum** | Pointer to **float32** | Piso da tarifa do pagador na transferência interna, em reais. | [optional] 
+**InternalTransferOutFixed** | Pointer to **float32** | Parcela fixa da tarifa do pagador na transferência interna, em reais. | [optional] 
+**InternalTransferOutPercent** | Pointer to **float32** | Percentual da tarifa do pagador na transferência interna. | [optional] 
+**InternalTransferInMinimum** | Pointer to **float32** | Piso da tarifa do recebedor na transferência interna, em reais. | [optional] 
+**InternalTransferInFixed** | Pointer to **float32** | Parcela fixa da tarifa do recebedor na transferência interna, em reais. | [optional] 
+**InternalTransferInPercent** | Pointer to **float32** | Percentual da tarifa do recebedor na transferência interna. | [optional] 
 
 ## Methods
 
@@ -179,6 +185,156 @@ SetCashOutPercent sets CashOutPercent field to given value.
 `func (o *GetUser200ResponseServiceFee) HasCashOutPercent() bool`
 
 HasCashOutPercent returns a boolean if a field has been set.
+
+### GetInternalTransferOutMinimum
+
+`func (o *GetUser200ResponseServiceFee) GetInternalTransferOutMinimum() float32`
+
+GetInternalTransferOutMinimum returns the InternalTransferOutMinimum field if non-nil, zero value otherwise.
+
+### GetInternalTransferOutMinimumOk
+
+`func (o *GetUser200ResponseServiceFee) GetInternalTransferOutMinimumOk() (*float32, bool)`
+
+GetInternalTransferOutMinimumOk returns a tuple with the InternalTransferOutMinimum field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetInternalTransferOutMinimum
+
+`func (o *GetUser200ResponseServiceFee) SetInternalTransferOutMinimum(v float32)`
+
+SetInternalTransferOutMinimum sets InternalTransferOutMinimum field to given value.
+
+### HasInternalTransferOutMinimum
+
+`func (o *GetUser200ResponseServiceFee) HasInternalTransferOutMinimum() bool`
+
+HasInternalTransferOutMinimum returns a boolean if a field has been set.
+
+### GetInternalTransferOutFixed
+
+`func (o *GetUser200ResponseServiceFee) GetInternalTransferOutFixed() float32`
+
+GetInternalTransferOutFixed returns the InternalTransferOutFixed field if non-nil, zero value otherwise.
+
+### GetInternalTransferOutFixedOk
+
+`func (o *GetUser200ResponseServiceFee) GetInternalTransferOutFixedOk() (*float32, bool)`
+
+GetInternalTransferOutFixedOk returns a tuple with the InternalTransferOutFixed field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetInternalTransferOutFixed
+
+`func (o *GetUser200ResponseServiceFee) SetInternalTransferOutFixed(v float32)`
+
+SetInternalTransferOutFixed sets InternalTransferOutFixed field to given value.
+
+### HasInternalTransferOutFixed
+
+`func (o *GetUser200ResponseServiceFee) HasInternalTransferOutFixed() bool`
+
+HasInternalTransferOutFixed returns a boolean if a field has been set.
+
+### GetInternalTransferOutPercent
+
+`func (o *GetUser200ResponseServiceFee) GetInternalTransferOutPercent() float32`
+
+GetInternalTransferOutPercent returns the InternalTransferOutPercent field if non-nil, zero value otherwise.
+
+### GetInternalTransferOutPercentOk
+
+`func (o *GetUser200ResponseServiceFee) GetInternalTransferOutPercentOk() (*float32, bool)`
+
+GetInternalTransferOutPercentOk returns a tuple with the InternalTransferOutPercent field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetInternalTransferOutPercent
+
+`func (o *GetUser200ResponseServiceFee) SetInternalTransferOutPercent(v float32)`
+
+SetInternalTransferOutPercent sets InternalTransferOutPercent field to given value.
+
+### HasInternalTransferOutPercent
+
+`func (o *GetUser200ResponseServiceFee) HasInternalTransferOutPercent() bool`
+
+HasInternalTransferOutPercent returns a boolean if a field has been set.
+
+### GetInternalTransferInMinimum
+
+`func (o *GetUser200ResponseServiceFee) GetInternalTransferInMinimum() float32`
+
+GetInternalTransferInMinimum returns the InternalTransferInMinimum field if non-nil, zero value otherwise.
+
+### GetInternalTransferInMinimumOk
+
+`func (o *GetUser200ResponseServiceFee) GetInternalTransferInMinimumOk() (*float32, bool)`
+
+GetInternalTransferInMinimumOk returns a tuple with the InternalTransferInMinimum field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetInternalTransferInMinimum
+
+`func (o *GetUser200ResponseServiceFee) SetInternalTransferInMinimum(v float32)`
+
+SetInternalTransferInMinimum sets InternalTransferInMinimum field to given value.
+
+### HasInternalTransferInMinimum
+
+`func (o *GetUser200ResponseServiceFee) HasInternalTransferInMinimum() bool`
+
+HasInternalTransferInMinimum returns a boolean if a field has been set.
+
+### GetInternalTransferInFixed
+
+`func (o *GetUser200ResponseServiceFee) GetInternalTransferInFixed() float32`
+
+GetInternalTransferInFixed returns the InternalTransferInFixed field if non-nil, zero value otherwise.
+
+### GetInternalTransferInFixedOk
+
+`func (o *GetUser200ResponseServiceFee) GetInternalTransferInFixedOk() (*float32, bool)`
+
+GetInternalTransferInFixedOk returns a tuple with the InternalTransferInFixed field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetInternalTransferInFixed
+
+`func (o *GetUser200ResponseServiceFee) SetInternalTransferInFixed(v float32)`
+
+SetInternalTransferInFixed sets InternalTransferInFixed field to given value.
+
+### HasInternalTransferInFixed
+
+`func (o *GetUser200ResponseServiceFee) HasInternalTransferInFixed() bool`
+
+HasInternalTransferInFixed returns a boolean if a field has been set.
+
+### GetInternalTransferInPercent
+
+`func (o *GetUser200ResponseServiceFee) GetInternalTransferInPercent() float32`
+
+GetInternalTransferInPercent returns the InternalTransferInPercent field if non-nil, zero value otherwise.
+
+### GetInternalTransferInPercentOk
+
+`func (o *GetUser200ResponseServiceFee) GetInternalTransferInPercentOk() (*float32, bool)`
+
+GetInternalTransferInPercentOk returns a tuple with the InternalTransferInPercent field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetInternalTransferInPercent
+
+`func (o *GetUser200ResponseServiceFee) SetInternalTransferInPercent(v float32)`
+
+SetInternalTransferInPercent sets InternalTransferInPercent field to given value.
+
+### HasInternalTransferInPercent
+
+`func (o *GetUser200ResponseServiceFee) HasInternalTransferInPercent() bool`
+
+HasInternalTransferInPercent returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

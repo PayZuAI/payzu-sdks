@@ -1,6 +1,6 @@
 /*
  * PayZu Pix API
- * API REST para operações Pix na plataforma PayZu, depósitos, saques, transferências internas, infrações, relatórios e inspeção de callback. Todos os valores estão em BRL (reais), salvo indicação explícita. A autenticação usa um token Bearer emitido durante o onboarding.  ## SDKs oficiais  - Node.js: `npm install @payzu/pix` - Python: `pip install payzu-pix` - PHP: `composer require payzu/pix` - Ruby: `gem install payzu-pix` - Java: `br.com.payzu:payzu-pix` (Maven Central) - Go: `go get github.com/PayZuAI/payzu-sdks/go/v3`  Repo: https://github.com/PayZuAI/payzu-sdks
+ * API REST para operações Pix na plataforma PayZu, depósitos, saques, transferências internas, infrações, relatórios e inspeção de callback. Todos os valores estão em BRL (reais), salvo indicação explícita. A autenticação usa um token Bearer emitido durante o onboarding.  ## SDKs oficiais  - Node.js: `npm install @payzu/pix` - Python: `pip install payzu-pix` - PHP: `composer require payzu/pix` - Ruby: `gem install payzu-pix` - Java: `br.com.payzu:payzu-pix` (Maven Central) - Go: `go get github.com/PayZuAI/payzu-sdks/go/v4`  Repo: https://github.com/PayZuAI/payzu-sdks
  *
  * The version of the OpenAPI document: 1.8.0
  * 
@@ -31,7 +31,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 import br.com.payzu.pix.ApiClient;
 /**
- * Tarifas de entrada e saída da conta, em reais.
+ * Tarifas de entrada, saída e transferência interna da conta, em reais.
  */
 @JsonPropertyOrder({
   GetUser200ResponseServiceFee.JSON_PROPERTY_CASH_IN_MINIMUM,
@@ -39,7 +39,13 @@ import br.com.payzu.pix.ApiClient;
   GetUser200ResponseServiceFee.JSON_PROPERTY_CASH_IN_PERCENT,
   GetUser200ResponseServiceFee.JSON_PROPERTY_CASH_OUT_MINIMUM,
   GetUser200ResponseServiceFee.JSON_PROPERTY_CASH_OUT_FIXED,
-  GetUser200ResponseServiceFee.JSON_PROPERTY_CASH_OUT_PERCENT
+  GetUser200ResponseServiceFee.JSON_PROPERTY_CASH_OUT_PERCENT,
+  GetUser200ResponseServiceFee.JSON_PROPERTY_INTERNAL_TRANSFER_OUT_MINIMUM,
+  GetUser200ResponseServiceFee.JSON_PROPERTY_INTERNAL_TRANSFER_OUT_FIXED,
+  GetUser200ResponseServiceFee.JSON_PROPERTY_INTERNAL_TRANSFER_OUT_PERCENT,
+  GetUser200ResponseServiceFee.JSON_PROPERTY_INTERNAL_TRANSFER_IN_MINIMUM,
+  GetUser200ResponseServiceFee.JSON_PROPERTY_INTERNAL_TRANSFER_IN_FIXED,
+  GetUser200ResponseServiceFee.JSON_PROPERTY_INTERNAL_TRANSFER_IN_PERCENT
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.22.0")
 public class GetUser200ResponseServiceFee {
@@ -66,6 +72,30 @@ public class GetUser200ResponseServiceFee {
   public static final String JSON_PROPERTY_CASH_OUT_PERCENT = "cashOutPercent";
   @javax.annotation.Nullable
   private BigDecimal cashOutPercent;
+
+  public static final String JSON_PROPERTY_INTERNAL_TRANSFER_OUT_MINIMUM = "internalTransferOutMinimum";
+  @javax.annotation.Nullable
+  private BigDecimal internalTransferOutMinimum;
+
+  public static final String JSON_PROPERTY_INTERNAL_TRANSFER_OUT_FIXED = "internalTransferOutFixed";
+  @javax.annotation.Nullable
+  private BigDecimal internalTransferOutFixed;
+
+  public static final String JSON_PROPERTY_INTERNAL_TRANSFER_OUT_PERCENT = "internalTransferOutPercent";
+  @javax.annotation.Nullable
+  private BigDecimal internalTransferOutPercent;
+
+  public static final String JSON_PROPERTY_INTERNAL_TRANSFER_IN_MINIMUM = "internalTransferInMinimum";
+  @javax.annotation.Nullable
+  private BigDecimal internalTransferInMinimum;
+
+  public static final String JSON_PROPERTY_INTERNAL_TRANSFER_IN_FIXED = "internalTransferInFixed";
+  @javax.annotation.Nullable
+  private BigDecimal internalTransferInFixed;
+
+  public static final String JSON_PROPERTY_INTERNAL_TRANSFER_IN_PERCENT = "internalTransferInPercent";
+  @javax.annotation.Nullable
+  private BigDecimal internalTransferInPercent;
 
   public GetUser200ResponseServiceFee() { 
   }
@@ -214,6 +244,150 @@ public class GetUser200ResponseServiceFee {
   }
 
 
+  public GetUser200ResponseServiceFee internalTransferOutMinimum(@javax.annotation.Nullable BigDecimal internalTransferOutMinimum) {
+    this.internalTransferOutMinimum = internalTransferOutMinimum;
+    return this;
+  }
+
+  /**
+   * Piso da tarifa do pagador na transferência interna, em reais.
+   * @return internalTransferOutMinimum
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_INTERNAL_TRANSFER_OUT_MINIMUM, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public BigDecimal getInternalTransferOutMinimum() {
+    return internalTransferOutMinimum;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_INTERNAL_TRANSFER_OUT_MINIMUM, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setInternalTransferOutMinimum(@javax.annotation.Nullable BigDecimal internalTransferOutMinimum) {
+    this.internalTransferOutMinimum = internalTransferOutMinimum;
+  }
+
+
+  public GetUser200ResponseServiceFee internalTransferOutFixed(@javax.annotation.Nullable BigDecimal internalTransferOutFixed) {
+    this.internalTransferOutFixed = internalTransferOutFixed;
+    return this;
+  }
+
+  /**
+   * Parcela fixa da tarifa do pagador na transferência interna, em reais.
+   * @return internalTransferOutFixed
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_INTERNAL_TRANSFER_OUT_FIXED, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public BigDecimal getInternalTransferOutFixed() {
+    return internalTransferOutFixed;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_INTERNAL_TRANSFER_OUT_FIXED, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setInternalTransferOutFixed(@javax.annotation.Nullable BigDecimal internalTransferOutFixed) {
+    this.internalTransferOutFixed = internalTransferOutFixed;
+  }
+
+
+  public GetUser200ResponseServiceFee internalTransferOutPercent(@javax.annotation.Nullable BigDecimal internalTransferOutPercent) {
+    this.internalTransferOutPercent = internalTransferOutPercent;
+    return this;
+  }
+
+  /**
+   * Percentual da tarifa do pagador na transferência interna.
+   * @return internalTransferOutPercent
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_INTERNAL_TRANSFER_OUT_PERCENT, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public BigDecimal getInternalTransferOutPercent() {
+    return internalTransferOutPercent;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_INTERNAL_TRANSFER_OUT_PERCENT, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setInternalTransferOutPercent(@javax.annotation.Nullable BigDecimal internalTransferOutPercent) {
+    this.internalTransferOutPercent = internalTransferOutPercent;
+  }
+
+
+  public GetUser200ResponseServiceFee internalTransferInMinimum(@javax.annotation.Nullable BigDecimal internalTransferInMinimum) {
+    this.internalTransferInMinimum = internalTransferInMinimum;
+    return this;
+  }
+
+  /**
+   * Piso da tarifa do recebedor na transferência interna, em reais.
+   * @return internalTransferInMinimum
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_INTERNAL_TRANSFER_IN_MINIMUM, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public BigDecimal getInternalTransferInMinimum() {
+    return internalTransferInMinimum;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_INTERNAL_TRANSFER_IN_MINIMUM, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setInternalTransferInMinimum(@javax.annotation.Nullable BigDecimal internalTransferInMinimum) {
+    this.internalTransferInMinimum = internalTransferInMinimum;
+  }
+
+
+  public GetUser200ResponseServiceFee internalTransferInFixed(@javax.annotation.Nullable BigDecimal internalTransferInFixed) {
+    this.internalTransferInFixed = internalTransferInFixed;
+    return this;
+  }
+
+  /**
+   * Parcela fixa da tarifa do recebedor na transferência interna, em reais.
+   * @return internalTransferInFixed
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_INTERNAL_TRANSFER_IN_FIXED, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public BigDecimal getInternalTransferInFixed() {
+    return internalTransferInFixed;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_INTERNAL_TRANSFER_IN_FIXED, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setInternalTransferInFixed(@javax.annotation.Nullable BigDecimal internalTransferInFixed) {
+    this.internalTransferInFixed = internalTransferInFixed;
+  }
+
+
+  public GetUser200ResponseServiceFee internalTransferInPercent(@javax.annotation.Nullable BigDecimal internalTransferInPercent) {
+    this.internalTransferInPercent = internalTransferInPercent;
+    return this;
+  }
+
+  /**
+   * Percentual da tarifa do recebedor na transferência interna.
+   * @return internalTransferInPercent
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_INTERNAL_TRANSFER_IN_PERCENT, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public BigDecimal getInternalTransferInPercent() {
+    return internalTransferInPercent;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_INTERNAL_TRANSFER_IN_PERCENT, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setInternalTransferInPercent(@javax.annotation.Nullable BigDecimal internalTransferInPercent) {
+    this.internalTransferInPercent = internalTransferInPercent;
+  }
+
+
   /**
    * Return true if this get_user_200_response_ServiceFee object is equal to o.
    */
@@ -231,12 +405,18 @@ public class GetUser200ResponseServiceFee {
         Objects.equals(this.cashInPercent, getUser200ResponseServiceFee.cashInPercent) &&
         Objects.equals(this.cashOutMinimum, getUser200ResponseServiceFee.cashOutMinimum) &&
         Objects.equals(this.cashOutFixed, getUser200ResponseServiceFee.cashOutFixed) &&
-        Objects.equals(this.cashOutPercent, getUser200ResponseServiceFee.cashOutPercent);
+        Objects.equals(this.cashOutPercent, getUser200ResponseServiceFee.cashOutPercent) &&
+        Objects.equals(this.internalTransferOutMinimum, getUser200ResponseServiceFee.internalTransferOutMinimum) &&
+        Objects.equals(this.internalTransferOutFixed, getUser200ResponseServiceFee.internalTransferOutFixed) &&
+        Objects.equals(this.internalTransferOutPercent, getUser200ResponseServiceFee.internalTransferOutPercent) &&
+        Objects.equals(this.internalTransferInMinimum, getUser200ResponseServiceFee.internalTransferInMinimum) &&
+        Objects.equals(this.internalTransferInFixed, getUser200ResponseServiceFee.internalTransferInFixed) &&
+        Objects.equals(this.internalTransferInPercent, getUser200ResponseServiceFee.internalTransferInPercent);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(cashInMinimum, cashInFixed, cashInPercent, cashOutMinimum, cashOutFixed, cashOutPercent);
+    return Objects.hash(cashInMinimum, cashInFixed, cashInPercent, cashOutMinimum, cashOutFixed, cashOutPercent, internalTransferOutMinimum, internalTransferOutFixed, internalTransferOutPercent, internalTransferInMinimum, internalTransferInFixed, internalTransferInPercent);
   }
 
   @Override
@@ -249,6 +429,12 @@ public class GetUser200ResponseServiceFee {
     sb.append("    cashOutMinimum: ").append(toIndentedString(cashOutMinimum)).append("\n");
     sb.append("    cashOutFixed: ").append(toIndentedString(cashOutFixed)).append("\n");
     sb.append("    cashOutPercent: ").append(toIndentedString(cashOutPercent)).append("\n");
+    sb.append("    internalTransferOutMinimum: ").append(toIndentedString(internalTransferOutMinimum)).append("\n");
+    sb.append("    internalTransferOutFixed: ").append(toIndentedString(internalTransferOutFixed)).append("\n");
+    sb.append("    internalTransferOutPercent: ").append(toIndentedString(internalTransferOutPercent)).append("\n");
+    sb.append("    internalTransferInMinimum: ").append(toIndentedString(internalTransferInMinimum)).append("\n");
+    sb.append("    internalTransferInFixed: ").append(toIndentedString(internalTransferInFixed)).append("\n");
+    sb.append("    internalTransferInPercent: ").append(toIndentedString(internalTransferInPercent)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -321,6 +507,36 @@ public class GetUser200ResponseServiceFee {
     // add `cashOutPercent` to the URL query string
     if (getCashOutPercent() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%scashOutPercent%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getCashOutPercent()))));
+    }
+
+    // add `internalTransferOutMinimum` to the URL query string
+    if (getInternalTransferOutMinimum() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%sinternalTransferOutMinimum%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getInternalTransferOutMinimum()))));
+    }
+
+    // add `internalTransferOutFixed` to the URL query string
+    if (getInternalTransferOutFixed() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%sinternalTransferOutFixed%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getInternalTransferOutFixed()))));
+    }
+
+    // add `internalTransferOutPercent` to the URL query string
+    if (getInternalTransferOutPercent() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%sinternalTransferOutPercent%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getInternalTransferOutPercent()))));
+    }
+
+    // add `internalTransferInMinimum` to the URL query string
+    if (getInternalTransferInMinimum() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%sinternalTransferInMinimum%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getInternalTransferInMinimum()))));
+    }
+
+    // add `internalTransferInFixed` to the URL query string
+    if (getInternalTransferInFixed() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%sinternalTransferInFixed%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getInternalTransferInFixed()))));
+    }
+
+    // add `internalTransferInPercent` to the URL query string
+    if (getInternalTransferInPercent() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%sinternalTransferInPercent%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getInternalTransferInPercent()))));
     }
 
     return joiner.toString();

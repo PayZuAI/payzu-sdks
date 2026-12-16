@@ -6,8 +6,7 @@ on:
     - cron: '0 6 * * *'
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 concurrency:
   group: generate-sdks
@@ -18,6 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-java@v4
         with:
@@ -44,9 +45,18 @@ jobs:
           npm run typecheck
           npm test
 
+      # Token do app, não o GITHUB_TOKEN: PR aberto pelo GITHUB_TOKEN não dispara os checks obrigatórios.
+      # Gerado só depois do generate e do npm ci, para nenhum script de pacote rodar com ele.
+      - name: Create app token
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.SDK_BOT_CLIENT_ID }}
+          private-key: ${{ secrets.SDK_BOT_PRIVATE_KEY }}
+
       - name: Open pull request
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
           if git diff --quiet && [ -z "$(git ls-files --others --exclude-standard)" ]; then
             echo "SDKs já em dia com openapi.json"
@@ -57,7 +67,7 @@ jobs:
           git switch -C bot/regenerate-sdks
           git add -A
           git commit -m "chore(sdks): regenerar de openapi.json"
-          git push --force origin bot/regenerate-sdks
+          git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" bot/regenerate-sdks
           if [ -z "$(gh pr list --head bot/regenerate-sdks --state open --json number --jq '.[].number')" ]; then
             gh pr create --base main --head bot/regenerate-sdks \
               --title "chore(sdks): regenerar SDKs de openapi.json" \

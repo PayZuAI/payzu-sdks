@@ -270,7 +270,7 @@ import (
 
 func main() {
 	status := "PENDING" // string | Status do depósito, vários separados por vírgula.  `PENDING` `APPROVED` `REJECTED` `EXPIRED` `COMPLETED` (optional)
-	document := "12345678901" // string | CPF ou CNPJ, apenas dígitos. (optional)
+	document := "12345678901" // string | CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato. (optional)
 	name := "John Doe" // string | Nome do pagador ou recebedor. (optional)
 	endToEndId := "E00000000202508172159kZ8dQ2mNb1x" // string | ID end-to-end do Pix. (optional)
 	amountMin := float32(10.9) // float32 | Valor mínimo. (optional)
@@ -304,7 +304,7 @@ Other parameters are passed through a pointer to a apiGetUserDepositPendingReque
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **status** | **string** | Status do depósito, vários separados por vírgula.  &#x60;PENDING&#x60; &#x60;APPROVED&#x60; &#x60;REJECTED&#x60; &#x60;EXPIRED&#x60; &#x60;COMPLETED&#x60; | 
- **document** | **string** | CPF ou CNPJ, apenas dígitos. | 
+ **document** | **string** | CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato. | 
  **name** | **string** | Nome do pagador ou recebedor. | 
  **endToEndId** | **string** | ID end-to-end do Pix. | 
  **amountMin** | **float32** | Valor mínimo. | 
@@ -646,7 +646,7 @@ func main() {
 	type_ := "DEPOSIT" // string | Tipo da transação. Aceita CSV: DEPOSIT,WITHDRAW,COMMISSION,LIQUIDATION,ADJUSTMENT. (optional)
 	method := "PIX" // string | Trilho da transação, vários separados por vírgula.  `PIX` `INTERNAL_TRANSFER` `BANK_SLIP` `TED` (optional)
 	amount := float32(15000) // float32 | Filtro por valor. Mínimo 0.01. (optional)
-	document := "12345678901" // string | CPF (11 dígitos) ou CNPJ (14 dígitos), apenas números sem formatação. (optional)
+	document := "12345678901" // string | CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato. (optional)
 	name := "Alice" // string | Filtro por nome. (optional)
 	endToEndId := "E00000000202508172159kZ8dQ2mNb1x" // string | ID end-to-end do Pix. (optional)
 	sortBy := "sortBy_example" // string | Campo pelo qual ordenar (optional) (default to "createdAt")
@@ -687,7 +687,7 @@ Name | Type | Description  | Notes
  **type_** | **string** | Tipo da transação. Aceita CSV: DEPOSIT,WITHDRAW,COMMISSION,LIQUIDATION,ADJUSTMENT. | 
  **method** | **string** | Trilho da transação, vários separados por vírgula.  &#x60;PIX&#x60; &#x60;INTERNAL_TRANSFER&#x60; &#x60;BANK_SLIP&#x60; &#x60;TED&#x60; | 
  **amount** | **float32** | Filtro por valor. Mínimo 0.01. | 
- **document** | **string** | CPF (11 dígitos) ou CNPJ (14 dígitos), apenas números sem formatação. | 
+ **document** | **string** | CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato. | 
  **name** | **string** | Filtro por nome. | 
  **endToEndId** | **string** | ID end-to-end do Pix. | 
  **sortBy** | **string** | Campo pelo qual ordenar | [default to &quot;createdAt&quot;]

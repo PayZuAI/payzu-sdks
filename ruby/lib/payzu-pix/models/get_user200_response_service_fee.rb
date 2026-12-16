@@ -1,7 +1,7 @@
 =begin
 #PayZu Pix API
 
-#API REST para operações Pix na plataforma PayZu, depósitos, saques, transferências internas, infrações, relatórios e inspeção de callback. Todos os valores estão em BRL (reais), salvo indicação explícita. A autenticação usa um token Bearer emitido durante o onboarding.  ## SDKs oficiais  - Node.js: `npm install @payzu/pix` - Python: `pip install payzu-pix` - PHP: `composer require payzu/pix` - Ruby: `gem install payzu-pix` - Java: `br.com.payzu:payzu-pix` (Maven Central) - Go: `go get github.com/PayZuAI/payzu-sdks/go/v3`  Repo: https://github.com/PayZuAI/payzu-sdks
+#API REST para operações Pix na plataforma PayZu, depósitos, saques, transferências internas, infrações, relatórios e inspeção de callback. Todos os valores estão em BRL (reais), salvo indicação explícita. A autenticação usa um token Bearer emitido durante o onboarding.  ## SDKs oficiais  - Node.js: `npm install @payzu/pix` - Python: `pip install payzu-pix` - PHP: `composer require payzu/pix` - Ruby: `gem install payzu-pix` - Java: `br.com.payzu:payzu-pix` (Maven Central) - Go: `go get github.com/PayZuAI/payzu-sdks/go/v4`  Repo: https://github.com/PayZuAI/payzu-sdks
 
 The version of the OpenAPI document: 1.8.0
 
@@ -14,7 +14,7 @@ require 'date'
 require 'time'
 
 module PayZuPix
-  # Tarifas de entrada e saída da conta, em reais.
+  # Tarifas de entrada, saída e transferência interna da conta, em reais.
   class GetUser200ResponseServiceFee < ApiModelBase
     # Piso da tarifa de entrada, em reais.
     attr_accessor :cash_in_minimum
@@ -34,6 +34,24 @@ module PayZuPix
     # Percentual da tarifa de saque.
     attr_accessor :cash_out_percent
 
+    # Piso da tarifa do pagador na transferência interna, em reais.
+    attr_accessor :internal_transfer_out_minimum
+
+    # Parcela fixa da tarifa do pagador na transferência interna, em reais.
+    attr_accessor :internal_transfer_out_fixed
+
+    # Percentual da tarifa do pagador na transferência interna.
+    attr_accessor :internal_transfer_out_percent
+
+    # Piso da tarifa do recebedor na transferência interna, em reais.
+    attr_accessor :internal_transfer_in_minimum
+
+    # Parcela fixa da tarifa do recebedor na transferência interna, em reais.
+    attr_accessor :internal_transfer_in_fixed
+
+    # Percentual da tarifa do recebedor na transferência interna.
+    attr_accessor :internal_transfer_in_percent
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -42,7 +60,13 @@ module PayZuPix
         :'cash_in_percent' => :'cashInPercent',
         :'cash_out_minimum' => :'cashOutMinimum',
         :'cash_out_fixed' => :'cashOutFixed',
-        :'cash_out_percent' => :'cashOutPercent'
+        :'cash_out_percent' => :'cashOutPercent',
+        :'internal_transfer_out_minimum' => :'internalTransferOutMinimum',
+        :'internal_transfer_out_fixed' => :'internalTransferOutFixed',
+        :'internal_transfer_out_percent' => :'internalTransferOutPercent',
+        :'internal_transfer_in_minimum' => :'internalTransferInMinimum',
+        :'internal_transfer_in_fixed' => :'internalTransferInFixed',
+        :'internal_transfer_in_percent' => :'internalTransferInPercent'
       }
     end
 
@@ -64,7 +88,13 @@ module PayZuPix
         :'cash_in_percent' => :'Float',
         :'cash_out_minimum' => :'Float',
         :'cash_out_fixed' => :'Float',
-        :'cash_out_percent' => :'Float'
+        :'cash_out_percent' => :'Float',
+        :'internal_transfer_out_minimum' => :'Float',
+        :'internal_transfer_out_fixed' => :'Float',
+        :'internal_transfer_out_percent' => :'Float',
+        :'internal_transfer_in_minimum' => :'Float',
+        :'internal_transfer_in_fixed' => :'Float',
+        :'internal_transfer_in_percent' => :'Float'
       }
     end
 
@@ -113,6 +143,30 @@ module PayZuPix
       if attributes.key?(:'cash_out_percent')
         self.cash_out_percent = attributes[:'cash_out_percent']
       end
+
+      if attributes.key?(:'internal_transfer_out_minimum')
+        self.internal_transfer_out_minimum = attributes[:'internal_transfer_out_minimum']
+      end
+
+      if attributes.key?(:'internal_transfer_out_fixed')
+        self.internal_transfer_out_fixed = attributes[:'internal_transfer_out_fixed']
+      end
+
+      if attributes.key?(:'internal_transfer_out_percent')
+        self.internal_transfer_out_percent = attributes[:'internal_transfer_out_percent']
+      end
+
+      if attributes.key?(:'internal_transfer_in_minimum')
+        self.internal_transfer_in_minimum = attributes[:'internal_transfer_in_minimum']
+      end
+
+      if attributes.key?(:'internal_transfer_in_fixed')
+        self.internal_transfer_in_fixed = attributes[:'internal_transfer_in_fixed']
+      end
+
+      if attributes.key?(:'internal_transfer_in_percent')
+        self.internal_transfer_in_percent = attributes[:'internal_transfer_in_percent']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -140,7 +194,13 @@ module PayZuPix
           cash_in_percent == o.cash_in_percent &&
           cash_out_minimum == o.cash_out_minimum &&
           cash_out_fixed == o.cash_out_fixed &&
-          cash_out_percent == o.cash_out_percent
+          cash_out_percent == o.cash_out_percent &&
+          internal_transfer_out_minimum == o.internal_transfer_out_minimum &&
+          internal_transfer_out_fixed == o.internal_transfer_out_fixed &&
+          internal_transfer_out_percent == o.internal_transfer_out_percent &&
+          internal_transfer_in_minimum == o.internal_transfer_in_minimum &&
+          internal_transfer_in_fixed == o.internal_transfer_in_fixed &&
+          internal_transfer_in_percent == o.internal_transfer_in_percent
     end
 
     # @see the `==` method
@@ -152,7 +212,7 @@ module PayZuPix
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [cash_in_minimum, cash_in_fixed, cash_in_percent, cash_out_minimum, cash_out_fixed, cash_out_percent].hash
+      [cash_in_minimum, cash_in_fixed, cash_in_percent, cash_out_minimum, cash_out_fixed, cash_out_percent, internal_transfer_out_minimum, internal_transfer_out_fixed, internal_transfer_out_percent, internal_transfer_in_minimum, internal_transfer_in_fixed, internal_transfer_in_percent].hash
     end
 
     # Builds the object from hash

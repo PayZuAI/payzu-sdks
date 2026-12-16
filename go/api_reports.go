@@ -1,7 +1,7 @@
 /*
 PayZu Pix API
 
-API REST para operações Pix na plataforma PayZu, depósitos, saques, transferências internas, infrações, relatórios e inspeção de callback. Todos os valores estão em BRL (reais), salvo indicação explícita. A autenticação usa um token Bearer emitido durante o onboarding.  ## SDKs oficiais  - Node.js: `npm install @payzu/pix` - Python: `pip install payzu-pix` - PHP: `composer require payzu/pix` - Ruby: `gem install payzu-pix` - Java: `br.com.payzu:payzu-pix` (Maven Central) - Go: `go get github.com/PayZuAI/payzu-sdks/go/v3`  Repo: https://github.com/PayZuAI/payzu-sdks
+API REST para operações Pix na plataforma PayZu, depósitos, saques, transferências internas, infrações, relatórios e inspeção de callback. Todos os valores estão em BRL (reais), salvo indicação explícita. A autenticação usa um token Bearer emitido durante o onboarding.  ## SDKs oficiais  - Node.js: `npm install @payzu/pix` - Python: `pip install payzu-pix` - PHP: `composer require payzu/pix` - Ruby: `gem install payzu-pix` - Java: `br.com.payzu:payzu-pix` (Maven Central) - Go: `go get github.com/PayZuAI/payzu-sdks/go/v4`  Repo: https://github.com/PayZuAI/payzu-sdks
 
 API version: 1.8.0
 */
@@ -617,7 +617,7 @@ func (r ApiGetUserDepositPendingRequest) Status(status string) ApiGetUserDeposit
 	return r
 }
 
-// CPF ou CNPJ, apenas dígitos.
+// CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato.
 func (r ApiGetUserDepositPendingRequest) Document(document string) ApiGetUserDepositPendingRequest {
 	r.document = &document
 	return r
@@ -1502,7 +1502,7 @@ func (r ApiGetUserTransactionsRequest) Amount(amount float32) ApiGetUserTransact
 	return r
 }
 
-// CPF (11 dígitos) ou CNPJ (14 dígitos), apenas números sem formatação.
+// CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato.
 func (r ApiGetUserTransactionsRequest) Document(document string) ApiGetUserTransactionsRequest {
 	r.document = &document
 	return r

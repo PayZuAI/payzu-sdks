@@ -1,7 +1,7 @@
 /*
 PayZu Pix API
 
-API REST para operações Pix na plataforma PayZu, depósitos, saques, transferências internas, infrações, relatórios e inspeção de callback. Todos os valores estão em BRL (reais), salvo indicação explícita. A autenticação usa um token Bearer emitido durante o onboarding.  ## SDKs oficiais  - Node.js: `npm install @payzu/pix` - Python: `pip install payzu-pix` - PHP: `composer require payzu/pix` - Ruby: `gem install payzu-pix` - Java: `br.com.payzu:payzu-pix` (Maven Central) - Go: `go get github.com/PayZuAI/payzu-sdks/go/v3`  Repo: https://github.com/PayZuAI/payzu-sdks
+API REST para operações Pix na plataforma PayZu, depósitos, saques, transferências internas, infrações, relatórios e inspeção de callback. Todos os valores estão em BRL (reais), salvo indicação explícita. A autenticação usa um token Bearer emitido durante o onboarding.  ## SDKs oficiais  - Node.js: `npm install @payzu/pix` - Python: `pip install payzu-pix` - PHP: `composer require payzu/pix` - Ruby: `gem install payzu-pix` - Java: `br.com.payzu:payzu-pix` (Maven Central) - Go: `go get github.com/PayZuAI/payzu-sdks/go/v4`  Repo: https://github.com/PayZuAI/payzu-sdks
 
 API version: 1.8.0
 */
@@ -29,9 +29,9 @@ type PostPixRequest struct {
 	GeneratedName *string `json:"generatedName,omitempty" validate:"regexp=^[a-zA-Z À-ÿ]+$"`
 	// E-mail usado para montar a cobrança.
 	GeneratedEmail *string `json:"generatedEmail,omitempty"`
-	// CPF (11 dígitos) ou CNPJ (14 dígitos) do pagador, sem pontuação e com dígitos verificadores válidos. Obrigatório a partir do valor definido na conta (PZD602).
-	GeneratedDocument *string `json:"generatedDocument,omitempty" validate:"regexp=^(\\\\d{11}|\\\\d{14})$"`
-	// Segundos até o QR Code expirar, em número inteiro.
+	// CPF (11 dígitos) ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas) do pagador, sem pontuação e com dígitos verificadores válidos. Obrigatório a partir do valor definido na conta (PZD602).
+	GeneratedDocument *string `json:"generatedDocument,omitempty" validate:"regexp=^(\\\\d{11}|[0-9A-Z]{12}\\\\d{2})$"`
+	// Segundos até o QR Code expirar, em número inteiro. A conta pode ter um teto; valor acima dele é reduzido ao teto, e sem expiresIn vale o padrão da conta, quando houver.
 	ExpiresIn *int32 `json:"expiresIn,omitempty"`
 	// Referência externa (pedido, fatura etc.). Um clientReference já usado devolve a transação criada com ele.
 	ClientReference *string `json:"clientReference,omitempty"`

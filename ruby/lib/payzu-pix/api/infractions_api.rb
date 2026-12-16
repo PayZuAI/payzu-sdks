@@ -1,7 +1,7 @@
 =begin
 #PayZu Pix API
 
-#API REST para operações Pix na plataforma PayZu, depósitos, saques, transferências internas, infrações, relatórios e inspeção de callback. Todos os valores estão em BRL (reais), salvo indicação explícita. A autenticação usa um token Bearer emitido durante o onboarding.  ## SDKs oficiais  - Node.js: `npm install @payzu/pix` - Python: `pip install payzu-pix` - PHP: `composer require payzu/pix` - Ruby: `gem install payzu-pix` - Java: `br.com.payzu:payzu-pix` (Maven Central) - Go: `go get github.com/PayZuAI/payzu-sdks/go/v3`  Repo: https://github.com/PayZuAI/payzu-sdks
+#API REST para operações Pix na plataforma PayZu, depósitos, saques, transferências internas, infrações, relatórios e inspeção de callback. Todos os valores estão em BRL (reais), salvo indicação explícita. A autenticação usa um token Bearer emitido durante o onboarding.  ## SDKs oficiais  - Node.js: `npm install @payzu/pix` - Python: `pip install payzu-pix` - PHP: `composer require payzu/pix` - Ruby: `gem install payzu-pix` - Java: `br.com.payzu:payzu-pix` (Maven Central) - Go: `go get github.com/PayZuAI/payzu-sdks/go/v4`  Repo: https://github.com/PayZuAI/payzu-sdks
 
 The version of the OpenAPI document: 1.8.0
 
@@ -376,7 +376,7 @@ module PayZuPix
     # @param id [String] ID da infração
     # @param defense [String] Texto da defesa (máx: 1000 caracteres)
     # @param [Hash] opts the optional parameters
-    # @option opts [Array<File>] :files Arquivos de evidência: até 5 arquivos, 10 MB cada e 10 MB no total. Arquivos .exe, .msi, .bat, .sh e .cmd são recusados.
+    # @option opts [Array<File>] :files Arquivos de evidência: até 5 arquivos, 10 MB cada e 10 MB no total. Aceita .pdf, .png, .jpg, .jpeg, .webp, .txt e .csv; a extensão precisa bater com o tipo MIME e com o conteúdo do arquivo.
     # @return [Defense]
     def post_infractions_defense(id, defense, opts = {})
       data, _status_code, _headers = post_infractions_defense_with_http_info(id, defense, opts)
@@ -388,7 +388,7 @@ module PayZuPix
     # @param id [String] ID da infração
     # @param defense [String] Texto da defesa (máx: 1000 caracteres)
     # @param [Hash] opts the optional parameters
-    # @option opts [Array<File>] :files Arquivos de evidência: até 5 arquivos, 10 MB cada e 10 MB no total. Arquivos .exe, .msi, .bat, .sh e .cmd são recusados.
+    # @option opts [Array<File>] :files Arquivos de evidência: até 5 arquivos, 10 MB cada e 10 MB no total. Aceita .pdf, .png, .jpg, .jpeg, .webp, .txt e .csv; a extensão precisa bater com o tipo MIME e com o conteúdo do arquivo.
     # @return [Array<(Defense, Integer, Hash)>] Defense data, response status code and response headers
     def post_infractions_defense_with_http_info(id, defense, opts = {})
       if @api_client.config.debugging

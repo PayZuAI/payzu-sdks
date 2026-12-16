@@ -323,7 +323,7 @@ with payzu_pix.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = payzu_pix.ReportsApi(api_client)
     status = 'PENDING' # str | Status do depósito, vários separados por vírgula.  `PENDING` `APPROVED` `REJECTED` `EXPIRED` `COMPLETED` (optional)
-    document = '12345678901' # str | CPF ou CNPJ, apenas dígitos. (optional)
+    document = '12345678901' # str | CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato. (optional)
     name = 'John Doe' # str | Nome do pagador ou recebedor. (optional)
     end_to_end_id = 'E00000000202508172159kZ8dQ2mNb1x' # str | ID end-to-end do Pix. (optional)
     amount_min = 10.9 # float | Valor mínimo. (optional)
@@ -350,7 +350,7 @@ with payzu_pix.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **status** | **str**| Status do depósito, vários separados por vírgula.  &#x60;PENDING&#x60; &#x60;APPROVED&#x60; &#x60;REJECTED&#x60; &#x60;EXPIRED&#x60; &#x60;COMPLETED&#x60; | [optional] 
- **document** | **str**| CPF ou CNPJ, apenas dígitos. | [optional] 
+ **document** | **str**| CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato. | [optional] 
  **name** | **str**| Nome do pagador ou recebedor. | [optional] 
  **end_to_end_id** | **str**| ID end-to-end do Pix. | [optional] 
  **amount_min** | **float**| Valor mínimo. | [optional] 
@@ -761,7 +761,7 @@ with payzu_pix.ApiClient(configuration) as api_client:
     type = 'DEPOSIT' # str | Tipo da transação. Aceita CSV: DEPOSIT,WITHDRAW,COMMISSION,LIQUIDATION,ADJUSTMENT. (optional)
     method = 'PIX' # str | Trilho da transação, vários separados por vírgula.  `PIX` `INTERNAL_TRANSFER` `BANK_SLIP` `TED` (optional)
     amount = 15000 # float | Filtro por valor. Mínimo 0.01. (optional)
-    document = '12345678901' # str | CPF (11 dígitos) ou CNPJ (14 dígitos), apenas números sem formatação. (optional)
+    document = '12345678901' # str | CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato. (optional)
     name = 'Alice' # str | Filtro por nome. (optional)
     end_to_end_id = 'E00000000202508172159kZ8dQ2mNb1x' # str | ID end-to-end do Pix. (optional)
     sort_by = createdAt # str | Campo pelo qual ordenar (optional) (default to createdAt)
@@ -795,7 +795,7 @@ Name | Type | Description  | Notes
  **type** | **str**| Tipo da transação. Aceita CSV: DEPOSIT,WITHDRAW,COMMISSION,LIQUIDATION,ADJUSTMENT. | [optional] 
  **method** | **str**| Trilho da transação, vários separados por vírgula.  &#x60;PIX&#x60; &#x60;INTERNAL_TRANSFER&#x60; &#x60;BANK_SLIP&#x60; &#x60;TED&#x60; | [optional] 
  **amount** | **float**| Filtro por valor. Mínimo 0.01. | [optional] 
- **document** | **str**| CPF (11 dígitos) ou CNPJ (14 dígitos), apenas números sem formatação. | [optional] 
+ **document** | **str**| CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato. | [optional] 
  **name** | **str**| Filtro por nome. | [optional] 
  **end_to_end_id** | **str**| ID end-to-end do Pix. | [optional] 
  **sort_by** | **str**| Campo pelo qual ordenar | [optional] [default to createdAt]

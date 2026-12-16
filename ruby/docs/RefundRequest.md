@@ -4,7 +4,7 @@
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **amount** | **Float** | Valor a devolver. | [optional] |
+| **amount** | **Float** | Valor a devolver, em reais, com no máximo 2 casas decimais. | [optional] |
 | **description** | **String** | Descrição livre da devolução. | [optional] |
 | **client_reference** | **String** | Chave de idempotência. | [optional] |
 

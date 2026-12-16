@@ -1,6 +1,6 @@
 /*
  * PayZu Pix API
- * API REST para operações Pix na plataforma PayZu, depósitos, saques, transferências internas, infrações, relatórios e inspeção de callback. Todos os valores estão em BRL (reais), salvo indicação explícita. A autenticação usa um token Bearer emitido durante o onboarding.  ## SDKs oficiais  - Node.js: `npm install @payzu/pix` - Python: `pip install payzu-pix` - PHP: `composer require payzu/pix` - Ruby: `gem install payzu-pix` - Java: `br.com.payzu:payzu-pix` (Maven Central) - Go: `go get github.com/PayZuAI/payzu-sdks/go/v3`  Repo: https://github.com/PayZuAI/payzu-sdks
+ * API REST para operações Pix na plataforma PayZu, depósitos, saques, transferências internas, infrações, relatórios e inspeção de callback. Todos os valores estão em BRL (reais), salvo indicação explícita. A autenticação usa um token Bearer emitido durante o onboarding.  ## SDKs oficiais  - Node.js: `npm install @payzu/pix` - Python: `pip install payzu-pix` - PHP: `composer require payzu/pix` - Ruby: `gem install payzu-pix` - Java: `br.com.payzu:payzu-pix` (Maven Central) - Go: `go get github.com/PayZuAI/payzu-sdks/go/v4`  Repo: https://github.com/PayZuAI/payzu-sdks
  *
  * The version of the OpenAPI document: 1.8.0
  * 
@@ -809,7 +809,7 @@ public class InfractionsApi {
    * Cria uma defesa para uma infração específica.
    * @param id ID da infração (required)
    * @param defense Texto da defesa (máx: 1000 caracteres) (required)
-   * @param files Arquivos de evidência: até 5 arquivos, 10 MB cada e 10 MB no total. Arquivos .exe, .msi, .bat, .sh e .cmd são recusados. (optional)
+   * @param files Arquivos de evidência: até 5 arquivos, 10 MB cada e 10 MB no total. Aceita .pdf, .png, .jpg, .jpeg, .webp, .txt e .csv; a extensão precisa bater com o tipo MIME e com o conteúdo do arquivo. (optional)
    * @return Defense
    * @throws ApiException if fails to make API call
    */
@@ -822,7 +822,7 @@ public class InfractionsApi {
    * Cria uma defesa para uma infração específica.
    * @param id ID da infração (required)
    * @param defense Texto da defesa (máx: 1000 caracteres) (required)
-   * @param files Arquivos de evidência: até 5 arquivos, 10 MB cada e 10 MB no total. Arquivos .exe, .msi, .bat, .sh e .cmd são recusados. (optional)
+   * @param files Arquivos de evidência: até 5 arquivos, 10 MB cada e 10 MB no total. Aceita .pdf, .png, .jpg, .jpeg, .webp, .txt e .csv; a extensão precisa bater com o tipo MIME e com o conteúdo do arquivo. (optional)
    * @param headers Optional headers to include in the request
    * @return Defense
    * @throws ApiException if fails to make API call
@@ -837,7 +837,7 @@ public class InfractionsApi {
    * Cria uma defesa para uma infração específica.
    * @param id ID da infração (required)
    * @param defense Texto da defesa (máx: 1000 caracteres) (required)
-   * @param files Arquivos de evidência: até 5 arquivos, 10 MB cada e 10 MB no total. Arquivos .exe, .msi, .bat, .sh e .cmd são recusados. (optional)
+   * @param files Arquivos de evidência: até 5 arquivos, 10 MB cada e 10 MB no total. Aceita .pdf, .png, .jpg, .jpeg, .webp, .txt e .csv; a extensão precisa bater com o tipo MIME e com o conteúdo do arquivo. (optional)
    * @return ApiResponse&lt;Defense&gt;
    * @throws ApiException if fails to make API call
    */
@@ -850,7 +850,7 @@ public class InfractionsApi {
    * Cria uma defesa para uma infração específica.
    * @param id ID da infração (required)
    * @param defense Texto da defesa (máx: 1000 caracteres) (required)
-   * @param files Arquivos de evidência: até 5 arquivos, 10 MB cada e 10 MB no total. Arquivos .exe, .msi, .bat, .sh e .cmd são recusados. (optional)
+   * @param files Arquivos de evidência: até 5 arquivos, 10 MB cada e 10 MB no total. Aceita .pdf, .png, .jpg, .jpeg, .webp, .txt e .csv; a extensão precisa bater com o tipo MIME e com o conteúdo do arquivo. (optional)
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;Defense&gt;
    * @throws ApiException if fails to make API call

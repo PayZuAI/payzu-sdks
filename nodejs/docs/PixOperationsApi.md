@@ -322,6 +322,7 @@ example().catch(console.error);
 | **403** |  |  -  |
 | **422** | Operação recusada |  -  |
 | **424** | Falha na instituição financeira |  -  |
+| **429** | Limite de requisições excedido |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 

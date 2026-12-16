@@ -3,7 +3,7 @@
   "info": {
     "version": "1.8.0",
     "title": "PayZu Pix API",
-    "description": "API REST para operações Pix na plataforma PayZu, depósitos, saques, transferências internas, infrações, relatórios e inspeção de callback. Todos os valores estão em BRL (reais), salvo indicação explícita. A autenticação usa um token Bearer emitido durante o onboarding.\n\n## SDKs oficiais\n\n- Node.js: `npm install @payzu/pix`\n- Python: `pip install payzu-pix`\n- PHP: `composer require payzu/pix`\n- Ruby: `gem install payzu-pix`\n- Java: `br.com.payzu:payzu-pix` (Maven Central)\n- Go: `go get github.com/PayZuAI/payzu-sdks/go/v3`\n\nRepo: https://github.com/PayZuAI/payzu-sdks",
+    "description": "API REST para operações Pix na plataforma PayZu, depósitos, saques, transferências internas, infrações, relatórios e inspeção de callback. Todos os valores estão em BRL (reais), salvo indicação explícita. A autenticação usa um token Bearer emitido durante o onboarding.\n\n## SDKs oficiais\n\n- Node.js: `npm install @payzu/pix`\n- Python: `pip install payzu-pix`\n- PHP: `composer require payzu/pix`\n- Ruby: `gem install payzu-pix`\n- Java: `br.com.payzu:payzu-pix` (Maven Central)\n- Go: `go get github.com/PayZuAI/payzu-sdks/go/v4`\n\nRepo: https://github.com/PayZuAI/payzu-sdks",
     "contact": {
       "name": "Suporte PayZu",
       "url": "https://suporte.payzu.com.br"
@@ -350,6 +350,30 @@
                       "statusCode": 424,
                       "requestId": "cmbz0f8qk0001js04hp3e2n0f",
                       "retryAfterSeconds": 5
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Limite de requisições excedido",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "examples": {
+                  "PZG429": {
+                    "summary": "Limite de criação de depósitos atingido. Tente novamente em breve.",
+                    "value": {
+                      "status": "ERROR",
+                      "error": "Too Many Requests",
+                      "errorCode": "PZG429",
+                      "message": "Limite de criação de depósitos atingido. Tente novamente em breve.",
+                      "statusCode": 429,
+                      "requestId": "cmbz0f8qk0001js04hp3e2n0f",
+                      "retryAfterSeconds": 60
                     }
                   }
                 }
@@ -1896,6 +1920,61 @@
                       "statusCode": 422,
                       "requestId": "cmbz0f8qk0001js04hp3e2n0f"
                     }
+                  },
+                  "PZS209": {
+                    "summary": "Limite noturno de saque excedido. Disponível nesta noite: R$ 500,00.",
+                    "value": {
+                      "status": "ERROR",
+                      "error": "Unprocessable Entity",
+                      "errorCode": "PZS209",
+                      "message": "Limite noturno de saque excedido. Disponível nesta noite: R$ 500,00.",
+                      "statusCode": 422,
+                      "requestId": "cmbz0f8qk0001js04hp3e2n0f"
+                    }
+                  },
+                  "PZS211": {
+                    "summary": "Limite mensal de saque excedido. Disponível neste mês: R$ 500,00.",
+                    "value": {
+                      "status": "ERROR",
+                      "error": "Unprocessable Entity",
+                      "errorCode": "PZS211",
+                      "message": "Limite mensal de saque excedido. Disponível neste mês: R$ 500,00.",
+                      "statusCode": 422,
+                      "requestId": "cmbz0f8qk0001js04hp3e2n0f"
+                    }
+                  },
+                  "PZS212": {
+                    "summary": "Quantidade máxima de operações do período atingida: 10.",
+                    "value": {
+                      "status": "ERROR",
+                      "error": "Unprocessable Entity",
+                      "errorCode": "PZS212",
+                      "message": "Quantidade máxima de operações do período atingida: 10.",
+                      "statusCode": 422,
+                      "requestId": "cmbz0f8qk0001js04hp3e2n0f"
+                    }
+                  },
+                  "PZS213": {
+                    "summary": "O valor máximo por operação na janela noturna é R$ 1.000,00.",
+                    "value": {
+                      "status": "ERROR",
+                      "error": "Unprocessable Entity",
+                      "errorCode": "PZS213",
+                      "message": "O valor máximo por operação na janela noturna é R$ 1.000,00.",
+                      "statusCode": 422,
+                      "requestId": "cmbz0f8qk0001js04hp3e2n0f"
+                    }
+                  },
+                  "PZS214": {
+                    "summary": "Limite semanal de saque excedido. Disponível nesta semana: R$ 500,00.",
+                    "value": {
+                      "status": "ERROR",
+                      "error": "Unprocessable Entity",
+                      "errorCode": "PZS214",
+                      "message": "Limite semanal de saque excedido. Disponível nesta semana: R$ 500,00.",
+                      "statusCode": 422,
+                      "requestId": "cmbz0f8qk0001js04hp3e2n0f"
+                    }
                   }
                 }
               }
@@ -1919,6 +1998,30 @@
                       "statusCode": 424,
                       "requestId": "cmbz0f8qk0001js04hp3e2n0f",
                       "retryAfterSeconds": 5
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Limite de requisições excedido",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "examples": {
+                  "PZG429": {
+                    "summary": "Limite de saques atingido. Tente novamente em breve.",
+                    "value": {
+                      "status": "ERROR",
+                      "error": "Too Many Requests",
+                      "errorCode": "PZG429",
+                      "message": "Limite de saques atingido. Tente novamente em breve.",
+                      "statusCode": 429,
+                      "requestId": "cmbz0f8qk0001js04hp3e2n0f",
+                      "retryAfterSeconds": 60
                     }
                   }
                 }
@@ -3062,9 +3165,33 @@
                         "cashOutPercent": {
                           "type": "number",
                           "description": "Percentual da tarifa de saque."
+                        },
+                        "internalTransferOutMinimum": {
+                          "type": "number",
+                          "description": "Piso da tarifa do pagador na transferência interna, em reais."
+                        },
+                        "internalTransferOutFixed": {
+                          "type": "number",
+                          "description": "Parcela fixa da tarifa do pagador na transferência interna, em reais."
+                        },
+                        "internalTransferOutPercent": {
+                          "type": "number",
+                          "description": "Percentual da tarifa do pagador na transferência interna."
+                        },
+                        "internalTransferInMinimum": {
+                          "type": "number",
+                          "description": "Piso da tarifa do recebedor na transferência interna, em reais."
+                        },
+                        "internalTransferInFixed": {
+                          "type": "number",
+                          "description": "Parcela fixa da tarifa do recebedor na transferência interna, em reais."
+                        },
+                        "internalTransferInPercent": {
+                          "type": "number",
+                          "description": "Percentual da tarifa do recebedor na transferência interna."
                         }
                       },
-                      "description": "Tarifas de entrada e saída da conta, em reais."
+                      "description": "Tarifas de entrada, saída e transferência interna da conta, em reais."
                     },
                     "DailyWithdrawLimit": {
                       "type": [
@@ -3118,7 +3245,13 @@
                         "cashInPercent": 0,
                         "cashOutMinimum": 0,
                         "cashOutFixed": 0,
-                        "cashOutPercent": 0
+                        "cashOutPercent": 0,
+                        "internalTransferOutMinimum": 0,
+                        "internalTransferOutFixed": 0,
+                        "internalTransferOutPercent": 0,
+                        "internalTransferInMinimum": 0,
+                        "internalTransferInFixed": 0,
+                        "internalTransferInPercent": 0
                       },
                       "DailyWithdrawLimit": {
                         "limit": 50000,
@@ -3455,10 +3588,10 @@
             "in": "query",
             "name": "document",
             "required": false,
-            "description": "CPF (11 dígitos) ou CNPJ (14 dígitos), apenas números sem formatação.",
+            "description": "CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato.",
             "schema": {
               "type": "string",
-              "pattern": "^[0-9]{11,14}$"
+              "pattern": "^(\\d{11,14}|[0-9A-Z]{12}\\d{2})$"
             },
             "example": "12345678901"
           },
@@ -4871,7 +5004,7 @@
             }
           },
           "400": {
-            "description": "Requisição ou arquivo inválido: arquivos acima de 10 MB no total ou com extensão bloqueada",
+            "description": "Requisição ou arquivo inválido: arquivos acima de 10 MB no total ou com extensão fora da lista aceita ou que não bate com o tipo MIME e o conteúdo do arquivo",
             "content": {
               "application/json": {
                 "schema": {
@@ -5623,7 +5756,7 @@
             }
           },
           "422": {
-            "description": "Saldo insuficiente",
+            "description": "Operação recusada",
             "content": {
               "application/json": {
                 "schema": {
@@ -5653,12 +5786,100 @@
                     }
                   },
                   "PZC202": {
-                    "summary": "O valor da transferência não cobre a taxa de cash-in do recebedor.",
+                    "summary": "O valor da transferência não cobre a tarifa do recebedor.",
                     "value": {
                       "status": "ERROR",
                       "error": "Unprocessable Entity",
                       "errorCode": "PZC202",
-                      "message": "O valor da transferência não cobre a taxa de cash-in do recebedor.",
+                      "message": "O valor da transferência não cobre a tarifa do recebedor.",
+                      "statusCode": 422,
+                      "requestId": "cmbz0f8qk0001js04hp3e2n0f"
+                    }
+                  },
+                  "PZC203": {
+                    "summary": "Recebedor sem tarifa configurada.",
+                    "value": {
+                      "status": "ERROR",
+                      "error": "Unprocessable Entity",
+                      "errorCode": "PZC203",
+                      "message": "Recebedor sem tarifa configurada.",
+                      "statusCode": 422,
+                      "requestId": "cmbz0f8qk0001js04hp3e2n0f"
+                    }
+                  },
+                  "PZS202": {
+                    "summary": "Limite diário de transferência interna excedido.",
+                    "value": {
+                      "status": "ERROR",
+                      "error": "Unprocessable Entity",
+                      "errorCode": "PZS202",
+                      "message": "Limite diário de transferência interna excedido.",
+                      "statusCode": 422,
+                      "requestId": "cmbz0f8qk0001js04hp3e2n0f"
+                    }
+                  },
+                  "PZS206": {
+                    "summary": "Limite diário não configurado para esta conta.",
+                    "value": {
+                      "status": "ERROR",
+                      "error": "Unprocessable Entity",
+                      "errorCode": "PZS206",
+                      "message": "Limite diário não configurado para esta conta.",
+                      "statusCode": 422,
+                      "requestId": "cmbz0f8qk0001js04hp3e2n0f"
+                    }
+                  },
+                  "PZS209": {
+                    "summary": "Limite noturno de transferência interna excedido. Disponível nesta noite: R$ 500,00.",
+                    "value": {
+                      "status": "ERROR",
+                      "error": "Unprocessable Entity",
+                      "errorCode": "PZS209",
+                      "message": "Limite noturno de transferência interna excedido. Disponível nesta noite: R$ 500,00.",
+                      "statusCode": 422,
+                      "requestId": "cmbz0f8qk0001js04hp3e2n0f"
+                    }
+                  },
+                  "PZS211": {
+                    "summary": "Limite mensal de transferência interna excedido. Disponível neste mês: R$ 500,00.",
+                    "value": {
+                      "status": "ERROR",
+                      "error": "Unprocessable Entity",
+                      "errorCode": "PZS211",
+                      "message": "Limite mensal de transferência interna excedido. Disponível neste mês: R$ 500,00.",
+                      "statusCode": 422,
+                      "requestId": "cmbz0f8qk0001js04hp3e2n0f"
+                    }
+                  },
+                  "PZS212": {
+                    "summary": "Quantidade máxima de operações do período atingida: 10.",
+                    "value": {
+                      "status": "ERROR",
+                      "error": "Unprocessable Entity",
+                      "errorCode": "PZS212",
+                      "message": "Quantidade máxima de operações do período atingida: 10.",
+                      "statusCode": 422,
+                      "requestId": "cmbz0f8qk0001js04hp3e2n0f"
+                    }
+                  },
+                  "PZS213": {
+                    "summary": "O valor máximo por operação na janela noturna é R$ 1.000,00.",
+                    "value": {
+                      "status": "ERROR",
+                      "error": "Unprocessable Entity",
+                      "errorCode": "PZS213",
+                      "message": "O valor máximo por operação na janela noturna é R$ 1.000,00.",
+                      "statusCode": 422,
+                      "requestId": "cmbz0f8qk0001js04hp3e2n0f"
+                    }
+                  },
+                  "PZS214": {
+                    "summary": "Limite semanal de transferência interna excedido. Disponível nesta semana: R$ 500,00.",
+                    "value": {
+                      "status": "ERROR",
+                      "error": "Unprocessable Entity",
+                      "errorCode": "PZS214",
+                      "message": "Limite semanal de transferência interna excedido. Disponível nesta semana: R$ 500,00.",
                       "statusCode": 422,
                       "requestId": "cmbz0f8qk0001js04hp3e2n0f"
                     }
@@ -5676,12 +5897,12 @@
                 },
                 "examples": {
                   "PZG429": {
-                    "summary": "Limite de requisições atingido. Tente novamente em breve.",
+                    "summary": "Limite de transferências internas atingido. Tente novamente em breve.",
                     "value": {
                       "status": "ERROR",
                       "error": "Too Many Requests",
                       "errorCode": "PZG429",
-                      "message": "Limite de requisições atingido. Tente novamente em breve.",
+                      "message": "Limite de transferências internas atingido. Tente novamente em breve.",
                       "statusCode": 429,
                       "requestId": "cmbz0f8qk0001js04hp3e2n0f",
                       "retryAfterSeconds": 60
@@ -7779,6 +8000,23 @@
                         {
                           "field": "amount",
                           "message": "Too small: expected number to be >0"
+                        }
+                      ]
+                    }
+                  },
+                  "centavos": {
+                    "summary": "Valor com mais de 2 casas decimais",
+                    "value": {
+                      "status": "ERROR",
+                      "error": "Bad Request",
+                      "errorCode": "PZV001",
+                      "message": "Dados inválidos. Verifique os campos informados.",
+                      "statusCode": 400,
+                      "requestId": "cmbz0f8qk0001js04hp3e2n0f",
+                      "details": [
+                        {
+                          "field": "amount",
+                          "message": "O valor deve ter no máximo 2 casas decimais (centavos)."
                         }
                       ]
                     }
@@ -10746,10 +10984,10 @@
             "required": false,
             "schema": {
               "type": "string",
-              "pattern": "^[0-9]{11,14}$"
+              "pattern": "^(\\d{11,14}|[0-9A-Z]{12}\\d{2})$"
             },
             "example": "12345678901",
-            "description": "CPF ou CNPJ, apenas dígitos."
+            "description": "CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato."
           },
           {
             "in": "query",
@@ -11765,7 +12003,7 @@
                           },
                           "cnpj": {
                             "type": "string",
-                            "pattern": "^\\d{14}$",
+                            "pattern": "^(\\d{11}|[0-9A-Z]{12}\\d{2})$",
                             "example": "12345678000199"
                           },
                           "description": {
@@ -12961,7 +13199,7 @@
     "INFRACTION_CHANGED": {
       "post": {
         "summary": "Infração MED atualizada",
-        "description": "Sai quando uma infração MED sobre um Pix recebido é aberta, muda de status ou recebe o resultado da análise, inclusive no encerramento automático. O corpo traz a transação com o status atual e os dados da infração em `infraction`. O reenvio pode vir sem `infraction`: consulte a infração em GET /user/infractions, com o `id` da transação no filtro `transactionId`.",
+        "description": "Sai quando uma infração MED sobre um Pix recebido é aberta, muda de status ou recebe o resultado da análise, inclusive no encerramento automático. O corpo traz a transação com o status atual e os dados da infração em `infraction`.",
         "operationId": "webhook_infraction_changed",
         "tags": [
           "Webhook Events"
@@ -13914,13 +14152,13 @@
           },
           "generatedDocument": {
             "type": "string",
-            "description": "CPF (11 dígitos) ou CNPJ (14 dígitos) do pagador, sem pontuação e com dígitos verificadores válidos. Obrigatório a partir do valor definido na conta (PZD602).",
+            "description": "CPF (11 dígitos) ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas) do pagador, sem pontuação e com dígitos verificadores válidos. Obrigatório a partir do valor definido na conta (PZD602).",
             "example": "12345678901",
-            "pattern": "^(\\d{11}|\\d{14})$"
+            "pattern": "^(\\d{11}|[0-9A-Z]{12}\\d{2})$"
           },
           "expiresIn": {
             "type": "integer",
-            "description": "Segundos até o QR Code expirar, em número inteiro.",
+            "description": "Segundos até o QR Code expirar, em número inteiro. A conta pode ter um teto; valor acima dele é reduzido ao teto, e sem expiresIn vale o padrão da conta, quando houver.",
             "example": 600,
             "maximum": 172000,
             "minimum": 60
@@ -13970,7 +14208,7 @@
           },
           "pixKey": {
             "type": "string",
-            "description": "Chave Pix de destino no formato do pixType: CPF ou CNPJ com dígitos verificadores válidos e sem pontuação, celular como +55 seguido de DDD e número, e-mail ou chave aleatória (EVP).",
+            "description": "Chave Pix de destino no formato do pixType: CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas) com dígitos verificadores válidos e sem pontuação, celular como +55 seguido de DDD e número, e-mail ou chave aleatória (EVP).",
             "example": "teste@teste.com"
           },
           "pixType": {
@@ -14075,7 +14313,7 @@
               "type": "string",
               "format": "binary"
             },
-            "description": "Arquivos de evidência: até 5 arquivos, 10 MB cada e 10 MB no total. Arquivos .exe, .msi, .bat, .sh e .cmd são recusados."
+            "description": "Arquivos de evidência: até 5 arquivos, 10 MB cada e 10 MB no total. Aceita .pdf, .png, .jpg, .jpeg, .webp, .txt e .csv; a extensão precisa bater com o tipo MIME e com o conteúdo do arquivo."
           }
         }
       },
@@ -14335,7 +14573,7 @@
         "properties": {
           "amount": {
             "type": "number",
-            "description": "Valor a devolver.",
+            "description": "Valor a devolver, em reais, com no máximo 2 casas decimais.",
             "example": 30.5,
             "exclusiveMinimum": 0
           },
@@ -18145,7 +18383,7 @@
           },
           "infraction": {
             "$ref": "#/components/schemas/InfractionChangedData",
-            "description": "Dados da infração. O reenvio pode vir sem `infraction`: consulte a infração em GET /user/infractions, com o `id` da transação no filtro `transactionId`."
+            "description": "Dados da infração."
           }
         },
         "required": [

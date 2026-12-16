@@ -244,7 +244,7 @@ public class Example {
 | **401** | Falha de autenticação |  -  |
 | **403** | Sem permissão para transferir |  -  |
 | **409** | Conflito com o estado atual do recurso |  -  |
-| **422** | Saldo insuficiente |  -  |
+| **422** | Operação recusada |  -  |
 | **429** | Limite de requisições excedido |  -  |
 
 ## postInternalTransferWithHttpInfo
@@ -323,6 +323,6 @@ ApiResponse<[**Transaction**](Transaction.md)>
 | **401** | Falha de autenticação |  -  |
 | **403** | Sem permissão para transferir |  -  |
 | **409** | Conflito com o estado atual do recurso |  -  |
-| **422** | Saldo insuficiente |  -  |
+| **422** | Operação recusada |  -  |
 | **429** | Limite de requisições excedido |  -  |
 

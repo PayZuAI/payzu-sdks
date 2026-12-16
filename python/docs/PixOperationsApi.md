@@ -346,6 +346,7 @@ Name | Type | Description  | Notes
 **403** |  |  -  |
 **422** | Operação recusada |  -  |
 **424** | Falha na instituição financeira |  -  |
+**429** | Limite de requisições excedido |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

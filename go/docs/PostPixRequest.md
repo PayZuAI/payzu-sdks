@@ -8,8 +8,8 @@ Name | Type | Description | Notes
 **CallbackUrl** | Pointer to **string** | URL para notificações da transação: http ou https, pública, sem usuário e senha e sem IPv6 literal. | [optional] 
 **GeneratedName** | Pointer to **string** | Nome usado para montar a cobrança. | [optional] 
 **GeneratedEmail** | Pointer to **string** | E-mail usado para montar a cobrança. | [optional] 
-**GeneratedDocument** | Pointer to **string** | CPF (11 dígitos) ou CNPJ (14 dígitos) do pagador, sem pontuação e com dígitos verificadores válidos. Obrigatório a partir do valor definido na conta (PZD602). | [optional] 
-**ExpiresIn** | Pointer to **int32** | Segundos até o QR Code expirar, em número inteiro. | [optional] 
+**GeneratedDocument** | Pointer to **string** | CPF (11 dígitos) ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas) do pagador, sem pontuação e com dígitos verificadores válidos. Obrigatório a partir do valor definido na conta (PZD602). | [optional] 
+**ExpiresIn** | Pointer to **int32** | Segundos até o QR Code expirar, em número inteiro. A conta pode ter um teto; valor acima dele é reduzido ao teto, e sem expiresIn vale o padrão da conta, quando houver. | [optional] 
 **ClientReference** | Pointer to **string** | Referência externa (pedido, fatura etc.). Um clientReference já usado devolve a transação criada com ele. | [optional] 
 **VirtualAccount** | Pointer to **string** | Subconta para separar lojas ou filiais. | [optional] 
 

@@ -742,7 +742,7 @@ public class Example {
         InfractionsApi apiInstance = new InfractionsApi(defaultClient);
         String id = "cm3w7n2p60002q8f2h7d3z5cf"; // String | ID da infração
         String defense = "defense_example"; // String | Texto da defesa (máx: 1000 caracteres)
-        List<File> files = Arrays.asList(); // List<File> | Arquivos de evidência: até 5 arquivos, 10 MB cada e 10 MB no total. Arquivos .exe, .msi, .bat, .sh e .cmd são recusados.
+        List<File> files = Arrays.asList(); // List<File> | Arquivos de evidência: até 5 arquivos, 10 MB cada e 10 MB no total. Aceita .pdf, .png, .jpg, .jpeg, .webp, .txt e .csv; a extensão precisa bater com o tipo MIME e com o conteúdo do arquivo.
         try {
             Defense result = apiInstance.postInfractionsDefense(id, defense, files);
             System.out.println(result);
@@ -764,7 +764,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **id** | **String**| ID da infração | |
 | **defense** | **String**| Texto da defesa (máx: 1000 caracteres) | |
-| **files** | **List&lt;File&gt;**| Arquivos de evidência: até 5 arquivos, 10 MB cada e 10 MB no total. Arquivos .exe, .msi, .bat, .sh e .cmd são recusados. | [optional] |
+| **files** | **List&lt;File&gt;**| Arquivos de evidência: até 5 arquivos, 10 MB cada e 10 MB no total. Aceita .pdf, .png, .jpg, .jpeg, .webp, .txt e .csv; a extensão precisa bater com o tipo MIME e com o conteúdo do arquivo. | [optional] |
 
 ### Return type
 
@@ -784,7 +784,7 @@ public class Example {
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **201** | Defesa criada |  -  |
-| **400** | Requisição ou arquivo inválido: arquivos acima de 10 MB no total ou com extensão bloqueada |  -  |
+| **400** | Requisição ou arquivo inválido: arquivos acima de 10 MB no total ou com extensão fora da lista aceita ou que não bate com o tipo MIME e o conteúdo do arquivo |  -  |
 | **401** | Falha de autenticação |  -  |
 | **403** | Operação não permitida |  -  |
 | **404** | Infração não encontrada |  -  |
@@ -823,7 +823,7 @@ public class Example {
         InfractionsApi apiInstance = new InfractionsApi(defaultClient);
         String id = "cm3w7n2p60002q8f2h7d3z5cf"; // String | ID da infração
         String defense = "defense_example"; // String | Texto da defesa (máx: 1000 caracteres)
-        List<File> files = Arrays.asList(); // List<File> | Arquivos de evidência: até 5 arquivos, 10 MB cada e 10 MB no total. Arquivos .exe, .msi, .bat, .sh e .cmd são recusados.
+        List<File> files = Arrays.asList(); // List<File> | Arquivos de evidência: até 5 arquivos, 10 MB cada e 10 MB no total. Aceita .pdf, .png, .jpg, .jpeg, .webp, .txt e .csv; a extensão precisa bater com o tipo MIME e com o conteúdo do arquivo.
         try {
             ApiResponse<Defense> response = apiInstance.postInfractionsDefenseWithHttpInfo(id, defense, files);
             System.out.println("Status code: " + response.getStatusCode());
@@ -847,7 +847,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **id** | **String**| ID da infração | |
 | **defense** | **String**| Texto da defesa (máx: 1000 caracteres) | |
-| **files** | **List&lt;File&gt;**| Arquivos de evidência: até 5 arquivos, 10 MB cada e 10 MB no total. Arquivos .exe, .msi, .bat, .sh e .cmd são recusados. | [optional] |
+| **files** | **List&lt;File&gt;**| Arquivos de evidência: até 5 arquivos, 10 MB cada e 10 MB no total. Aceita .pdf, .png, .jpg, .jpeg, .webp, .txt e .csv; a extensão precisa bater com o tipo MIME e com o conteúdo do arquivo. | [optional] |
 
 ### Return type
 
@@ -867,7 +867,7 @@ ApiResponse<[**Defense**](Defense.md)>
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **201** | Defesa criada |  -  |
-| **400** | Requisição ou arquivo inválido: arquivos acima de 10 MB no total ou com extensão bloqueada |  -  |
+| **400** | Requisição ou arquivo inválido: arquivos acima de 10 MB no total ou com extensão fora da lista aceita ou que não bate com o tipo MIME e o conteúdo do arquivo |  -  |
 | **401** | Falha de autenticação |  -  |
 | **403** | Operação não permitida |  -  |
 | **404** | Infração não encontrada |  -  |

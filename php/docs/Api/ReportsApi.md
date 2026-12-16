@@ -249,7 +249,7 @@ $apiInstance = new PayZu\Pix\Api\ReportsApi(
     $config
 );
 $status = PENDING; // string | Status do depósito, vários separados por vírgula.  `PENDING` `APPROVED` `REJECTED` `EXPIRED` `COMPLETED`
-$document = 12345678901; // string | CPF ou CNPJ, apenas dígitos.
+$document = 12345678901; // string | CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato.
 $name = John Doe; // string | Nome do pagador ou recebedor.
 $end_to_end_id = E00000000202508172159kZ8dQ2mNb1x; // string | ID end-to-end do Pix.
 $amount_min = 10.9; // float | Valor mínimo.
@@ -272,7 +272,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **status** | **string**| Status do depósito, vários separados por vírgula.  &#x60;PENDING&#x60; &#x60;APPROVED&#x60; &#x60;REJECTED&#x60; &#x60;EXPIRED&#x60; &#x60;COMPLETED&#x60; | [optional] |
-| **document** | **string**| CPF ou CNPJ, apenas dígitos. | [optional] |
+| **document** | **string**| CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato. | [optional] |
 | **name** | **string**| Nome do pagador ou recebedor. | [optional] |
 | **end_to_end_id** | **string**| ID end-to-end do Pix. | [optional] |
 | **amount_min** | **float**| Valor mínimo. | [optional] |
@@ -581,7 +581,7 @@ $status = COMPLETED; // string | Status da transação, vários separados por v�
 $type = DEPOSIT; // string | Tipo da transação. Aceita CSV: DEPOSIT,WITHDRAW,COMMISSION,LIQUIDATION,ADJUSTMENT.
 $method = PIX; // string | Trilho da transação, vários separados por vírgula.  `PIX` `INTERNAL_TRANSFER` `BANK_SLIP` `TED`
 $amount = 15000; // float | Filtro por valor. Mínimo 0.01.
-$document = 12345678901; // string | CPF (11 dígitos) ou CNPJ (14 dígitos), apenas números sem formatação.
+$document = 12345678901; // string | CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato.
 $name = Alice; // string | Filtro por nome.
 $end_to_end_id = E00000000202508172159kZ8dQ2mNb1x; // string | ID end-to-end do Pix.
 $sort_by = 'createdAt'; // string | Campo pelo qual ordenar
@@ -611,7 +611,7 @@ try {
 | **type** | **string**| Tipo da transação. Aceita CSV: DEPOSIT,WITHDRAW,COMMISSION,LIQUIDATION,ADJUSTMENT. | [optional] |
 | **method** | **string**| Trilho da transação, vários separados por vírgula.  &#x60;PIX&#x60; &#x60;INTERNAL_TRANSFER&#x60; &#x60;BANK_SLIP&#x60; &#x60;TED&#x60; | [optional] |
 | **amount** | **float**| Filtro por valor. Mínimo 0.01. | [optional] |
-| **document** | **string**| CPF (11 dígitos) ou CNPJ (14 dígitos), apenas números sem formatação. | [optional] |
+| **document** | **string**| CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato. | [optional] |
 | **name** | **string**| Filtro por nome. | [optional] |
 | **end_to_end_id** | **string**| ID end-to-end do Pix. | [optional] |
 | **sort_by** | **string**| Campo pelo qual ordenar | [optional] [default to &#39;createdAt&#39;] |

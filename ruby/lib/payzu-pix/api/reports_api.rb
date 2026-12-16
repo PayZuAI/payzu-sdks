@@ -1,7 +1,7 @@
 =begin
 #PayZu Pix API
 
-#API REST para operações Pix na plataforma PayZu, depósitos, saques, transferências internas, infrações, relatórios e inspeção de callback. Todos os valores estão em BRL (reais), salvo indicação explícita. A autenticação usa um token Bearer emitido durante o onboarding.  ## SDKs oficiais  - Node.js: `npm install @payzu/pix` - Python: `pip install payzu-pix` - PHP: `composer require payzu/pix` - Ruby: `gem install payzu-pix` - Java: `br.com.payzu:payzu-pix` (Maven Central) - Go: `go get github.com/PayZuAI/payzu-sdks/go/v3`  Repo: https://github.com/PayZuAI/payzu-sdks
+#API REST para operações Pix na plataforma PayZu, depósitos, saques, transferências internas, infrações, relatórios e inspeção de callback. Todos os valores estão em BRL (reais), salvo indicação explícita. A autenticação usa um token Bearer emitido durante o onboarding.  ## SDKs oficiais  - Node.js: `npm install @payzu/pix` - Python: `pip install payzu-pix` - PHP: `composer require payzu/pix` - Ruby: `gem install payzu-pix` - Java: `br.com.payzu:payzu-pix` (Maven Central) - Go: `go get github.com/PayZuAI/payzu-sdks/go/v4`  Repo: https://github.com/PayZuAI/payzu-sdks
 
 The version of the OpenAPI document: 1.8.0
 
@@ -274,7 +274,7 @@ module PayZuPix
     # Lista os depósitos via chave Pix: Pix que entraram na conta pela chave, sem passar por uma cobrança criada por `POST /pix`.
     # @param [Hash] opts the optional parameters
     # @option opts [String] :status Status do depósito, vários separados por vírgula.  &#x60;PENDING&#x60; &#x60;APPROVED&#x60; &#x60;REJECTED&#x60; &#x60;EXPIRED&#x60; &#x60;COMPLETED&#x60;
-    # @option opts [String] :document CPF ou CNPJ, apenas dígitos.
+    # @option opts [String] :document CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato.
     # @option opts [String] :name Nome do pagador ou recebedor.
     # @option opts [String] :end_to_end_id ID end-to-end do Pix.
     # @option opts [Float] :amount_min Valor mínimo.
@@ -293,7 +293,7 @@ module PayZuPix
     # Lista os depósitos via chave Pix: Pix que entraram na conta pela chave, sem passar por uma cobrança criada por &#x60;POST /pix&#x60;.
     # @param [Hash] opts the optional parameters
     # @option opts [String] :status Status do depósito, vários separados por vírgula.  &#x60;PENDING&#x60; &#x60;APPROVED&#x60; &#x60;REJECTED&#x60; &#x60;EXPIRED&#x60; &#x60;COMPLETED&#x60;
-    # @option opts [String] :document CPF ou CNPJ, apenas dígitos.
+    # @option opts [String] :document CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato.
     # @option opts [String] :name Nome do pagador ou recebedor.
     # @option opts [String] :end_to_end_id ID end-to-end do Pix.
     # @option opts [Float] :amount_min Valor mínimo.
@@ -307,7 +307,7 @@ module PayZuPix
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: ReportsApi.get_user_deposit_pending ...'
       end
-      pattern = Regexp.new(/^[0-9]{11,14}$/)
+      pattern = Regexp.new(/^(\d{11,14}|[0-9A-Z]{12}\d{2})$/)
       if @api_client.config.client_side_validation && !opts[:'document'].nil? && opts[:'document'] !~ pattern
         fail ArgumentError, "invalid value for 'opts[:\"document\"]' when calling ReportsApi.get_user_deposit_pending, must conform to the pattern #{pattern}."
       end
@@ -656,7 +656,7 @@ module PayZuPix
     # @option opts [String] :type Tipo da transação. Aceita CSV: DEPOSIT,WITHDRAW,COMMISSION,LIQUIDATION,ADJUSTMENT.
     # @option opts [String] :method Trilho da transação, vários separados por vírgula.  &#x60;PIX&#x60; &#x60;INTERNAL_TRANSFER&#x60; &#x60;BANK_SLIP&#x60; &#x60;TED&#x60;
     # @option opts [Float] :amount Filtro por valor. Mínimo 0.01.
-    # @option opts [String] :document CPF (11 dígitos) ou CNPJ (14 dígitos), apenas números sem formatação.
+    # @option opts [String] :document CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato.
     # @option opts [String] :name Filtro por nome.
     # @option opts [String] :end_to_end_id ID end-to-end do Pix.
     # @option opts [String] :sort_by Campo pelo qual ordenar (default to 'createdAt')
@@ -682,7 +682,7 @@ module PayZuPix
     # @option opts [String] :type Tipo da transação. Aceita CSV: DEPOSIT,WITHDRAW,COMMISSION,LIQUIDATION,ADJUSTMENT.
     # @option opts [String] :method Trilho da transação, vários separados por vírgula.  &#x60;PIX&#x60; &#x60;INTERNAL_TRANSFER&#x60; &#x60;BANK_SLIP&#x60; &#x60;TED&#x60;
     # @option opts [Float] :amount Filtro por valor. Mínimo 0.01.
-    # @option opts [String] :document CPF (11 dígitos) ou CNPJ (14 dígitos), apenas números sem formatação.
+    # @option opts [String] :document CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato.
     # @option opts [String] :name Filtro por nome.
     # @option opts [String] :end_to_end_id ID end-to-end do Pix.
     # @option opts [String] :sort_by Campo pelo qual ordenar (default to 'createdAt')
@@ -715,7 +715,7 @@ module PayZuPix
         fail ArgumentError, 'invalid value for "opts[:"amount"]" when calling ReportsApi.get_user_transactions, must be greater than or equal to 0.01.'
       end
 
-      pattern = Regexp.new(/^[0-9]{11,14}$/)
+      pattern = Regexp.new(/^(\d{11,14}|[0-9A-Z]{12}\d{2})$/)
       if @api_client.config.client_side_validation && !opts[:'document'].nil? && opts[:'document'] !~ pattern
         fail ArgumentError, "invalid value for 'opts[:\"document\"]' when calling ReportsApi.get_user_transactions, must conform to the pattern #{pattern}."
       end

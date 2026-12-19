@@ -22,7 +22,7 @@ instance = PayZuPix::PostInternalTransferRequest.new(
   receiver_account_number: 987654,
   amount: 100.5,
   description: Pagamento referente a fatura #1234,
-  callback_url: https://webhook.cool/,
+  callback_url: https://seu-sistema.example.com/webhooks/pix,
   client_reference: transfer_abc_123,
   virtual_account: loja-centro-01
 )

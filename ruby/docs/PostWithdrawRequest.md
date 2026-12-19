@@ -21,7 +21,7 @@ instance = PayZuPix::PostWithdrawRequest.new(
   amount: 2,
   pix_key: teste@teste.com,
   pix_type: email,
-  callback_url: https://webhook.cool/,
+  callback_url: https://seu-sistema.example.com/webhooks/pix,
   client_reference: withdraw_98765,
   description: Weekly payout,
   virtual_account: loja-centro-01

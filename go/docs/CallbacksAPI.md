@@ -173,7 +173,7 @@ func main() {
 	sortBy := "sortBy_example" // string | Campo de ordenação. (optional) (default to "createdAt")
 	sortDirection := "sortDirection_example" // string | Direção da ordenação. (optional) (default to "desc")
 	id := "cm3w7l9v20001q8f2u6c1y4be" // string | Filtra por ID de callback (optional)
-	url := "https://webhook.cool/" // string | Filtra por callback URL (optional)
+	url := "https://seu-sistema.example.com/webhooks/pix" // string | Filtra por callback URL (optional)
 	status := int32(200) // int32 | Status HTTP devolvido pelo seu endpoint. (optional)
 	transactionId := "PAYZU20260814T6NX1CV9MK000000" // string | ID da transação. (optional)
 	hasError := true // bool | Filtra callbacks que apresentaram erro (optional)

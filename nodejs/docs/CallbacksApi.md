@@ -192,7 +192,7 @@ async function example() {
     // string | Filtra por ID de callback (optional)
     id: cm3w7l9v20001q8f2u6c1y4be,
     // string | Filtra por callback URL (optional)
-    url: https://webhook.cool/,
+    url: https://seu-sistema.example.com/webhooks/pix,
     // number | Status HTTP devolvido pelo seu endpoint. (optional)
     status: 200,
     // string | ID da transação. (optional)

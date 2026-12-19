@@ -387,19 +387,19 @@
             "id": "curl",
             "lang": "bash",
             "label": "cURL",
-            "source": "curl --request POST \\\n  --url 'https://api.pix.payzu.com.br/v1/pix' \\\n  --header \"Authorization: Bearer $PAYZU_TOKEN\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n  \"amount\": 10.9,\n  \"callbackUrl\": \"https://webhook.cool/\",\n  \"generatedName\": \"John Doe\",\n  \"generatedEmail\": \"john.doe@example.com\",\n  \"generatedDocument\": \"12345678901\",\n  \"expiresIn\": 600,\n  \"clientReference\": \"order_12345\",\n  \"virtualAccount\": \"loja-centro-01\"\n}'"
+            "source": "curl --request POST \\\n  --url 'https://api.pix.payzu.com.br/v1/pix' \\\n  --header \"Authorization: Bearer $PAYZU_TOKEN\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n  \"amount\": 10.9,\n  \"callbackUrl\": \"https://seu-sistema.example.com/webhooks/pix\",\n  \"generatedName\": \"John Doe\",\n  \"generatedEmail\": \"john.doe@example.com\",\n  \"generatedDocument\": \"12345678901\",\n  \"expiresIn\": 600,\n  \"clientReference\": \"order_12345\",\n  \"virtualAccount\": \"loja-centro-01\"\n}'"
           },
           {
             "id": "js",
             "lang": "js",
             "label": "Node.js",
-            "source": "import { PayZu } from 'payzu-pix';\n\nconst payzu = new PayZu({ token: process.env.PAYZU_TOKEN });\n\nconst charge = await payzu.pix.create({\n  amount: 10.9,\n  callbackUrl: 'https://webhook.cool/',\n  generatedName: 'John Doe',\n  generatedEmail: 'john.doe@example.com',\n  generatedDocument: '12345678901',\n  expiresIn: 600,\n  clientReference: 'order_12345',\n  virtualAccount: 'loja-centro-01'\n});\n\nconsole.log(charge.id, charge.status, charge.qrCodeText);"
+            "source": "import { PayZu } from 'payzu-pix';\n\nconst payzu = new PayZu({ token: process.env.PAYZU_TOKEN });\n\nconst charge = await payzu.pix.create({\n  amount: 10.9,\n  callbackUrl: 'https://seu-sistema.example.com/webhooks/pix',\n  generatedName: 'John Doe',\n  generatedEmail: 'john.doe@example.com',\n  generatedDocument: '12345678901',\n  expiresIn: 600,\n  clientReference: 'order_12345',\n  virtualAccount: 'loja-centro-01'\n});\n\nconsole.log(charge.id, charge.status, charge.qrCodeText);"
           },
           {
             "id": "python",
             "lang": "python",
             "label": "Python",
-            "source": "import os\nimport payzu_pix\n\nconfig = payzu_pix.Configuration(\n    host='https://api.pix.payzu.com.br/v1',\n    access_token=os.environ['PAYZU_TOKEN'],\n)\n\nwith payzu_pix.ApiClient(config) as client:\n    api = payzu_pix.PixOperationsApi(client)\n    request = payzu_pix.PostPixRequest(\n        amount=10.9,\n        callback_url='https://webhook.cool/',\n        generated_name='John Doe',\n        generated_email='john.doe@example.com',\n        generated_document='12345678901',\n        expires_in=600,\n        client_reference='order_12345',\n        virtual_account='loja-centro-01',\n    )\n    charge = api.post_pix(request)\n    print(charge.id, charge.status, charge.qr_code_text)"
+            "source": "import os\nimport payzu_pix\n\nconfig = payzu_pix.Configuration(\n    host='https://api.pix.payzu.com.br/v1',\n    access_token=os.environ['PAYZU_TOKEN'],\n)\n\nwith payzu_pix.ApiClient(config) as client:\n    api = payzu_pix.PixOperationsApi(client)\n    request = payzu_pix.PostPixRequest(\n        amount=10.9,\n        callback_url='https://seu-sistema.example.com/webhooks/pix',\n        generated_name='John Doe',\n        generated_email='john.doe@example.com',\n        generated_document='12345678901',\n        expires_in=600,\n        client_reference='order_12345',\n        virtual_account='loja-centro-01',\n    )\n    charge = api.post_pix(request)\n    print(charge.id, charge.status, charge.qr_code_text)"
           }
         ]
       },
@@ -2035,19 +2035,19 @@
             "id": "curl",
             "lang": "bash",
             "label": "cURL",
-            "source": "curl --request POST \\\n  --url 'https://api.pix.payzu.com.br/v1/withdraw' \\\n  --header \"Authorization: Bearer $PAYZU_TOKEN\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n  \"amount\": 2,\n  \"pixKey\": \"teste@teste.com\",\n  \"pixType\": \"email\",\n  \"callbackUrl\": \"https://webhook.cool/\",\n  \"clientReference\": \"withdraw_98765\",\n  \"description\": \"Weekly payout\",\n  \"virtualAccount\": \"loja-centro-01\"\n}'"
+            "source": "curl --request POST \\\n  --url 'https://api.pix.payzu.com.br/v1/withdraw' \\\n  --header \"Authorization: Bearer $PAYZU_TOKEN\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n  \"amount\": 2,\n  \"pixKey\": \"teste@teste.com\",\n  \"pixType\": \"email\",\n  \"callbackUrl\": \"https://seu-sistema.example.com/webhooks/pix\",\n  \"clientReference\": \"withdraw_98765\",\n  \"description\": \"Weekly payout\",\n  \"virtualAccount\": \"loja-centro-01\"\n}'"
           },
           {
             "id": "js",
             "lang": "js",
             "label": "Node.js",
-            "source": "const url = 'https://api.pix.payzu.com.br/v1/withdraw';\n\nconst response = await fetch(url, {\n  method: 'POST',\n  headers: {\n    Authorization: `Bearer ${process.env.PAYZU_TOKEN}`,\n    'Content-Type': 'application/json',\n  },\n  body: JSON.stringify({\n    amount: 2,\n    pixKey: 'teste@teste.com',\n    pixType: 'email',\n    callbackUrl: 'https://webhook.cool/',\n    clientReference: 'withdraw_98765',\n    description: 'Weekly payout',\n    virtualAccount: 'loja-centro-01'\n  }),\n});\n\nconst data = await response.json();\nconsole.log(data);"
+            "source": "const url = 'https://api.pix.payzu.com.br/v1/withdraw';\n\nconst response = await fetch(url, {\n  method: 'POST',\n  headers: {\n    Authorization: `Bearer ${process.env.PAYZU_TOKEN}`,\n    'Content-Type': 'application/json',\n  },\n  body: JSON.stringify({\n    amount: 2,\n    pixKey: 'teste@teste.com',\n    pixType: 'email',\n    callbackUrl: 'https://seu-sistema.example.com/webhooks/pix',\n    clientReference: 'withdraw_98765',\n    description: 'Weekly payout',\n    virtualAccount: 'loja-centro-01'\n  }),\n});\n\nconst data = await response.json();\nconsole.log(data);"
           },
           {
             "id": "python",
             "lang": "python",
             "label": "Python",
-            "source": "import os\nimport requests\n\nresponse = requests.post(\n    'https://api.pix.payzu.com.br/v1/withdraw',\n    headers={\n        'Authorization': f'Bearer {os.environ[\"PAYZU_TOKEN\"]}',\n        'Content-Type': 'application/json',\n    },\n    json={\n        'amount': 2,\n        'pixKey': 'teste@teste.com',\n        'pixType': 'email',\n        'callbackUrl': 'https://webhook.cool/',\n        'clientReference': 'withdraw_98765',\n        'description': 'Weekly payout',\n        'virtualAccount': 'loja-centro-01'\n    },\n)\n\nprint(response.json())"
+            "source": "import os\nimport requests\n\nresponse = requests.post(\n    'https://api.pix.payzu.com.br/v1/withdraw',\n    headers={\n        'Authorization': f'Bearer {os.environ[\"PAYZU_TOKEN\"]}',\n        'Content-Type': 'application/json',\n    },\n    json={\n        'amount': 2,\n        'pixKey': 'teste@teste.com',\n        'pixType': 'email',\n        'callbackUrl': 'https://seu-sistema.example.com/webhooks/pix',\n        'clientReference': 'withdraw_98765',\n        'description': 'Weekly payout',\n        'virtualAccount': 'loja-centro-01'\n    },\n)\n\nprint(response.json())"
           }
         ]
       },
@@ -2795,19 +2795,19 @@
             "id": "curl",
             "lang": "bash",
             "label": "cURL",
-            "source": "curl --request POST \\\n  --url 'https://api.pix.payzu.com.br/v1/withdraw/qrcode' \\\n  --header \"Authorization: Bearer $PAYZU_TOKEN\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n  \"qrCode\": \"00020101021226780014br.gov.bcb.pix2556api.payzu/pix/qr/v2/013318d6-2d7d-479e-8bb3-b5c7b9da688c5204000053039865802BR5905PAYZU6008SAOPAULO6217051320260118278956304FEFF\",\n  \"amount\": 20,\n  \"callbackUrl\": \"https://webhook.cool/\",\n  \"description\": \"Pagamento via QR Code\",\n  \"clientReference\": \"order-123\",\n  \"virtualAccount\": \"loja-centro-01\"\n}'"
+            "source": "curl --request POST \\\n  --url 'https://api.pix.payzu.com.br/v1/withdraw/qrcode' \\\n  --header \"Authorization: Bearer $PAYZU_TOKEN\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n  \"qrCode\": \"00020101021226780014br.gov.bcb.pix2556api.payzu/pix/qr/v2/013318d6-2d7d-479e-8bb3-b5c7b9da688c5204000053039865802BR5905PAYZU6008SAOPAULO6217051320260118278956304FEFF\",\n  \"amount\": 20,\n  \"callbackUrl\": \"https://seu-sistema.example.com/webhooks/pix\",\n  \"description\": \"Pagamento via QR Code\",\n  \"clientReference\": \"order-123\",\n  \"virtualAccount\": \"loja-centro-01\"\n}'"
           },
           {
             "id": "js",
             "lang": "js",
             "label": "Node.js",
-            "source": "const url = 'https://api.pix.payzu.com.br/v1/withdraw/qrcode';\n\nconst response = await fetch(url, {\n  method: 'POST',\n  headers: {\n    Authorization: `Bearer ${process.env.PAYZU_TOKEN}`,\n    'Content-Type': 'application/json',\n  },\n  body: JSON.stringify({\n    qrCode: '00020101021226780014br.gov.bcb.pix2556api.payzu/pix/qr/v2/013318d6-2d7d-479e-8bb3-b5c7b9da688c5204000053039865802BR5905PAYZU6008SAOPAULO6217051320260118278956304FEFF',\n    amount: 20,\n    callbackUrl: 'https://webhook.cool/',\n    description: 'Pagamento via QR Code',\n    clientReference: 'order-123',\n    virtualAccount: 'loja-centro-01'\n  }),\n});\n\nconst data = await response.json();\nconsole.log(data);"
+            "source": "const url = 'https://api.pix.payzu.com.br/v1/withdraw/qrcode';\n\nconst response = await fetch(url, {\n  method: 'POST',\n  headers: {\n    Authorization: `Bearer ${process.env.PAYZU_TOKEN}`,\n    'Content-Type': 'application/json',\n  },\n  body: JSON.stringify({\n    qrCode: '00020101021226780014br.gov.bcb.pix2556api.payzu/pix/qr/v2/013318d6-2d7d-479e-8bb3-b5c7b9da688c5204000053039865802BR5905PAYZU6008SAOPAULO6217051320260118278956304FEFF',\n    amount: 20,\n    callbackUrl: 'https://seu-sistema.example.com/webhooks/pix',\n    description: 'Pagamento via QR Code',\n    clientReference: 'order-123',\n    virtualAccount: 'loja-centro-01'\n  }),\n});\n\nconst data = await response.json();\nconsole.log(data);"
           },
           {
             "id": "python",
             "lang": "python",
             "label": "Python",
-            "source": "import os\nimport requests\n\nresponse = requests.post(\n    'https://api.pix.payzu.com.br/v1/withdraw/qrcode',\n    headers={\n        'Authorization': f'Bearer {os.environ[\"PAYZU_TOKEN\"]}',\n        'Content-Type': 'application/json',\n    },\n    json={\n        'qrCode': '00020101021226780014br.gov.bcb.pix2556api.payzu/pix/qr/v2/013318d6-2d7d-479e-8bb3-b5c7b9da688c5204000053039865802BR5905PAYZU6008SAOPAULO6217051320260118278956304FEFF',\n        'amount': 20,\n        'callbackUrl': 'https://webhook.cool/',\n        'description': 'Pagamento via QR Code',\n        'clientReference': 'order-123',\n        'virtualAccount': 'loja-centro-01'\n    },\n)\n\nprint(response.json())"
+            "source": "import os\nimport requests\n\nresponse = requests.post(\n    'https://api.pix.payzu.com.br/v1/withdraw/qrcode',\n    headers={\n        'Authorization': f'Bearer {os.environ[\"PAYZU_TOKEN\"]}',\n        'Content-Type': 'application/json',\n    },\n    json={\n        'qrCode': '00020101021226780014br.gov.bcb.pix2556api.payzu/pix/qr/v2/013318d6-2d7d-479e-8bb3-b5c7b9da688c5204000053039865802BR5905PAYZU6008SAOPAULO6217051320260118278956304FEFF',\n        'amount': 20,\n        'callbackUrl': 'https://seu-sistema.example.com/webhooks/pix',\n        'description': 'Pagamento via QR Code',\n        'clientReference': 'order-123',\n        'virtualAccount': 'loja-centro-01'\n    },\n)\n\nprint(response.json())"
           }
         ]
       }
@@ -3969,7 +3969,7 @@
               "type": "string"
             },
             "description": "Filtra por callback URL",
-            "example": "https://webhook.cool/"
+            "example": "https://seu-sistema.example.com/webhooks/pix"
           },
           {
             "name": "status",
@@ -4057,7 +4057,7 @@
                       "callbacks": [
                         {
                           "id": "cmh211yjm03ohs601kf7672du",
-                          "url": "https://great-lock-79.webhook.cool",
+                          "url": "https://seu-sistema.example.com/webhooks/pix",
                           "status": 200,
                           "transactionId": "PAYZU20261022F7HD2NQ4XR000000",
                           "createdAt": "2025-10-22T13:26:53.219Z",
@@ -4226,7 +4226,7 @@
                     "summary": "Log de um único callback",
                     "value": {
                       "id": "cmh211yjm03ohs601kf7672du",
-                      "url": "https://great-lock-79.webhook.cool",
+                      "url": "https://seu-sistema.example.com/webhooks/pix",
                       "status": 200,
                       "transactionId": "PAYZU20261022F7HD2NQ4XR000000",
                       "createdAt": "2025-10-22T13:26:53.219Z",
@@ -5919,19 +5919,19 @@
             "id": "curl",
             "lang": "bash",
             "label": "cURL",
-            "source": "curl --request POST \\\n  --url 'https://api.pix.payzu.com.br/v1/internal-transfer' \\\n  --header \"Authorization: Bearer $PAYZU_TOKEN\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n  \"payerAccountNumber\": \"000000\",\n  \"receiverAccountNumber\": \"987654\",\n  \"amount\": 100.5,\n  \"description\": \"Pagamento referente a fatura #1234\",\n  \"callbackUrl\": \"https://webhook.cool/\",\n  \"clientReference\": \"transfer_abc_123\",\n  \"virtualAccount\": \"loja-centro-01\"\n}'"
+            "source": "curl --request POST \\\n  --url 'https://api.pix.payzu.com.br/v1/internal-transfer' \\\n  --header \"Authorization: Bearer $PAYZU_TOKEN\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n  \"payerAccountNumber\": \"000000\",\n  \"receiverAccountNumber\": \"987654\",\n  \"amount\": 100.5,\n  \"description\": \"Pagamento referente a fatura #1234\",\n  \"callbackUrl\": \"https://seu-sistema.example.com/webhooks/pix\",\n  \"clientReference\": \"transfer_abc_123\",\n  \"virtualAccount\": \"loja-centro-01\"\n}'"
           },
           {
             "id": "js",
             "lang": "js",
             "label": "Node.js",
-            "source": "const url = 'https://api.pix.payzu.com.br/v1/internal-transfer';\n\nconst response = await fetch(url, {\n  method: 'POST',\n  headers: {\n    Authorization: `Bearer ${process.env.PAYZU_TOKEN}`,\n    'Content-Type': 'application/json',\n  },\n  body: JSON.stringify({\n    payerAccountNumber: '000000',\n    receiverAccountNumber: '987654',\n    amount: 100.5,\n    description: 'Pagamento referente a fatura #1234',\n    callbackUrl: 'https://webhook.cool/',\n    clientReference: 'transfer_abc_123',\n    virtualAccount: 'loja-centro-01'\n  }),\n});\n\nconst data = await response.json();\nconsole.log(data);"
+            "source": "const url = 'https://api.pix.payzu.com.br/v1/internal-transfer';\n\nconst response = await fetch(url, {\n  method: 'POST',\n  headers: {\n    Authorization: `Bearer ${process.env.PAYZU_TOKEN}`,\n    'Content-Type': 'application/json',\n  },\n  body: JSON.stringify({\n    payerAccountNumber: '000000',\n    receiverAccountNumber: '987654',\n    amount: 100.5,\n    description: 'Pagamento referente a fatura #1234',\n    callbackUrl: 'https://seu-sistema.example.com/webhooks/pix',\n    clientReference: 'transfer_abc_123',\n    virtualAccount: 'loja-centro-01'\n  }),\n});\n\nconst data = await response.json();\nconsole.log(data);"
           },
           {
             "id": "python",
             "lang": "python",
             "label": "Python",
-            "source": "import os\nimport requests\n\nresponse = requests.post(\n    'https://api.pix.payzu.com.br/v1/internal-transfer',\n    headers={\n        'Authorization': f'Bearer {os.environ[\"PAYZU_TOKEN\"]}',\n        'Content-Type': 'application/json',\n    },\n    json={\n        'payerAccountNumber': '000000',\n        'receiverAccountNumber': '987654',\n        'amount': 100.5,\n        'description': 'Pagamento referente a fatura #1234',\n        'callbackUrl': 'https://webhook.cool/',\n        'clientReference': 'transfer_abc_123',\n        'virtualAccount': 'loja-centro-01'\n    },\n)\n\nprint(response.json())"
+            "source": "import os\nimport requests\n\nresponse = requests.post(\n    'https://api.pix.payzu.com.br/v1/internal-transfer',\n    headers={\n        'Authorization': f'Bearer {os.environ[\"PAYZU_TOKEN\"]}',\n        'Content-Type': 'application/json',\n    },\n    json={\n        'payerAccountNumber': '000000',\n        'receiverAccountNumber': '987654',\n        'amount': 100.5,\n        'description': 'Pagamento referente a fatura #1234',\n        'callbackUrl': 'https://seu-sistema.example.com/webhooks/pix',\n        'clientReference': 'transfer_abc_123',\n        'virtualAccount': 'loja-centro-01'\n    },\n)\n\nprint(response.json())"
           }
         ]
       },
@@ -14133,7 +14133,7 @@
           "callbackUrl": {
             "type": "string",
             "description": "URL para notificações da transação: http ou https, pública, sem usuário e senha e sem IPv6 literal.",
-            "example": "https://webhook.cool/",
+            "example": "https://seu-sistema.example.com/webhooks/pix",
             "format": "uri",
             "pattern": "^https?://"
           },
@@ -14226,7 +14226,7 @@
           "callbackUrl": {
             "type": "string",
             "description": "URL para notificações da transação: http ou https, pública, sem usuário e senha e sem IPv6 literal.",
-            "example": "https://webhook.cool/",
+            "example": "https://seu-sistema.example.com/webhooks/pix",
             "format": "uri",
             "pattern": "^https?://"
           },
@@ -14270,7 +14270,7 @@
           "callbackUrl": {
             "type": "string",
             "description": "URL para notificações da transação: http ou https, pública, sem usuário e senha e sem IPv6 literal.",
-            "example": "https://webhook.cool/",
+            "example": "https://seu-sistema.example.com/webhooks/pix",
             "format": "uri",
             "pattern": "^https?://"
           },
@@ -14353,7 +14353,7 @@
             "type": "string",
             "format": "uri",
             "description": "URL para notificações da transação: http ou https, pública, sem usuário e senha e sem IPv6 literal.",
-            "example": "https://webhook.cool/",
+            "example": "https://seu-sistema.example.com/webhooks/pix",
             "pattern": "^https?://"
           },
           "clientReference": {

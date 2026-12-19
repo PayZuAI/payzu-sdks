@@ -20,7 +20,7 @@ require 'payzu-pix'
 
 instance = PayZuPix::PostPixRequest.new(
   amount: 10.9,
-  callback_url: https://webhook.cool/,
+  callback_url: https://seu-sistema.example.com/webhooks/pix,
   generated_name: John Doe,
   generated_email: john.doe@example.com,
   generated_document: 12345678901,

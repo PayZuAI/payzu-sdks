@@ -35,9 +35,6 @@ module PayZuPix
     # @param [Hash] opts the optional parameters
     # @return [Array<(PixKeyInfo, Integer, Hash)>] PixKeyInfo data, response status code and response headers
     def get_pix_key_with_http_info(pix_key, opts = {})
-      if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: KeysAndDICTApi.get_pix_key ...'
-      end
       # verify the required parameter 'pix_key' is set
       if @api_client.config.client_side_validation && pix_key.nil?
         fail ArgumentError, "Missing the required parameter 'pix_key' when calling KeysAndDICTApi.get_pix_key"
@@ -84,11 +81,7 @@ module PayZuPix
         :return_type => return_type
       )
 
-      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
-      if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: KeysAndDICTApi#get_pix_key\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
-      end
-      return data, status_code, headers
+      @api_client.call_api(:GET, local_var_path, new_options)
     end
 
     # Ler QR Code
@@ -107,9 +100,6 @@ module PayZuPix
     # @param [Hash] opts the optional parameters
     # @return [Array<(QRCodeReadResponse, Integer, Hash)>] QRCodeReadResponse data, response status code and response headers
     def post_pix_qrcode_read_with_http_info(post_pix_qrcode_read_request, opts = {})
-      if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: KeysAndDICTApi.post_pix_qrcode_read ...'
-      end
       # verify the required parameter 'post_pix_qrcode_read_request' is set
       if @api_client.config.client_side_validation && post_pix_qrcode_read_request.nil?
         fail ArgumentError, "Missing the required parameter 'post_pix_qrcode_read_request' when calling KeysAndDICTApi.post_pix_qrcode_read"
@@ -152,11 +142,7 @@ module PayZuPix
         :return_type => return_type
       )
 
-      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
-      if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: KeysAndDICTApi#post_pix_qrcode_read\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
-      end
-      return data, status_code, headers
+      @api_client.call_api(:POST, local_var_path, new_options)
     end
   end
 end

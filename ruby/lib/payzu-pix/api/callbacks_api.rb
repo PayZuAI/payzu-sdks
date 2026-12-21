@@ -33,9 +33,6 @@ module PayZuPix
     # @param [Hash] opts the optional parameters
     # @return [Array<(CallbackSecretResponse, Integer, Hash)>] CallbackSecretResponse data, response status code and response headers
     def create_user_callback_secret_with_http_info(opts = {})
-      if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: CallbacksApi.create_user_callback_secret ...'
-      end
       # resource path
       local_var_path = '/user/callbacks/secret'
 
@@ -69,11 +66,7 @@ module PayZuPix
         :return_type => return_type
       )
 
-      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
-      if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: CallbacksApi#create_user_callback_secret\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
-      end
-      return data, status_code, headers
+      @api_client.call_api(:POST, local_var_path, new_options)
     end
 
     # Obter Callback
@@ -92,9 +85,6 @@ module PayZuPix
     # @param [Hash] opts the optional parameters
     # @return [Array<(CallbackDetail, Integer, Hash)>] CallbackDetail data, response status code and response headers
     def get_user_callback_by_id_with_http_info(id, opts = {})
-      if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: CallbacksApi.get_user_callback_by_id ...'
-      end
       # verify the required parameter 'id' is set
       if @api_client.config.client_side_validation && id.nil?
         fail ArgumentError, "Missing the required parameter 'id' when calling CallbacksApi.get_user_callback_by_id"
@@ -132,11 +122,7 @@ module PayZuPix
         :return_type => return_type
       )
 
-      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
-      if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: CallbacksApi#get_user_callback_by_id\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
-      end
-      return data, status_code, headers
+      @api_client.call_api(:GET, local_var_path, new_options)
     end
 
     # Listar Callbacks
@@ -179,9 +165,6 @@ module PayZuPix
     # @option opts [WebhookEventType] :event_type Tipo de evento do webhook.
     # @return [Array<(CallbackListResponse, Integer, Hash)>] CallbackListResponse data, response status code and response headers
     def get_user_callbacks_with_http_info(opts = {})
-      if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: CallbacksApi.get_user_callbacks ...'
-      end
       if @api_client.config.client_side_validation && !opts[:'page'].nil? && opts[:'page'] < 1
         fail ArgumentError, 'invalid value for "opts[:"page"]" when calling CallbacksApi.get_user_callbacks, must be greater than or equal to 1.'
       end
@@ -248,11 +231,7 @@ module PayZuPix
         :return_type => return_type
       )
 
-      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
-      if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: CallbacksApi#get_user_callbacks\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
-      end
-      return data, status_code, headers
+      @api_client.call_api(:GET, local_var_path, new_options)
     end
 
     # Reenviar callback (individual)
@@ -271,9 +250,6 @@ module PayZuPix
     # @param [Hash] opts the optional parameters
     # @return [Array<(ResendUserCallbackSingle200Response, Integer, Hash)>] ResendUserCallbackSingle200Response data, response status code and response headers
     def resend_user_callback_single_with_http_info(transaction_id, opts = {})
-      if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: CallbacksApi.resend_user_callback_single ...'
-      end
       # verify the required parameter 'transaction_id' is set
       if @api_client.config.client_side_validation && transaction_id.nil?
         fail ArgumentError, "Missing the required parameter 'transaction_id' when calling CallbacksApi.resend_user_callback_single"
@@ -311,11 +287,7 @@ module PayZuPix
         :return_type => return_type
       )
 
-      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
-      if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: CallbacksApi#resend_user_callback_single\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
-      end
-      return data, status_code, headers
+      @api_client.call_api(:POST, local_var_path, new_options)
     end
 
     # Reenviar callbacks (em lote)
@@ -334,9 +306,6 @@ module PayZuPix
     # @param [Hash] opts the optional parameters
     # @return [Array<(ResendUserCallbacks200Response, Integer, Hash)>] ResendUserCallbacks200Response data, response status code and response headers
     def resend_user_callbacks_with_http_info(resend_user_callbacks_request, opts = {})
-      if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: CallbacksApi.resend_user_callbacks ...'
-      end
       # verify the required parameter 'resend_user_callbacks_request' is set
       if @api_client.config.client_side_validation && resend_user_callbacks_request.nil?
         fail ArgumentError, "Missing the required parameter 'resend_user_callbacks_request' when calling CallbacksApi.resend_user_callbacks"
@@ -379,11 +348,7 @@ module PayZuPix
         :return_type => return_type
       )
 
-      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
-      if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: CallbacksApi#resend_user_callbacks\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
-      end
-      return data, status_code, headers
+      @api_client.call_api(:POST, local_var_path, new_options)
     end
 
     # Reenviar callbacks por webhook
@@ -402,9 +367,6 @@ module PayZuPix
     # @param [Hash] opts the optional parameters
     # @return [Array<(EnqueuedCallback, Integer, Hash)>] EnqueuedCallback data, response status code and response headers
     def resend_user_callbacks_webhook_with_http_info(webhook_id, opts = {})
-      if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: CallbacksApi.resend_user_callbacks_webhook ...'
-      end
       # verify the required parameter 'webhook_id' is set
       if @api_client.config.client_side_validation && webhook_id.nil?
         fail ArgumentError, "Missing the required parameter 'webhook_id' when calling CallbacksApi.resend_user_callbacks_webhook"
@@ -442,11 +404,7 @@ module PayZuPix
         :return_type => return_type
       )
 
-      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
-      if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: CallbacksApi#resend_user_callbacks_webhook\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
-      end
-      return data, status_code, headers
+      @api_client.call_api(:POST, local_var_path, new_options)
     end
 
     # Reenviar callbacks de webhook por filtros
@@ -465,9 +423,6 @@ module PayZuPix
     # @param [Hash] opts the optional parameters
     # @return [Array<(EnqueuedCallback, Integer, Hash)>] EnqueuedCallback data, response status code and response headers
     def resend_user_callbacks_webhooks_with_http_info(resend_webhook_callbacks_request, opts = {})
-      if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: CallbacksApi.resend_user_callbacks_webhooks ...'
-      end
       # verify the required parameter 'resend_webhook_callbacks_request' is set
       if @api_client.config.client_side_validation && resend_webhook_callbacks_request.nil?
         fail ArgumentError, "Missing the required parameter 'resend_webhook_callbacks_request' when calling CallbacksApi.resend_user_callbacks_webhooks"
@@ -510,11 +465,7 @@ module PayZuPix
         :return_type => return_type
       )
 
-      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
-      if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: CallbacksApi#resend_user_callbacks_webhooks\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
-      end
-      return data, status_code, headers
+      @api_client.call_api(:POST, local_var_path, new_options)
     end
 
     # Rotacionar segredo de callback
@@ -531,9 +482,6 @@ module PayZuPix
     # @param [Hash] opts the optional parameters
     # @return [Array<(RotateCallbackSecretResponse, Integer, Hash)>] RotateCallbackSecretResponse data, response status code and response headers
     def rotate_user_callback_secret_with_http_info(opts = {})
-      if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: CallbacksApi.rotate_user_callback_secret ...'
-      end
       # resource path
       local_var_path = '/user/callbacks/secret/rotate'
 
@@ -567,11 +515,7 @@ module PayZuPix
         :return_type => return_type
       )
 
-      data, status_code, headers = @api_client.call_api(:PATCH, local_var_path, new_options)
-      if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: CallbacksApi#rotate_user_callback_secret\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
-      end
-      return data, status_code, headers
+      @api_client.call_api(:PATCH, local_var_path, new_options)
     end
   end
 end

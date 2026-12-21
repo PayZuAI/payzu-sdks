@@ -92,7 +92,7 @@ func (a *WebhooksAPIService) DeleteUserWebhookExecute(r ApiDeleteUserWebhookRequ
 		return nil, err
 	}
 
-	localVarHTTPResponse, err := a.client.callAPI(req)
+	localVarHTTPResponse, err := a.client.callAPI(req, "WebhooksAPIService.DeleteUserWebhook")
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarHTTPResponse, err
 	}
@@ -229,7 +229,7 @@ func (a *WebhooksAPIService) GetUserWebhookExecute(r ApiGetUserWebhookRequest) (
 		return localVarReturnValue, nil, err
 	}
 
-	localVarHTTPResponse, err := a.client.callAPI(req)
+	localVarHTTPResponse, err := a.client.callAPI(req, "WebhooksAPIService.GetUserWebhook")
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
 	}
@@ -379,7 +379,7 @@ func (a *WebhooksAPIService) GetUserWebhookSentDetailExecute(r ApiGetUserWebhook
 		return localVarReturnValue, nil, err
 	}
 
-	localVarHTTPResponse, err := a.client.callAPI(req)
+	localVarHTTPResponse, err := a.client.callAPI(req, "WebhooksAPIService.GetUserWebhookSentDetail")
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
 	}
@@ -531,7 +531,7 @@ func (a *WebhooksAPIService) GetUserWebhooksExecute(r ApiGetUserWebhooksRequest)
 		return localVarReturnValue, nil, err
 	}
 
-	localVarHTTPResponse, err := a.client.callAPI(req)
+	localVarHTTPResponse, err := a.client.callAPI(req, "WebhooksAPIService.GetUserWebhooks")
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
 	}
@@ -672,7 +672,7 @@ func (a *WebhooksAPIService) GetUserWebhooksSentQuantityExecute(r ApiGetUserWebh
 		return localVarReturnValue, nil, err
 	}
 
-	localVarHTTPResponse, err := a.client.callAPI(req)
+	localVarHTTPResponse, err := a.client.callAPI(req, "WebhooksAPIService.GetUserWebhooksSentQuantity")
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
 	}
@@ -829,7 +829,7 @@ func (a *WebhooksAPIService) PatchUserWebhookExecute(r ApiPatchUserWebhookReques
 		return localVarReturnValue, nil, err
 	}
 
-	localVarHTTPResponse, err := a.client.callAPI(req)
+	localVarHTTPResponse, err := a.client.callAPI(req, "WebhooksAPIService.PatchUserWebhook")
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
 	}
@@ -993,7 +993,7 @@ func (a *WebhooksAPIService) PostUserWebhookExecute(r ApiPostUserWebhookRequest)
 		return localVarReturnValue, nil, err
 	}
 
-	localVarHTTPResponse, err := a.client.callAPI(req)
+	localVarHTTPResponse, err := a.client.callAPI(req, "WebhooksAPIService.PostUserWebhook")
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
 	}
@@ -1139,7 +1139,7 @@ func (a *WebhooksAPIService) PostUserWebhookRotateSecretExecute(r ApiPostUserWeb
 		return localVarReturnValue, nil, err
 	}
 
-	localVarHTTPResponse, err := a.client.callAPI(req)
+	localVarHTTPResponse, err := a.client.callAPI(req, "WebhooksAPIService.PostUserWebhookRotateSecret")
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
 	}

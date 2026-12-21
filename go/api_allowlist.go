@@ -139,7 +139,7 @@ func (a *AllowlistAPIService) GetUserWhitelistCnpjExecute(r ApiGetUserWhitelistC
 		return localVarReturnValue, nil, err
 	}
 
-	localVarHTTPResponse, err := a.client.callAPI(req)
+	localVarHTTPResponse, err := a.client.callAPI(req, "AllowlistAPIService.GetUserWhitelistCnpj")
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
 	}
@@ -319,7 +319,7 @@ func (a *AllowlistAPIService) GetUserWhitelistPixKeyExecute(r ApiGetUserWhitelis
 		return localVarReturnValue, nil, err
 	}
 
-	localVarHTTPResponse, err := a.client.callAPI(req)
+	localVarHTTPResponse, err := a.client.callAPI(req, "AllowlistAPIService.GetUserWhitelistPixKey")
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
 	}

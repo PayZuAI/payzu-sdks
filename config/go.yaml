@@ -1,5 +1,6 @@
 generatorName: go
 outputDir: go
+templateDir: templates/go
 gitUserId: PayZuAI
 gitRepoId: payzu-sdks/go/v4
 nameMappings:

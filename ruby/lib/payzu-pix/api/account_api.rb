@@ -33,9 +33,6 @@ module PayZuPix
     # @param [Hash] opts the optional parameters
     # @return [Array<(GetUser200Response, Integer, Hash)>] GetUser200Response data, response status code and response headers
     def get_user_with_http_info(opts = {})
-      if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: AccountApi.get_user ...'
-      end
       # resource path
       local_var_path = '/user'
 
@@ -69,11 +66,7 @@ module PayZuPix
         :return_type => return_type
       )
 
-      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
-      if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: AccountApi#get_user\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
-      end
-      return data, status_code, headers
+      @api_client.call_api(:GET, local_var_path, new_options)
     end
 
     # Saldo da conta
@@ -90,9 +83,6 @@ module PayZuPix
     # @param [Hash] opts the optional parameters
     # @return [Array<(GetUserBalance200Response, Integer, Hash)>] GetUserBalance200Response data, response status code and response headers
     def get_user_balance_with_http_info(opts = {})
-      if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: AccountApi.get_user_balance ...'
-      end
       # resource path
       local_var_path = '/user/balance'
 
@@ -126,11 +116,7 @@ module PayZuPix
         :return_type => return_type
       )
 
-      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
-      if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: AccountApi#get_user_balance\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
-      end
-      return data, status_code, headers
+      @api_client.call_api(:GET, local_var_path, new_options)
     end
 
     # Chave Pix de recebimento da conta
@@ -147,9 +133,6 @@ module PayZuPix
     # @param [Hash] opts the optional parameters
     # @return [Array<(GetUserPixKeys200Response, Integer, Hash)>] GetUserPixKeys200Response data, response status code and response headers
     def get_user_pix_keys_with_http_info(opts = {})
-      if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: AccountApi.get_user_pix_keys ...'
-      end
       # resource path
       local_var_path = '/user/pix-keys'
 
@@ -183,11 +166,7 @@ module PayZuPix
         :return_type => return_type
       )
 
-      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
-      if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: AccountApi#get_user_pix_keys\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
-      end
-      return data, status_code, headers
+      @api_client.call_api(:GET, local_var_path, new_options)
     end
   end
 end

@@ -348,7 +348,7 @@ func (a *InfractionsAPIService) GetInfractionsExecute(r ApiGetInfractionsRequest
 		return localVarReturnValue, nil, err
 	}
 
-	localVarHTTPResponse, err := a.client.callAPI(req)
+	localVarHTTPResponse, err := a.client.callAPI(req, "InfractionsAPIService.GetInfractions")
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
 	}
@@ -483,7 +483,7 @@ func (a *InfractionsAPIService) GetInfractionsByIdExecute(r ApiGetInfractionsByI
 		return localVarReturnValue, nil, err
 	}
 
-	localVarHTTPResponse, err := a.client.callAPI(req)
+	localVarHTTPResponse, err := a.client.callAPI(req, "InfractionsAPIService.GetInfractionsById")
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
 	}
@@ -622,7 +622,7 @@ func (a *InfractionsAPIService) GetInfractionsDefenseByIdExecute(r ApiGetInfract
 		return localVarReturnValue, nil, err
 	}
 
-	localVarHTTPResponse, err := a.client.callAPI(req)
+	localVarHTTPResponse, err := a.client.callAPI(req, "InfractionsAPIService.GetInfractionsDefenseById")
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
 	}
@@ -757,7 +757,7 @@ func (a *InfractionsAPIService) GetInfractionsDefensesExecute(r ApiGetInfraction
 		return localVarReturnValue, nil, err
 	}
 
-	localVarHTTPResponse, err := a.client.callAPI(req)
+	localVarHTTPResponse, err := a.client.callAPI(req, "InfractionsAPIService.GetInfractionsDefenses")
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
 	}
@@ -923,7 +923,7 @@ func (a *InfractionsAPIService) PostInfractionsDefenseExecute(r ApiPostInfractio
 		return localVarReturnValue, nil, err
 	}
 
-	localVarHTTPResponse, err := a.client.callAPI(req)
+	localVarHTTPResponse, err := a.client.callAPI(req, "InfractionsAPIService.PostInfractionsDefense")
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
 	}

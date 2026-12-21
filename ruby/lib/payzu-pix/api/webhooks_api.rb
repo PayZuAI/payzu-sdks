@@ -35,9 +35,6 @@ module PayZuPix
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def delete_user_webhook_with_http_info(id, opts = {})
-      if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: WebhooksApi.delete_user_webhook ...'
-      end
       # verify the required parameter 'id' is set
       if @api_client.config.client_side_validation && id.nil?
         fail ArgumentError, "Missing the required parameter 'id' when calling WebhooksApi.delete_user_webhook"
@@ -75,11 +72,7 @@ module PayZuPix
         :return_type => return_type
       )
 
-      data, status_code, headers = @api_client.call_api(:DELETE, local_var_path, new_options)
-      if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: WebhooksApi#delete_user_webhook\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
-      end
-      return data, status_code, headers
+      @api_client.call_api(:DELETE, local_var_path, new_options)
     end
 
     # Consultar webhook
@@ -98,9 +91,6 @@ module PayZuPix
     # @param [Hash] opts the optional parameters
     # @return [Array<(Webhook, Integer, Hash)>] Webhook data, response status code and response headers
     def get_user_webhook_with_http_info(id, opts = {})
-      if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: WebhooksApi.get_user_webhook ...'
-      end
       # verify the required parameter 'id' is set
       if @api_client.config.client_side_validation && id.nil?
         fail ArgumentError, "Missing the required parameter 'id' when calling WebhooksApi.get_user_webhook"
@@ -138,11 +128,7 @@ module PayZuPix
         :return_type => return_type
       )
 
-      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
-      if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: WebhooksApi#get_user_webhook\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
-      end
-      return data, status_code, headers
+      @api_client.call_api(:GET, local_var_path, new_options)
     end
 
     # Detalhe de callback enviado
@@ -163,9 +149,6 @@ module PayZuPix
     # @param [Hash] opts the optional parameters
     # @return [Array<(SentWebhookDetailResponse, Integer, Hash)>] SentWebhookDetailResponse data, response status code and response headers
     def get_user_webhook_sent_detail_with_http_info(id, callback_id, opts = {})
-      if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: WebhooksApi.get_user_webhook_sent_detail ...'
-      end
       # verify the required parameter 'id' is set
       if @api_client.config.client_side_validation && id.nil?
         fail ArgumentError, "Missing the required parameter 'id' when calling WebhooksApi.get_user_webhook_sent_detail"
@@ -207,11 +190,7 @@ module PayZuPix
         :return_type => return_type
       )
 
-      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
-      if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: WebhooksApi#get_user_webhook_sent_detail\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
-      end
-      return data, status_code, headers
+      @api_client.call_api(:GET, local_var_path, new_options)
     end
 
     # Listar webhooks
@@ -230,9 +209,6 @@ module PayZuPix
     # @option opts [Boolean] :active Filtra pelo status ativo.
     # @return [Array<(WebhookListResponse, Integer, Hash)>] WebhookListResponse data, response status code and response headers
     def get_user_webhooks_with_http_info(opts = {})
-      if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: WebhooksApi.get_user_webhooks ...'
-      end
       # resource path
       local_var_path = '/user/webhooks'
 
@@ -267,11 +243,7 @@ module PayZuPix
         :return_type => return_type
       )
 
-      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
-      if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: WebhooksApi#get_user_webhooks\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
-      end
-      return data, status_code, headers
+      @api_client.call_api(:GET, local_var_path, new_options)
     end
 
     # Contar callbacks enviados
@@ -290,9 +262,6 @@ module PayZuPix
     # @option opts [String] :webhook_id Filtra a contagem por id de webhook.
     # @return [Array<(SentWebhooksQuantity, Integer, Hash)>] SentWebhooksQuantity data, response status code and response headers
     def get_user_webhooks_sent_quantity_with_http_info(opts = {})
-      if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: WebhooksApi.get_user_webhooks_sent_quantity ...'
-      end
       # resource path
       local_var_path = '/user/webhooks/sent/quantity'
 
@@ -327,11 +296,7 @@ module PayZuPix
         :return_type => return_type
       )
 
-      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
-      if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: WebhooksApi#get_user_webhooks_sent_quantity\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
-      end
-      return data, status_code, headers
+      @api_client.call_api(:GET, local_var_path, new_options)
     end
 
     # Atualizar webhook
@@ -352,9 +317,6 @@ module PayZuPix
     # @param [Hash] opts the optional parameters
     # @return [Array<(Webhook, Integer, Hash)>] Webhook data, response status code and response headers
     def patch_user_webhook_with_http_info(id, webhook_update_request, opts = {})
-      if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: WebhooksApi.patch_user_webhook ...'
-      end
       # verify the required parameter 'id' is set
       if @api_client.config.client_side_validation && id.nil?
         fail ArgumentError, "Missing the required parameter 'id' when calling WebhooksApi.patch_user_webhook"
@@ -401,11 +363,7 @@ module PayZuPix
         :return_type => return_type
       )
 
-      data, status_code, headers = @api_client.call_api(:PATCH, local_var_path, new_options)
-      if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: WebhooksApi#patch_user_webhook\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
-      end
-      return data, status_code, headers
+      @api_client.call_api(:PATCH, local_var_path, new_options)
     end
 
     # Criar webhook
@@ -424,9 +382,6 @@ module PayZuPix
     # @param [Hash] opts the optional parameters
     # @return [Array<(WebhookWithSecret, Integer, Hash)>] WebhookWithSecret data, response status code and response headers
     def post_user_webhook_with_http_info(webhook_create_request, opts = {})
-      if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: WebhooksApi.post_user_webhook ...'
-      end
       # verify the required parameter 'webhook_create_request' is set
       if @api_client.config.client_side_validation && webhook_create_request.nil?
         fail ArgumentError, "Missing the required parameter 'webhook_create_request' when calling WebhooksApi.post_user_webhook"
@@ -469,11 +424,7 @@ module PayZuPix
         :return_type => return_type
       )
 
-      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
-      if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: WebhooksApi#post_user_webhook\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
-      end
-      return data, status_code, headers
+      @api_client.call_api(:POST, local_var_path, new_options)
     end
 
     # Rotacionar segredo do webhook
@@ -492,9 +443,6 @@ module PayZuPix
     # @param [Hash] opts the optional parameters
     # @return [Array<(RotateSecretResponse, Integer, Hash)>] RotateSecretResponse data, response status code and response headers
     def post_user_webhook_rotate_secret_with_http_info(id, opts = {})
-      if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: WebhooksApi.post_user_webhook_rotate_secret ...'
-      end
       # verify the required parameter 'id' is set
       if @api_client.config.client_side_validation && id.nil?
         fail ArgumentError, "Missing the required parameter 'id' when calling WebhooksApi.post_user_webhook_rotate_secret"
@@ -532,11 +480,7 @@ module PayZuPix
         :return_type => return_type
       )
 
-      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
-      if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: WebhooksApi#post_user_webhook_rotate_secret\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
-      end
-      return data, status_code, headers
+      @api_client.call_api(:POST, local_var_path, new_options)
     end
   end
 end

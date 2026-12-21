@@ -81,9 +81,6 @@ module PayZuPix
     # @option opts [String] :protocol Filtro por protocolo.
     # @return [Array<(InfractionListResponse, Integer, Hash)>] InfractionListResponse data, response status code and response headers
     def get_infractions_with_http_info(opts = {})
-      if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: InfractionsApi.get_infractions ...'
-      end
       if @api_client.config.client_side_validation && !opts[:'page'].nil? && opts[:'page'] < 1
         fail ArgumentError, 'invalid value for "opts[:"page"]" when calling InfractionsApi.get_infractions, must be greater than or equal to 1.'
       end
@@ -169,11 +166,7 @@ module PayZuPix
         :return_type => return_type
       )
 
-      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
-      if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: InfractionsApi#get_infractions\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
-      end
-      return data, status_code, headers
+      @api_client.call_api(:GET, local_var_path, new_options)
     end
 
     # Obter Infração
@@ -192,9 +185,6 @@ module PayZuPix
     # @param [Hash] opts the optional parameters
     # @return [Array<(InfractionDetail, Integer, Hash)>] InfractionDetail data, response status code and response headers
     def get_infractions_by_id_with_http_info(id, opts = {})
-      if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: InfractionsApi.get_infractions_by_id ...'
-      end
       # verify the required parameter 'id' is set
       if @api_client.config.client_side_validation && id.nil?
         fail ArgumentError, "Missing the required parameter 'id' when calling InfractionsApi.get_infractions_by_id"
@@ -232,11 +222,7 @@ module PayZuPix
         :return_type => return_type
       )
 
-      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
-      if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: InfractionsApi#get_infractions_by_id\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
-      end
-      return data, status_code, headers
+      @api_client.call_api(:GET, local_var_path, new_options)
     end
 
     # Obter Defesa
@@ -257,9 +243,6 @@ module PayZuPix
     # @param [Hash] opts the optional parameters
     # @return [Array<(Defense, Integer, Hash)>] Defense data, response status code and response headers
     def get_infractions_defense_by_id_with_http_info(infraction_id, defense_id, opts = {})
-      if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: InfractionsApi.get_infractions_defense_by_id ...'
-      end
       # verify the required parameter 'infraction_id' is set
       if @api_client.config.client_side_validation && infraction_id.nil?
         fail ArgumentError, "Missing the required parameter 'infraction_id' when calling InfractionsApi.get_infractions_defense_by_id"
@@ -301,11 +284,7 @@ module PayZuPix
         :return_type => return_type
       )
 
-      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
-      if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: InfractionsApi#get_infractions_defense_by_id\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
-      end
-      return data, status_code, headers
+      @api_client.call_api(:GET, local_var_path, new_options)
     end
 
     # Listar Defesas
@@ -324,9 +303,6 @@ module PayZuPix
     # @param [Hash] opts the optional parameters
     # @return [Array<(Array<DefenseListItem>, Integer, Hash)>] Array<DefenseListItem> data, response status code and response headers
     def get_infractions_defenses_with_http_info(id, opts = {})
-      if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: InfractionsApi.get_infractions_defenses ...'
-      end
       # verify the required parameter 'id' is set
       if @api_client.config.client_side_validation && id.nil?
         fail ArgumentError, "Missing the required parameter 'id' when calling InfractionsApi.get_infractions_defenses"
@@ -364,11 +340,7 @@ module PayZuPix
         :return_type => return_type
       )
 
-      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
-      if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: InfractionsApi#get_infractions_defenses\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
-      end
-      return data, status_code, headers
+      @api_client.call_api(:GET, local_var_path, new_options)
     end
 
     # Criar Defesa
@@ -391,9 +363,6 @@ module PayZuPix
     # @option opts [Array<File>] :files Arquivos de evidência: até 5 arquivos, 10 MB cada e 10 MB no total. Aceita .pdf, .png, .jpg, .jpeg, .webp, .txt e .csv; a extensão precisa bater com o tipo MIME e com o conteúdo do arquivo.
     # @return [Array<(Defense, Integer, Hash)>] Defense data, response status code and response headers
     def post_infractions_defense_with_http_info(id, defense, opts = {})
-      if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: InfractionsApi.post_infractions_defense ...'
-      end
       # verify the required parameter 'id' is set
       if @api_client.config.client_side_validation && id.nil?
         fail ArgumentError, "Missing the required parameter 'id' when calling InfractionsApi.post_infractions_defense"
@@ -450,11 +419,7 @@ module PayZuPix
         :return_type => return_type
       )
 
-      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
-      if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: InfractionsApi#post_infractions_defense\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
-      end
-      return data, status_code, headers
+      @api_client.call_api(:POST, local_var_path, new_options)
     end
   end
 end

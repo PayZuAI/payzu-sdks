@@ -35,9 +35,6 @@ module PayZuPix
     # @param [Hash] opts the optional parameters
     # @return [Array<(DownloadUserReport200Response, Integer, Hash)>] DownloadUserReport200Response data, response status code and response headers
     def download_user_report_with_http_info(id, opts = {})
-      if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: ReportsApi.download_user_report ...'
-      end
       # verify the required parameter 'id' is set
       if @api_client.config.client_side_validation && id.nil?
         fail ArgumentError, "Missing the required parameter 'id' when calling ReportsApi.download_user_report"
@@ -75,11 +72,7 @@ module PayZuPix
         :return_type => return_type
       )
 
-      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
-      if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: ReportsApi#download_user_report\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
-      end
-      return data, status_code, headers
+      @api_client.call_api(:POST, local_var_path, new_options)
     end
 
     # Consultar lançamento
@@ -98,9 +91,6 @@ module PayZuPix
     # @param [Hash] opts the optional parameters
     # @return [Array<(BankStatement, Integer, Hash)>] BankStatement data, response status code and response headers
     def get_user_bank_statement_with_http_info(id, opts = {})
-      if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: ReportsApi.get_user_bank_statement ...'
-      end
       # verify the required parameter 'id' is set
       if @api_client.config.client_side_validation && id.nil?
         fail ArgumentError, "Missing the required parameter 'id' when calling ReportsApi.get_user_bank_statement"
@@ -138,11 +128,7 @@ module PayZuPix
         :return_type => return_type
       )
 
-      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
-      if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: ReportsApi#get_user_bank_statement\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
-      end
-      return data, status_code, headers
+      @api_client.call_api(:GET, local_var_path, new_options)
     end
 
     # Listar extrato
@@ -183,9 +169,6 @@ module PayZuPix
     # @option opts [String] :sort_direction Direção da ordenação. (default to 'desc')
     # @return [Array<(BankStatementListResponse, Integer, Hash)>] BankStatementListResponse data, response status code and response headers
     def get_user_bank_statements_with_http_info(created_at_from, created_at_to, opts = {})
-      if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: ReportsApi.get_user_bank_statements ...'
-      end
       # verify the required parameter 'created_at_from' is set
       if @api_client.config.client_side_validation && created_at_from.nil?
         fail ArgumentError, "Missing the required parameter 'created_at_from' when calling ReportsApi.get_user_bank_statements"
@@ -263,11 +246,7 @@ module PayZuPix
         :return_type => return_type
       )
 
-      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
-      if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: ReportsApi#get_user_bank_statements\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
-      end
-      return data, status_code, headers
+      @api_client.call_api(:GET, local_var_path, new_options)
     end
 
     # Listar depósitos via chave Pix
@@ -304,9 +283,6 @@ module PayZuPix
     # @option opts [Integer] :limit Itens por página. Valor inválido vira 20. (default to 20)
     # @return [Array<(DepositPendingListResponse, Integer, Hash)>] DepositPendingListResponse data, response status code and response headers
     def get_user_deposit_pending_with_http_info(opts = {})
-      if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: ReportsApi.get_user_deposit_pending ...'
-      end
       pattern = Regexp.new(/^(\d{11,14}|[0-9A-Z]{12}\d{2})$/)
       if @api_client.config.client_side_validation && !opts[:'document'].nil? && opts[:'document'] !~ pattern
         fail ArgumentError, "invalid value for 'opts[:\"document\"]' when calling ReportsApi.get_user_deposit_pending, must conform to the pattern #{pattern}."
@@ -375,11 +351,7 @@ module PayZuPix
         :return_type => return_type
       )
 
-      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
-      if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: ReportsApi#get_user_deposit_pending\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
-      end
-      return data, status_code, headers
+      @api_client.call_api(:GET, local_var_path, new_options)
     end
 
     # Consultar depósito via chave Pix
@@ -398,9 +370,6 @@ module PayZuPix
     # @param [Hash] opts the optional parameters
     # @return [Array<(DepositPending, Integer, Hash)>] DepositPending data, response status code and response headers
     def get_user_deposit_pending_by_id_with_http_info(id, opts = {})
-      if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: ReportsApi.get_user_deposit_pending_by_id ...'
-      end
       # verify the required parameter 'id' is set
       if @api_client.config.client_side_validation && id.nil?
         fail ArgumentError, "Missing the required parameter 'id' when calling ReportsApi.get_user_deposit_pending_by_id"
@@ -438,11 +407,7 @@ module PayZuPix
         :return_type => return_type
       )
 
-      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
-      if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: ReportsApi#get_user_deposit_pending_by_id\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
-      end
-      return data, status_code, headers
+      @api_client.call_api(:GET, local_var_path, new_options)
     end
 
     # Consultar status do relatório
@@ -461,9 +426,6 @@ module PayZuPix
     # @param [Hash] opts the optional parameters
     # @return [Array<(ReportJobDetail, Integer, Hash)>] ReportJobDetail data, response status code and response headers
     def get_user_report_with_http_info(id, opts = {})
-      if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: ReportsApi.get_user_report ...'
-      end
       # verify the required parameter 'id' is set
       if @api_client.config.client_side_validation && id.nil?
         fail ArgumentError, "Missing the required parameter 'id' when calling ReportsApi.get_user_report"
@@ -501,11 +463,7 @@ module PayZuPix
         :return_type => return_type
       )
 
-      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
-      if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: ReportsApi#get_user_report\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
-      end
-      return data, status_code, headers
+      @api_client.call_api(:GET, local_var_path, new_options)
     end
 
     # Resumo de transações
@@ -530,9 +488,6 @@ module PayZuPix
     # @option opts [Boolean] :grouped Quando true, retorna uma série agrupada por data.
     # @return [Array<(Summary, Integer, Hash)>] Summary data, response status code and response headers
     def get_user_summary_with_http_info(opts = {})
-      if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: ReportsApi.get_user_summary ...'
-      end
       allowable_values = ["day"]
       if @api_client.config.client_side_validation && opts[:'group_by'] && !allowable_values.include?(opts[:'group_by'])
         fail ArgumentError, "invalid value for \"group_by\", must be one of #{allowable_values}"
@@ -574,11 +529,7 @@ module PayZuPix
         :return_type => return_type
       )
 
-      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
-      if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: ReportsApi#get_user_summary\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
-      end
-      return data, status_code, headers
+      @api_client.call_api(:GET, local_var_path, new_options)
     end
 
     # Listar detalhes da transação
@@ -597,9 +548,6 @@ module PayZuPix
     # @param [Hash] opts the optional parameters
     # @return [Array<(GetUserTransactionById200Response, Integer, Hash)>] GetUserTransactionById200Response data, response status code and response headers
     def get_user_transaction_by_id_with_http_info(id, opts = {})
-      if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: ReportsApi.get_user_transaction_by_id ...'
-      end
       # verify the required parameter 'id' is set
       if @api_client.config.client_side_validation && id.nil?
         fail ArgumentError, "Missing the required parameter 'id' when calling ReportsApi.get_user_transaction_by_id"
@@ -637,11 +585,7 @@ module PayZuPix
         :return_type => return_type
       )
 
-      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
-      if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: ReportsApi#get_user_transaction_by_id\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
-      end
-      return data, status_code, headers
+      @api_client.call_api(:GET, local_var_path, new_options)
     end
 
     # Listar transações
@@ -692,9 +636,6 @@ module PayZuPix
     # @option opts [Boolean] :has_qr_code Só transações com (true) ou sem (false) QR Code.
     # @return [Array<(GetUserTransactions200Response, Integer, Hash)>] GetUserTransactions200Response data, response status code and response headers
     def get_user_transactions_with_http_info(opts = {})
-      if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: ReportsApi.get_user_transactions ...'
-      end
       if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] > 1000
         fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling ReportsApi.get_user_transactions, must be smaller than or equal to 1000.'
       end
@@ -786,11 +727,7 @@ module PayZuPix
         :return_type => return_type
       )
 
-      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
-      if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: ReportsApi#get_user_transactions\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
-      end
-      return data, status_code, headers
+      @api_client.call_api(:GET, local_var_path, new_options)
     end
 
     # Listar jobs de relatório
@@ -825,9 +762,6 @@ module PayZuPix
     # @option opts [String] :sort_direction Direção da ordenação. (default to 'desc')
     # @return [Array<(ListUserReports200Response, Integer, Hash)>] ListUserReports200Response data, response status code and response headers
     def list_user_reports_with_http_info(opts = {})
-      if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: ReportsApi.list_user_reports ...'
-      end
       if @api_client.config.client_side_validation && !opts[:'page'].nil? && opts[:'page'] < 1
         fail ArgumentError, 'invalid value for "opts[:"page"]" when calling ReportsApi.list_user_reports, must be greater than or equal to 1.'
       end
@@ -890,11 +824,7 @@ module PayZuPix
         :return_type => return_type
       )
 
-      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
-      if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: ReportsApi#list_user_reports\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
-      end
-      return data, status_code, headers
+      @api_client.call_api(:GET, local_var_path, new_options)
     end
 
     # Gerar relatório de transações
@@ -913,9 +843,6 @@ module PayZuPix
     # @param [Hash] opts the optional parameters
     # @return [Array<(ReportJobAccepted, Integer, Hash)>] ReportJobAccepted data, response status code and response headers
     def post_user_report_with_http_info(post_user_report_request, opts = {})
-      if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: ReportsApi.post_user_report ...'
-      end
       # verify the required parameter 'post_user_report_request' is set
       if @api_client.config.client_side_validation && post_user_report_request.nil?
         fail ArgumentError, "Missing the required parameter 'post_user_report_request' when calling ReportsApi.post_user_report"
@@ -958,11 +885,7 @@ module PayZuPix
         :return_type => return_type
       )
 
-      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
-      if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: ReportsApi#post_user_report\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
-      end
-      return data, status_code, headers
+      @api_client.call_api(:POST, local_var_path, new_options)
     end
   end
 end

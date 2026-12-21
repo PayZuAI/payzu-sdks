@@ -106,7 +106,7 @@ func (a *KeysAndDICTAPIService) GetPixKeyExecute(r ApiGetPixKeyRequest) (*PixKey
 		return localVarReturnValue, nil, err
 	}
 
-	localVarHTTPResponse, err := a.client.callAPI(req)
+	localVarHTTPResponse, err := a.client.callAPI(req, "KeysAndDICTAPIService.GetPixKey")
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
 	}
@@ -303,7 +303,7 @@ func (a *KeysAndDICTAPIService) PostPixQrcodeReadExecute(r ApiPostPixQrcodeReadR
 		return localVarReturnValue, nil, err
 	}
 
-	localVarHTTPResponse, err := a.client.callAPI(req)
+	localVarHTTPResponse, err := a.client.callAPI(req, "KeysAndDICTAPIService.PostPixQrcodeRead")
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
 	}

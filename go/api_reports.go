@@ -95,7 +95,7 @@ func (a *ReportsAPIService) DownloadUserReportExecute(r ApiDownloadUserReportReq
 		return localVarReturnValue, nil, err
 	}
 
-	localVarHTTPResponse, err := a.client.callAPI(req)
+	localVarHTTPResponse, err := a.client.callAPI(req, "ReportsAPIService.DownloadUserReport")
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
 	}
@@ -263,7 +263,7 @@ func (a *ReportsAPIService) GetUserBankStatementExecute(r ApiGetUserBankStatemen
 		return localVarReturnValue, nil, err
 	}
 
-	localVarHTTPResponse, err := a.client.callAPI(req)
+	localVarHTTPResponse, err := a.client.callAPI(req, "ReportsAPIService.GetUserBankStatement")
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
 	}
@@ -532,7 +532,7 @@ func (a *ReportsAPIService) GetUserBankStatementsExecute(r ApiGetUserBankStateme
 		return localVarReturnValue, nil, err
 	}
 
-	localVarHTTPResponse, err := a.client.callAPI(req)
+	localVarHTTPResponse, err := a.client.callAPI(req, "ReportsAPIService.GetUserBankStatements")
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
 	}
@@ -771,7 +771,7 @@ func (a *ReportsAPIService) GetUserDepositPendingExecute(r ApiGetUserDepositPend
 		return localVarReturnValue, nil, err
 	}
 
-	localVarHTTPResponse, err := a.client.callAPI(req)
+	localVarHTTPResponse, err := a.client.callAPI(req, "ReportsAPIService.GetUserDepositPending")
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
 	}
@@ -906,7 +906,7 @@ func (a *ReportsAPIService) GetUserDepositPendingByIdExecute(r ApiGetUserDeposit
 		return localVarReturnValue, nil, err
 	}
 
-	localVarHTTPResponse, err := a.client.callAPI(req)
+	localVarHTTPResponse, err := a.client.callAPI(req, "ReportsAPIService.GetUserDepositPendingById")
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
 	}
@@ -1041,7 +1041,7 @@ func (a *ReportsAPIService) GetUserReportExecute(r ApiGetUserReportRequest) (*Re
 		return localVarReturnValue, nil, err
 	}
 
-	localVarHTTPResponse, err := a.client.callAPI(req)
+	localVarHTTPResponse, err := a.client.callAPI(req, "ReportsAPIService.GetUserReport")
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
 	}
@@ -1227,7 +1227,7 @@ func (a *ReportsAPIService) GetUserSummaryExecute(r ApiGetUserSummaryRequest) (*
 		return localVarReturnValue, nil, err
 	}
 
-	localVarHTTPResponse, err := a.client.callAPI(req)
+	localVarHTTPResponse, err := a.client.callAPI(req, "ReportsAPIService.GetUserSummary")
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
 	}
@@ -1362,7 +1362,7 @@ func (a *ReportsAPIService) GetUserTransactionByIdExecute(r ApiGetUserTransactio
 		return localVarReturnValue, nil, err
 	}
 
-	localVarHTTPResponse, err := a.client.callAPI(req)
+	localVarHTTPResponse, err := a.client.callAPI(req, "ReportsAPIService.GetUserTransactionById")
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
 	}
@@ -1679,7 +1679,7 @@ func (a *ReportsAPIService) GetUserTransactionsExecute(r ApiGetUserTransactionsR
 		return localVarReturnValue, nil, err
 	}
 
-	localVarHTTPResponse, err := a.client.callAPI(req)
+	localVarHTTPResponse, err := a.client.callAPI(req, "ReportsAPIService.GetUserTransactions")
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
 	}
@@ -1916,7 +1916,7 @@ func (a *ReportsAPIService) ListUserReportsExecute(r ApiListUserReportsRequest) 
 		return localVarReturnValue, nil, err
 	}
 
-	localVarHTTPResponse, err := a.client.callAPI(req)
+	localVarHTTPResponse, err := a.client.callAPI(req, "ReportsAPIService.ListUserReports")
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
 	}
@@ -2058,7 +2058,7 @@ func (a *ReportsAPIService) PostUserReportExecute(r ApiPostUserReportRequest) (*
 		return localVarReturnValue, nil, err
 	}
 
-	localVarHTTPResponse, err := a.client.callAPI(req)
+	localVarHTTPResponse, err := a.client.callAPI(req, "ReportsAPIService.PostUserReport")
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
 	}

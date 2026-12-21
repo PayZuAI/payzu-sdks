@@ -45,20 +45,71 @@ module PayZuPix
       @@default ||= ApiClient.new
     end
 
+    # call_api also accepts arbitrary options from direct callers.
+    DEBUG_OPERATIONS = [
+      :"AccountApi.get_user",
+      :"AccountApi.get_user_balance",
+      :"AccountApi.get_user_pix_keys",
+      :"AllowlistApi.get_user_whitelist_cnpj",
+      :"AllowlistApi.get_user_whitelist_pix_key",
+      :"CallbacksApi.create_user_callback_secret",
+      :"CallbacksApi.get_user_callback_by_id",
+      :"CallbacksApi.get_user_callbacks",
+      :"CallbacksApi.resend_user_callback_single",
+      :"CallbacksApi.resend_user_callbacks",
+      :"CallbacksApi.resend_user_callbacks_webhook",
+      :"CallbacksApi.resend_user_callbacks_webhooks",
+      :"CallbacksApi.rotate_user_callback_secret",
+      :"InfractionsApi.get_infractions",
+      :"InfractionsApi.get_infractions_by_id",
+      :"InfractionsApi.get_infractions_defense_by_id",
+      :"InfractionsApi.get_infractions_defenses",
+      :"InfractionsApi.post_infractions_defense",
+      :"InternalTransferApi.get_internal_transfer",
+      :"InternalTransferApi.post_internal_transfer",
+      :"KeysAndDICTApi.get_pix_key",
+      :"KeysAndDICTApi.post_pix_qrcode_read",
+      :"PixOperationsApi.get_pix",
+      :"PixOperationsApi.get_pix_qrcode",
+      :"PixOperationsApi.get_proof",
+      :"PixOperationsApi.post_pix",
+      :"RefundsApi.post_refund",
+      :"ReportsApi.download_user_report",
+      :"ReportsApi.get_user_bank_statement",
+      :"ReportsApi.get_user_bank_statements",
+      :"ReportsApi.get_user_deposit_pending",
+      :"ReportsApi.get_user_deposit_pending_by_id",
+      :"ReportsApi.get_user_report",
+      :"ReportsApi.get_user_summary",
+      :"ReportsApi.get_user_transaction_by_id",
+      :"ReportsApi.get_user_transactions",
+      :"ReportsApi.list_user_reports",
+      :"ReportsApi.post_user_report",
+      :"WebhooksApi.delete_user_webhook",
+      :"WebhooksApi.get_user_webhook",
+      :"WebhooksApi.get_user_webhook_sent_detail",
+      :"WebhooksApi.get_user_webhooks",
+      :"WebhooksApi.get_user_webhooks_sent_quantity",
+      :"WebhooksApi.patch_user_webhook",
+      :"WebhooksApi.post_user_webhook",
+      :"WebhooksApi.post_user_webhook_rotate_secret",
+      :"WithdrawalsApi.get_withdraw",
+      :"WithdrawalsApi.get_withdraw_proof",
+      :"WithdrawalsApi.post_withdraw",
+      :"WithdrawalsApi.post_withdraw_qrcode",
+    ].freeze
+
     # Call an API with given options.
     #
     # @return [Array<(Object, Integer, Hash)>] an array of 3 elements:
     #   the data deserialized from response body (could be nil), response status code and response headers.
     def call_api(http_method, path, opts = {})
+      started = Process.clock_gettime(Process::CLOCK_MONOTONIC) if config.debugging
       stream = nil
       begin
         response = connection(opts).public_send(http_method.to_sym.downcase) do |req|
           request = build_request(http_method, path, req, opts)
           stream = download_file(request) if opts[:return_type] == 'File' || opts[:return_type] == 'Binary'
-        end
-
-        if config.debugging
-          config.logger.debug "HTTP response body ~BEGIN~\n#{response.body}\n~END~\n"
         end
 
         unless response.success?
@@ -77,6 +128,8 @@ module PayZuPix
         fail ApiError.new('Connection timed out')
       rescue Faraday::ConnectionFailed
         fail ApiError.new('Connection failed')
+      ensure
+        log_http_result(opts[:operation], response&.status, started) if started
       end
 
       if opts[:return_type] == 'File' || opts[:return_type] == 'Binary'
@@ -88,6 +141,17 @@ module PayZuPix
       end
       return data, response.status, response.headers
     end
+
+    def log_http_result(operation, status, started)
+      duration_ms = ((Process.clock_gettime(Process::CLOCK_MONOTONIC) - started) * 1000).to_i
+      operation = 'unknown' unless DEBUG_OPERATIONS.include?(operation)
+      status = 'unknown' unless status.is_a?(Integer) && status.between?(100, 599)
+      config.logger.debug "operation=#{operation} status=#{status} durationMs=#{duration_ms}"
+    rescue StandardError
+      # A host logger failure must not replace the HTTP result.
+      nil
+    end
+    private :log_http_result
 
     # Builds the HTTP request
     #
@@ -110,9 +174,6 @@ module PayZuPix
 
       if [:post, :patch, :put, :delete].include?(http_method)
         req_body = build_request_body(header_params, form_params, opts[:body])
-        if config.debugging
-          config.logger.debug "HTTP request body param ~BEGIN~\n#{req_body}\n~END~\n"
-        end
       end
       request.headers = header_params
       request.body = req_body
@@ -194,10 +255,6 @@ module PayZuPix
       tempfile.write(content)
       tempfile.close
 
-      config.logger.info "Temp file written to #{tempfile.path}, please copy the file to a proper folder "\
-                          "with e.g. `FileUtils.cp(tempfile.path, '/new/file/path')` otherwise the temp file "\
-                          "will be deleted automatically with GC. It's also recommended to delete the temp file "\
-                          "explicitly with `tempfile.delete`"
       tempfile
     end
 

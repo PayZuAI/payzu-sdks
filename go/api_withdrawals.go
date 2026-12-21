@@ -130,7 +130,7 @@ func (a *WithdrawalsAPIService) GetWithdrawExecute(r ApiGetWithdrawRequest) (*Tr
 		return localVarReturnValue, nil, err
 	}
 
-	localVarHTTPResponse, err := a.client.callAPI(req)
+	localVarHTTPResponse, err := a.client.callAPI(req, "WithdrawalsAPIService.GetWithdraw")
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
 	}
@@ -290,7 +290,7 @@ func (a *WithdrawalsAPIService) GetWithdrawProofExecute(r ApiGetWithdrawProofReq
 		return localVarReturnValue, nil, err
 	}
 
-	localVarHTTPResponse, err := a.client.callAPI(req)
+	localVarHTTPResponse, err := a.client.callAPI(req, "WithdrawalsAPIService.GetWithdrawProof")
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
 	}
@@ -465,7 +465,7 @@ func (a *WithdrawalsAPIService) PostWithdrawExecute(r ApiPostWithdrawRequest) (*
 		return localVarReturnValue, nil, err
 	}
 
-	localVarHTTPResponse, err := a.client.callAPI(req)
+	localVarHTTPResponse, err := a.client.callAPI(req, "WithdrawalsAPIService.PostWithdraw")
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
 	}
@@ -651,7 +651,7 @@ func (a *WithdrawalsAPIService) PostWithdrawQrcodeExecute(r ApiPostWithdrawQrcod
 		return localVarReturnValue, nil, err
 	}
 
-	localVarHTTPResponse, err := a.client.callAPI(req)
+	localVarHTTPResponse, err := a.client.callAPI(req, "WithdrawalsAPIService.PostWithdrawQrcode")
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
 	}

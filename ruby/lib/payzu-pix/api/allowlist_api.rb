@@ -43,9 +43,6 @@ module PayZuPix
     # @option opts [Integer] :limit  (default to 20)
     # @return [Array<(GetUserWhitelistCnpj200Response, Integer, Hash)>] GetUserWhitelistCnpj200Response data, response status code and response headers
     def get_user_whitelist_cnpj_with_http_info(opts = {})
-      if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: AllowlistApi.get_user_whitelist_cnpj ...'
-      end
       if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] > 100
         fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling AllowlistApi.get_user_whitelist_cnpj, must be smaller than or equal to 100.'
       end
@@ -92,11 +89,7 @@ module PayZuPix
         :return_type => return_type
       )
 
-      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
-      if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: AllowlistApi#get_user_whitelist_cnpj\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
-      end
-      return data, status_code, headers
+      @api_client.call_api(:GET, local_var_path, new_options)
     end
 
     # Listar chaves Pix autorizadas
@@ -123,9 +116,6 @@ module PayZuPix
     # @option opts [Integer] :limit  (default to 20)
     # @return [Array<(GetUserWhitelistPixKey200Response, Integer, Hash)>] GetUserWhitelistPixKey200Response data, response status code and response headers
     def get_user_whitelist_pix_key_with_http_info(opts = {})
-      if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: AllowlistApi.get_user_whitelist_pix_key ...'
-      end
       if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] > 100
         fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling AllowlistApi.get_user_whitelist_pix_key, must be smaller than or equal to 100.'
       end
@@ -172,11 +162,7 @@ module PayZuPix
         :return_type => return_type
       )
 
-      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
-      if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: AllowlistApi#get_user_whitelist_pix_key\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
-      end
-      return data, status_code, headers
+      @api_client.call_api(:GET, local_var_path, new_options)
     end
   end
 end

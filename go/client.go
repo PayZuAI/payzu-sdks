@@ -21,7 +21,6 @@ import (
 	"log"
 	"mime/multipart"
 	"net/http"
-	"net/http/httputil"
 	"net/url"
 	"os"
 	"path/filepath"
@@ -274,28 +273,19 @@ func parameterToJson(obj interface{}) (string, error) {
 	return string(jsonBuf), err
 }
 
-// callAPI do the request.
-func (c *APIClient) callAPI(request *http.Request) (*http.Response, error) {
-	if c.cfg.Debug {
-		dump, err := httputil.DumpRequestOut(request, true)
-		if err != nil {
-			return nil, err
-		}
-		log.Printf("\n%s\n", string(dump))
+// Only the generated operation name is safe to log. The URL can include identifiers.
+func (c *APIClient) callAPI(request *http.Request, operation string) (*http.Response, error) {
+	if !c.cfg.Debug {
+		return c.cfg.HTTPClient.Do(request)
 	}
 
+	started := time.Now()
 	resp, err := c.cfg.HTTPClient.Do(request)
-	if err != nil {
-		return resp, err
+	status := "unknown"
+	if resp != nil && resp.StatusCode >= 100 && resp.StatusCode <= 599 {
+		status = strconv.Itoa(resp.StatusCode)
 	}
-
-	if c.cfg.Debug {
-		dump, err := httputil.DumpResponse(resp, true)
-		if err != nil {
-			return resp, err
-		}
-		log.Printf("\n%s\n", string(dump))
-	}
+	log.Printf("operation=%s status=%s durationMs=%d", operation, status, time.Since(started).Milliseconds())
 	return resp, err
 }
 

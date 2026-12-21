@@ -89,7 +89,7 @@ func (a *AccountAPIService) GetUserExecute(r ApiGetUserRequest) (*GetUser200Resp
 		return localVarReturnValue, nil, err
 	}
 
-	localVarHTTPResponse, err := a.client.callAPI(req)
+	localVarHTTPResponse, err := a.client.callAPI(req, "AccountAPIService.GetUser")
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
 	}
@@ -209,7 +209,7 @@ func (a *AccountAPIService) GetUserBalanceExecute(r ApiGetUserBalanceRequest) (*
 		return localVarReturnValue, nil, err
 	}
 
-	localVarHTTPResponse, err := a.client.callAPI(req)
+	localVarHTTPResponse, err := a.client.callAPI(req, "AccountAPIService.GetUserBalance")
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
 	}
@@ -329,7 +329,7 @@ func (a *AccountAPIService) GetUserPixKeysExecute(r ApiGetUserPixKeysRequest) (*
 		return localVarReturnValue, nil, err
 	}
 
-	localVarHTTPResponse, err := a.client.callAPI(req)
+	localVarHTTPResponse, err := a.client.callAPI(req, "AccountAPIService.GetUserPixKeys")
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
 	}

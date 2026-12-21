@@ -57,6 +57,7 @@ jobs:
         with:
           go-version: stable
       - run: go build ./...
+      - run: go test ../tests/go/debug_test.go
 
   php:
     runs-on: payzu-linux-repository
@@ -74,6 +75,7 @@ jobs:
       - run: composer validate --strict
       - run: composer install --no-interaction --no-progress
       - run: find lib -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
+      - run: php vendor/bin/phpunit ../tests/php/HttpDiagnosticsTest.php
 
   ruby:
     runs-on: payzu-linux-repository
@@ -95,6 +97,7 @@ jobs:
       - run: gem build payzu-pix.gemspec
       - run: gem install payzu-pix-*.gem
       - run: ruby -e 'require "payzu-pix"; puts PayZuPix::VERSION'
+      - run: ruby -I lib ../tests/ruby/debug_test.rb
 
   java:
     runs-on: payzu-linux-repository

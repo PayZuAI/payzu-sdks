@@ -37,9 +37,6 @@ module PayZuPix
     # @param [Hash] opts the optional parameters
     # @return [Array<(TransactionWithRefunds, Integer, Hash)>] TransactionWithRefunds data, response status code and response headers
     def post_refund_with_http_info(transaction_id, refund_request, opts = {})
-      if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: RefundsApi.post_refund ...'
-      end
       # verify the required parameter 'transaction_id' is set
       if @api_client.config.client_side_validation && transaction_id.nil?
         fail ArgumentError, "Missing the required parameter 'transaction_id' when calling RefundsApi.post_refund"
@@ -86,11 +83,7 @@ module PayZuPix
         :return_type => return_type
       )
 
-      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
-      if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: RefundsApi#post_refund\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
-      end
-      return data, status_code, headers
+      @api_client.call_api(:POST, local_var_path, new_options)
     end
   end
 end

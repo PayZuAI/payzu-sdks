@@ -41,9 +41,6 @@ module PayZuPix
     # @option opts [String] :virtual_account Subconta usada na criação.
     # @return [Array<(Transaction, Integer, Hash)>] Transaction data, response status code and response headers
     def get_pix_with_http_info(opts = {})
-      if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: PixOperationsApi.get_pix ...'
-      end
       if @api_client.config.client_side_validation && !opts[:'client_reference'].nil? && opts[:'client_reference'].to_s.length > 64
         fail ArgumentError, 'invalid value for "opts[:"client_reference"]" when calling PixOperationsApi.get_pix, the character length must be smaller than or equal to 64.'
       end
@@ -89,11 +86,7 @@ module PayZuPix
         :return_type => return_type
       )
 
-      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
-      if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: PixOperationsApi#get_pix\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
-      end
-      return data, status_code, headers
+      @api_client.call_api(:GET, local_var_path, new_options)
     end
 
     # Renderiza o QR Code Pix (PNG)
@@ -112,9 +105,6 @@ module PayZuPix
     # @param [Hash] opts the optional parameters
     # @return [Array<(File, Integer, Hash)>] File data, response status code and response headers
     def get_pix_qrcode_with_http_info(transaction_id, opts = {})
-      if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: PixOperationsApi.get_pix_qrcode ...'
-      end
       # verify the required parameter 'transaction_id' is set
       if @api_client.config.client_side_validation && transaction_id.nil?
         fail ArgumentError, "Missing the required parameter 'transaction_id' when calling PixOperationsApi.get_pix_qrcode"
@@ -152,11 +142,7 @@ module PayZuPix
         :return_type => return_type
       )
 
-      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
-      if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: PixOperationsApi#get_pix_qrcode\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
-      end
-      return data, status_code, headers
+      @api_client.call_api(:GET, local_var_path, new_options)
     end
 
     # Obter comprovante da transação
@@ -177,9 +163,6 @@ module PayZuPix
     # @option opts [String] :type Formato de retorno. (default to 'pdf')
     # @return [Array<(ProofResponse, Integer, Hash)>] ProofResponse data, response status code and response headers
     def get_proof_with_http_info(id, opts = {})
-      if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: PixOperationsApi.get_proof ...'
-      end
       # verify the required parameter 'id' is set
       if @api_client.config.client_side_validation && id.nil?
         fail ArgumentError, "Missing the required parameter 'id' when calling PixOperationsApi.get_proof"
@@ -222,11 +205,7 @@ module PayZuPix
         :return_type => return_type
       )
 
-      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
-      if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: PixOperationsApi#get_proof\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
-      end
-      return data, status_code, headers
+      @api_client.call_api(:GET, local_var_path, new_options)
     end
 
     # Criar Cobrança (depósito Pix)
@@ -245,9 +224,6 @@ module PayZuPix
     # @param [Hash] opts the optional parameters
     # @return [Array<(Transaction, Integer, Hash)>] Transaction data, response status code and response headers
     def post_pix_with_http_info(post_pix_request, opts = {})
-      if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: PixOperationsApi.post_pix ...'
-      end
       # verify the required parameter 'post_pix_request' is set
       if @api_client.config.client_side_validation && post_pix_request.nil?
         fail ArgumentError, "Missing the required parameter 'post_pix_request' when calling PixOperationsApi.post_pix"
@@ -290,11 +266,7 @@ module PayZuPix
         :return_type => return_type
       )
 
-      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
-      if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: PixOperationsApi#post_pix\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
-      end
-      return data, status_code, headers
+      @api_client.call_api(:POST, local_var_path, new_options)
     end
   end
 end

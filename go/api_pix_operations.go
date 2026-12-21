@@ -131,7 +131,7 @@ func (a *PixOperationsAPIService) GetPixExecute(r ApiGetPixRequest) (*Transactio
 		return localVarReturnValue, nil, err
 	}
 
-	localVarHTTPResponse, err := a.client.callAPI(req)
+	localVarHTTPResponse, err := a.client.callAPI(req, "PixOperationsAPIService.GetPix")
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
 	}
@@ -277,7 +277,7 @@ func (a *PixOperationsAPIService) GetPixQrcodeExecute(r ApiGetPixQrcodeRequest) 
 		return localVarReturnValue, nil, err
 	}
 
-	localVarHTTPResponse, err := a.client.callAPI(req)
+	localVarHTTPResponse, err := a.client.callAPI(req, "PixOperationsAPIService.GetPixQrcode")
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
 	}
@@ -437,7 +437,7 @@ func (a *PixOperationsAPIService) GetProofExecute(r ApiGetProofRequest) (*ProofR
 		return localVarReturnValue, nil, err
 	}
 
-	localVarHTTPResponse, err := a.client.callAPI(req)
+	localVarHTTPResponse, err := a.client.callAPI(req, "PixOperationsAPIService.GetProof")
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
 	}
@@ -612,7 +612,7 @@ func (a *PixOperationsAPIService) PostPixExecute(r ApiPostPixRequest) (*Transact
 		return localVarReturnValue, nil, err
 	}
 
-	localVarHTTPResponse, err := a.client.callAPI(req)
+	localVarHTTPResponse, err := a.client.callAPI(req, "PixOperationsAPIService.PostPix")
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
 	}

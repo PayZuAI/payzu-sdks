@@ -119,7 +119,7 @@ func (a *InternalTransferAPIService) GetInternalTransferExecute(r ApiGetInternal
 		return localVarReturnValue, nil, err
 	}
 
-	localVarHTTPResponse, err := a.client.callAPI(req)
+	localVarHTTPResponse, err := a.client.callAPI(req, "InternalTransferAPIService.GetInternalTransfer")
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
 	}
@@ -272,7 +272,7 @@ func (a *InternalTransferAPIService) PostInternalTransferExecute(r ApiPostIntern
 		return localVarReturnValue, nil, err
 	}
 
-	localVarHTTPResponse, err := a.client.callAPI(req)
+	localVarHTTPResponse, err := a.client.callAPI(req, "InternalTransferAPIService.PostInternalTransfer")
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
 	}

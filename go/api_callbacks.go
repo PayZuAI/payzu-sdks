@@ -91,7 +91,7 @@ func (a *CallbacksAPIService) CreateUserCallbackSecretExecute(r ApiCreateUserCal
 		return localVarReturnValue, nil, err
 	}
 
-	localVarHTTPResponse, err := a.client.callAPI(req)
+	localVarHTTPResponse, err := a.client.callAPI(req, "CallbacksAPIService.CreateUserCallbackSecret")
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
 	}
@@ -226,7 +226,7 @@ func (a *CallbacksAPIService) GetUserCallbackByIdExecute(r ApiGetUserCallbackByI
 		return localVarReturnValue, nil, err
 	}
 
-	localVarHTTPResponse, err := a.client.callAPI(req)
+	localVarHTTPResponse, err := a.client.callAPI(req, "CallbacksAPIService.GetUserCallbackById")
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
 	}
@@ -503,7 +503,7 @@ func (a *CallbacksAPIService) GetUserCallbacksExecute(r ApiGetUserCallbacksReque
 		return localVarReturnValue, nil, err
 	}
 
-	localVarHTTPResponse, err := a.client.callAPI(req)
+	localVarHTTPResponse, err := a.client.callAPI(req, "CallbacksAPIService.GetUserCallbacks")
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
 	}
@@ -638,7 +638,7 @@ func (a *CallbacksAPIService) ResendUserCallbackSingleExecute(r ApiResendUserCal
 		return localVarReturnValue, nil, err
 	}
 
-	localVarHTTPResponse, err := a.client.callAPI(req)
+	localVarHTTPResponse, err := a.client.callAPI(req, "CallbacksAPIService.ResendUserCallbackSingle")
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
 	}
@@ -791,7 +791,7 @@ func (a *CallbacksAPIService) ResendUserCallbacksExecute(r ApiResendUserCallback
 		return localVarReturnValue, nil, err
 	}
 
-	localVarHTTPResponse, err := a.client.callAPI(req)
+	localVarHTTPResponse, err := a.client.callAPI(req, "CallbacksAPIService.ResendUserCallbacks")
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
 	}
@@ -948,7 +948,7 @@ func (a *CallbacksAPIService) ResendUserCallbacksWebhookExecute(r ApiResendUserC
 		return localVarReturnValue, nil, err
 	}
 
-	localVarHTTPResponse, err := a.client.callAPI(req)
+	localVarHTTPResponse, err := a.client.callAPI(req, "CallbacksAPIService.ResendUserCallbacksWebhook")
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
 	}
@@ -1112,7 +1112,7 @@ func (a *CallbacksAPIService) ResendUserCallbacksWebhooksExecute(r ApiResendUser
 		return localVarReturnValue, nil, err
 	}
 
-	localVarHTTPResponse, err := a.client.callAPI(req)
+	localVarHTTPResponse, err := a.client.callAPI(req, "CallbacksAPIService.ResendUserCallbacksWebhooks")
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
 	}
@@ -1265,7 +1265,7 @@ func (a *CallbacksAPIService) RotateUserCallbackSecretExecute(r ApiRotateUserCal
 		return localVarReturnValue, nil, err
 	}
 
-	localVarHTTPResponse, err := a.client.callAPI(req)
+	localVarHTTPResponse, err := a.client.callAPI(req, "CallbacksAPIService.RotateUserCallbackSecret")
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
 	}

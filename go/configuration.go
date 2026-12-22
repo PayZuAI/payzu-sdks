@@ -97,7 +97,7 @@ func NewConfiguration() *Configuration {
 				Description: "Produção",
 			},
 			{
-				URL: "https://pix.sandbox.payzu.dev/v1",
+				URL: "https://web.payzu.com.br/api/sandbox/v1",
 				Description: "Sandbox",
 			},
 		},

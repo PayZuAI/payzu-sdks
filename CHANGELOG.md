@@ -1,5 +1,9 @@
 # Changelog
 
+## Não publicado
+
+- O endereço do sandbox passa a ser `https://web.payzu.com.br/api/sandbox/v1`. O token de teste é gerado no painel Web, em **Desenvolvedores** › **Credenciais**, com **Sandbox** selecionado. O endereço anterior, `https://pix.sandbox.payzu.dev/v1`, será desligado.
+
 ## 4.0.0
 
 ### Mudanças incompatíveis

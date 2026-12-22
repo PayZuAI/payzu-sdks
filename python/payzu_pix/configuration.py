@@ -547,7 +547,7 @@ class Configuration:
                 'description': "Produção",
             },
             {
-                'url': "https://pix.sandbox.payzu.dev/v1",
+                'url': "https://web.payzu.com.br/api/sandbox/v1",
                 'description': "Sandbox",
             }
         ]

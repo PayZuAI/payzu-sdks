@@ -266,7 +266,7 @@ module PayZuPix
           description: "Produção",
         },
         {
-          url: "https://pix.sandbox.payzu.dev/v1",
+          url: "https://api.pix.sandbox.payzu.dev/v1",
           description: "Sandbox",
         }
       ]

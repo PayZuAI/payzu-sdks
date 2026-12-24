@@ -11,5 +11,5 @@ Generator version: 7.22.0
 =end
 
 module PayZuPix
-  VERSION = '4.0.0'
+  VERSION = '4.3.0'
 end

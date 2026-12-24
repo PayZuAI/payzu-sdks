@@ -1,8 +1,36 @@
 # Changelog
 
-## Não publicado
+## 4.3.0
+
+### Sandbox
 
 - O endereço do sandbox passa a ser `https://api.pix.sandbox.payzu.dev/v1`. O token de teste é gerado no painel Web, em **Desenvolvedores** › **Credenciais**, com **Sandbox** selecionado. O endereço anterior, `https://pix.sandbox.payzu.dev/v1`, foi desligado, e os tokens dele não valem no novo.
+
+### Depuração e mensagens de erro
+
+- Go: a depuração (`Debug`) registra só a operação, o status e a duração. Antes, registrava a requisição e a resposta inteiras, inclusive o token.
+- PHP: a depuração (`setDebug`) registra só a operação, o status e a duração. Antes, registrava também os cabeçalhos, inclusive o token.
+- Ruby: a depuração (`debugging`) registra só a operação, o status e a duração. Antes, registrava o corpo da requisição e o da resposta.
+- PHP: a mensagem de `ApiException` deixa de trazer a URL chamada. O status, os cabeçalhos e o corpo da resposta continuam em `getCode()`, `getResponseHeaders()` e `getResponseBody()`.
+- PHP: nas chamadas assíncronas, a falha de conexão sem resposta passa a chegar como `ApiException` com código 0.
+
+### Outras mudanças
+
+- Go, Java, PHP e Python: a versão que o pacote informa no próprio código volta a ser a publicada. Na 4.1.0 e na 4.2.0, aparecia 4.0.0.
+- Go: atualize com `go get github.com/PayZuAI/payzu-sdks/go/v4@v4.3.0`.
+
+## 4.2.0
+
+### Novo
+
+- CNPJ alfanumérico: `generatedDocument` de `PostPixRequest` (`POST /pix`), o filtro `document` de `GET /user/deposit-pending` e `GET /user/transactions` e o `cnpj` da allowlist (`GET /user/whitelist/cnpj`) passam a aceitar o formato `[0-9A-Z]{12}` + 2 dígitos. Python, PHP e Ruby deixam de recusar esse CNPJ antes de chamar a API.
+- `ServiceFee` de `GET /user` traz as taxas da transferência interna: `internalTransferInFixed`, `internalTransferInPercent`, `internalTransferInMinimum`, `internalTransferOutFixed`, `internalTransferOutPercent` e `internalTransferOutMinimum`.
+- `POST /pix` e `POST /withdraw` documentam a resposta 429 (limite de requisições).
+
+## 4.1.0
+
+- Python: o pacote passa a exigir Python 3.10 ou mais novo. Quem ainda usa Python 3.9 continua na 4.0.0.
+- Python: `urllib3` passa a exigir 2.8.0 ou mais novo, que corrige falhas de segurança das versões anteriores.
 
 ## 4.0.0
 

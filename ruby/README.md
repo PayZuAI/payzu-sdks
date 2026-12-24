@@ -2,7 +2,7 @@
 
 PayZuPix - the Ruby gem for the PayZu Pix API
 
-API REST para operações Pix na plataforma PayZu, depósitos, saques, transferências internas, infrações, relatórios e inspeção de callback. Todos os valores estão em BRL (reais), salvo indicação explícita. A autenticação usa um token Bearer emitido durante o onboarding.
+API REST para operações Pix na plataforma PayZu, depósitos, saques, transferências internas, infrações, relatórios e inspeção de callback. Todos os valores estão em BRL (reais), salvo indicação explícita. No painel Web, selecione o ambiente e abra Desenvolvedores → Credenciais. Envie o token do ambiente em `Authorization: Bearer SEU_TOKEN`.
 
 ## SDKs oficiais
 
@@ -237,6 +237,12 @@ Class | Method | HTTP request | Description
  - [PayZuPix::WebhookListResponse](docs/WebhookListResponse.md)
  - [PayZuPix::WebhookUpdateRequest](docs/WebhookUpdateRequest.md)
  - [PayZuPix::WebhookWithSecret](docs/WebhookWithSecret.md)
+ - [PayZuPix::WithdrawBatchFinishedEvent](docs/WithdrawBatchFinishedEvent.md)
+ - [PayZuPix::WithdrawBatchFinishedEventSummary](docs/WithdrawBatchFinishedEventSummary.md)
+ - [PayZuPix::WithdrawBatchFinishedEventSummaryPROCESSED](docs/WithdrawBatchFinishedEventSummaryPROCESSED.md)
+ - [PayZuPix::WithdrawBatchFinishedEventSummaryREFUSED](docs/WithdrawBatchFinishedEventSummaryREFUSED.md)
+ - [PayZuPix::WithdrawBatchItemRefusedEvent](docs/WithdrawBatchItemRefusedEvent.md)
+ - [PayZuPix::WithdrawBatchItemRefusedEventRefusal](docs/WithdrawBatchItemRefusedEventRefusal.md)
 
 
 ## Documentation for Authorization

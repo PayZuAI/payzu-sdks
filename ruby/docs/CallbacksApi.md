@@ -175,7 +175,7 @@ opts = {
   sort_by: 'createdAt', # String | Campo de ordenação.
   sort_direction: 'asc', # String | Direção da ordenação.
   id: 'cm3w7l9v20001q8f2u6c1y4be', # String | Filtra por ID de callback
-  url: 'https://webhook.cool/', # String | Filtra por callback URL
+  url: 'https://seu-sistema.example.com/webhooks/pix', # String | Filtra por callback URL
   status: 200, # Integer | Status HTTP devolvido pelo seu endpoint.
   transaction_id: 'PAYZU20260814T6NX1CV9MK000000', # String | ID da transação.
   has_error: true, # Boolean | Filtra callbacks que apresentaram erro

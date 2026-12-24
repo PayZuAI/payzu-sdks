@@ -103,6 +103,12 @@ docs/WebhookListResponse.md
 docs/WebhookUpdateRequest.md
 docs/WebhookWithSecret.md
 docs/WebhooksApi.md
+docs/WithdrawBatchFinishedEvent.md
+docs/WithdrawBatchFinishedEventSummary.md
+docs/WithdrawBatchFinishedEventSummaryPROCESSED.md
+docs/WithdrawBatchFinishedEventSummaryREFUSED.md
+docs/WithdrawBatchItemRefusedEvent.md
+docs/WithdrawBatchItemRefusedEventRefusal.md
 docs/WithdrawalsApi.md
 git_push.sh
 lib/payzu-pix.rb
@@ -207,6 +213,12 @@ lib/payzu-pix/models/webhook_event_type.rb
 lib/payzu-pix/models/webhook_list_response.rb
 lib/payzu-pix/models/webhook_update_request.rb
 lib/payzu-pix/models/webhook_with_secret.rb
+lib/payzu-pix/models/withdraw_batch_finished_event.rb
+lib/payzu-pix/models/withdraw_batch_finished_event_summary.rb
+lib/payzu-pix/models/withdraw_batch_finished_event_summary_processed.rb
+lib/payzu-pix/models/withdraw_batch_finished_event_summary_refused.rb
+lib/payzu-pix/models/withdraw_batch_item_refused_event.rb
+lib/payzu-pix/models/withdraw_batch_item_refused_event_refusal.rb
 lib/payzu-pix/version.rb
 payzu-pix.gemspec
 spec/spec_helper.rb

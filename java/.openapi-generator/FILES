@@ -102,6 +102,12 @@ docs/WebhookListResponse.md
 docs/WebhookUpdateRequest.md
 docs/WebhookWithSecret.md
 docs/WebhooksApi.md
+docs/WithdrawBatchFinishedEvent.md
+docs/WithdrawBatchFinishedEventSummary.md
+docs/WithdrawBatchFinishedEventSummaryPROCESSED.md
+docs/WithdrawBatchFinishedEventSummaryREFUSED.md
+docs/WithdrawBatchItemRefusedEvent.md
+docs/WithdrawBatchItemRefusedEventRefusal.md
 docs/WithdrawalsApi.md
 git_push.sh
 gradle.properties
@@ -221,3 +227,9 @@ src/main/java/br/com/payzu/pix/model/WebhookEventType.java
 src/main/java/br/com/payzu/pix/model/WebhookListResponse.java
 src/main/java/br/com/payzu/pix/model/WebhookUpdateRequest.java
 src/main/java/br/com/payzu/pix/model/WebhookWithSecret.java
+src/main/java/br/com/payzu/pix/model/WithdrawBatchFinishedEvent.java
+src/main/java/br/com/payzu/pix/model/WithdrawBatchFinishedEventSummary.java
+src/main/java/br/com/payzu/pix/model/WithdrawBatchFinishedEventSummaryPROCESSED.java
+src/main/java/br/com/payzu/pix/model/WithdrawBatchFinishedEventSummaryREFUSED.java
+src/main/java/br/com/payzu/pix/model/WithdrawBatchItemRefusedEvent.java
+src/main/java/br/com/payzu/pix/model/WithdrawBatchItemRefusedEventRefusal.java

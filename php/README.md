@@ -1,6 +1,6 @@
 # PayZuPix
 
-API REST para operações Pix na plataforma PayZu, depósitos, saques, transferências internas, infrações, relatórios e inspeção de callback. Todos os valores estão em BRL (reais), salvo indicação explícita. A autenticação usa um token Bearer emitido durante o onboarding.
+API REST para operações Pix na plataforma PayZu, depósitos, saques, transferências internas, infrações, relatórios e inspeção de callback. Todos os valores estão em BRL (reais), salvo indicação explícita. No painel Web, selecione o ambiente e abra Desenvolvedores → Credenciais. Envie o token do ambiente em `Authorization: Bearer SEU_TOKEN`.
 
 ## SDKs oficiais
 
@@ -225,6 +225,12 @@ Class | Method | HTTP request | Description
 - [WebhookListResponse](docs/Model/WebhookListResponse.md)
 - [WebhookUpdateRequest](docs/Model/WebhookUpdateRequest.md)
 - [WebhookWithSecret](docs/Model/WebhookWithSecret.md)
+- [WithdrawBatchFinishedEvent](docs/Model/WithdrawBatchFinishedEvent.md)
+- [WithdrawBatchFinishedEventSummary](docs/Model/WithdrawBatchFinishedEventSummary.md)
+- [WithdrawBatchFinishedEventSummaryPROCESSED](docs/Model/WithdrawBatchFinishedEventSummaryPROCESSED.md)
+- [WithdrawBatchFinishedEventSummaryREFUSED](docs/Model/WithdrawBatchFinishedEventSummaryREFUSED.md)
+- [WithdrawBatchItemRefusedEvent](docs/Model/WithdrawBatchItemRefusedEvent.md)
+- [WithdrawBatchItemRefusedEventRefusal](docs/Model/WithdrawBatchItemRefusedEventRefusal.md)
 
 ## Authorization
 

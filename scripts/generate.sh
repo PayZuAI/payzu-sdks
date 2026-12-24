@@ -3,10 +3,24 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-GENERATOR="npx --yes @openapitools/openapi-generator-cli@2.39.1 generate -i openapi.json"
+# O gerador do Python recusa campo que é sempre nulo. Ele não traz informação, então fica fora dos SDKs.
+SPEC_DIR=$(mktemp -d)
+trap 'rm -rf "$SPEC_DIR"' EXIT
+node -e "
+const fs = require('node:fs');
+const spec = JSON.parse(fs.readFileSync('openapi.json', 'utf8'));
+for (const schema of Object.values(spec.components.schemas)) {
+  const alwaysNull = Object.keys(schema.properties ?? {}).filter((name) => schema.properties[name].type === 'null');
+  for (const name of alwaysNull) delete schema.properties[name];
+  if (schema.required) schema.required = schema.required.filter((name) => !alwaysNull.includes(name));
+}
+fs.writeFileSync(process.argv[1], JSON.stringify(spec, null, 2));
+" "$SPEC_DIR/openapi.json"
+
+GENERATOR=(npx --yes @openapitools/openapi-generator-cli@2.39.1 generate -i "$SPEC_DIR/openapi.json")
 
 rm -rf nodejs-gen
-$GENERATOR -c config/nodejs.yaml
+"${GENERATOR[@]}" -c config/nodejs.yaml
 rm -rf nodejs/src/generated nodejs/docs
 mkdir -p nodejs/src/generated nodejs/docs
 cp -R nodejs-gen/src/. nodejs/src/generated/
@@ -15,7 +29,7 @@ rm -rf nodejs-gen
 
 for language in python go php ruby java; do
   rm -rf "$language"
-  $GENERATOR -c "config/$language.yaml"
+  "${GENERATOR[@]}" -c "config/$language.yaml"
 done
 
 node -e "

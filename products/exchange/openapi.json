@@ -1,0 +1,4185 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "PayZu Câmbio",
+    "version": "1.0.0",
+    "description": "No painel de Câmbio, selecione Sandbox e abra Desenvolvedores → Chaves de API. Envie a chave do ambiente em `Authorization: Bearer SUA_CHAVE_DE_API`. Consulte `GET /v1/api-key` para conferir a conta. Use textos com valores inteiros em centavos de real ou em unidades de 0,00000001 USDT."
+  },
+  "servers": [
+    {
+      "url": "https://api.exchange.payzu.com.br",
+      "description": "Produção"
+    },
+    {
+      "url": "https://api.exchange.sandbox.payzu.dev",
+      "description": "Sandbox"
+    }
+  ],
+  "security": [
+    {
+      "apiKey": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "apiKey": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "ApiKeySelf": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "accountNumber": {
+            "type": "string"
+          },
+          "scopes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "ipAllowlist": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "accountNumber",
+          "scopes",
+          "ipAllowlist",
+          "expiresAt",
+          "createdAt"
+        ],
+        "additionalProperties": false
+      },
+      "Balances": {
+        "type": "object",
+        "properties": {
+          "brlAmount": {
+            "type": "string",
+            "pattern": "^(0|[1-9]\\d{0,15})$"
+          },
+          "usdtTotal": {
+            "type": "string",
+            "pattern": "^(0|[1-9]\\d{0,15})$"
+          },
+          "usdt": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "network": {
+                  "type": "string",
+                  "enum": [
+                    "TRC20",
+                    "ERC20",
+                    "BEP20"
+                  ]
+                },
+                "balance": {
+                  "type": "string",
+                  "pattern": "^(0|[1-9]\\d{0,15})$"
+                },
+                "available": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^(0|[1-9]\\d{0,15})$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "network",
+                "balance",
+                "available"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "readAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          }
+        },
+        "required": [
+          "brlAmount",
+          "usdtTotal",
+          "usdt",
+          "readAt"
+        ],
+        "additionalProperties": false
+      },
+      "DepositInstructions": {
+        "type": "object",
+        "properties": {
+          "accountNumber": {
+            "type": "string"
+          },
+          "accountName": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "accountNumber",
+          "accountName"
+        ],
+        "additionalProperties": false
+      },
+      "ActivityItem": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "deposit",
+              "buy",
+              "sell",
+              "withdrawal"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "description": "Current values for a deposit and for a withdrawal: `pending`, `submitted`, `confirmed`, `failed`, `expired`. Current values for a buy and for a sell: `awaiting_funds`, `funded`, `settling`, `paying_out`, `settled`, `exception`, `expired`, `late_funded`, `requote_offered`, `returning`, `refunded`, `awaiting_desk_funding`. Other values may appear."
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "BRL",
+              "USDT"
+            ]
+          },
+          "amount": {
+            "type": "string",
+            "pattern": "^(0|[1-9]\\d{0,15})$"
+          },
+          "brlAmount": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(0|[1-9]\\d{0,15})$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "receivedAmount": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(0|[1-9]\\d{0,15})$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "feeBrl": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(0|[1-9]\\d{0,15})$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "network": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "rate": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Decimal string, in BRL per USDT. It is not in minor units."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          },
+          "confirmedAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "deposit": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "buy": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "status": {
+                            "type": "string"
+                          },
+                          "orderCode": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "status",
+                          "orderCode"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "buy"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Present only when `kind` is `deposit`; `null` otherwise."
+          },
+          "withdrawal": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "walletLabel": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "address": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "fee": {
+                    "type": "string",
+                    "pattern": "^(0|[1-9]\\d{0,15})$"
+                  },
+                  "submittedAt": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "txId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "explorerUrl": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "walletLabel",
+                  "address",
+                  "fee",
+                  "submittedAt",
+                  "txId",
+                  "explorerUrl"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Present only when `kind` is `withdrawal`; `null` otherwise."
+          }
+        },
+        "required": [
+          "code",
+          "kind",
+          "status",
+          "currency",
+          "amount",
+          "brlAmount",
+          "receivedAmount",
+          "feeBrl",
+          "network",
+          "rate",
+          "createdAt",
+          "updatedAt",
+          "confirmedAt",
+          "deposit",
+          "withdrawal"
+        ],
+        "additionalProperties": false
+      },
+      "ActivityPage": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "deposit",
+                    "buy",
+                    "sell",
+                    "withdrawal"
+                  ]
+                },
+                "status": {
+                  "type": "string",
+                  "description": "Current values for a deposit and for a withdrawal: `pending`, `submitted`, `confirmed`, `failed`, `expired`. Current values for a buy and for a sell: `awaiting_funds`, `funded`, `settling`, `paying_out`, `settled`, `exception`, `expired`, `late_funded`, `requote_offered`, `returning`, `refunded`, `awaiting_desk_funding`. Other values may appear."
+                },
+                "currency": {
+                  "type": "string",
+                  "enum": [
+                    "BRL",
+                    "USDT"
+                  ]
+                },
+                "amount": {
+                  "type": "string",
+                  "pattern": "^(0|[1-9]\\d{0,15})$"
+                },
+                "brlAmount": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^(0|[1-9]\\d{0,15})$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "receivedAmount": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^(0|[1-9]\\d{0,15})$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "feeBrl": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^(0|[1-9]\\d{0,15})$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "network": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "rate": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Decimal string, in BRL per USDT. It is not in minor units."
+                },
+                "createdAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                },
+                "updatedAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                },
+                "confirmedAt": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "deposit": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "buy": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "status": {
+                                  "type": "string"
+                                },
+                                "orderCode": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "orderCode"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "buy"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Present only when `kind` is `deposit`; `null` otherwise."
+                },
+                "withdrawal": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "walletLabel": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "address": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "fee": {
+                          "type": "string",
+                          "pattern": "^(0|[1-9]\\d{0,15})$"
+                        },
+                        "submittedAt": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "date-time",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "txId": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "explorerUrl": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "walletLabel",
+                        "address",
+                        "fee",
+                        "submittedAt",
+                        "txId",
+                        "explorerUrl"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Present only when `kind` is `withdrawal`; `null` otherwise."
+                }
+              },
+              "required": [
+                "code",
+                "kind",
+                "status",
+                "currency",
+                "amount",
+                "brlAmount",
+                "receivedAmount",
+                "feeBrl",
+                "network",
+                "rate",
+                "createdAt",
+                "updatedAt",
+                "confirmedAt",
+                "deposit",
+                "withdrawal"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "nextCursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "data",
+          "nextCursor"
+        ],
+        "additionalProperties": false
+      },
+      "BuyQuote": {
+        "type": "object",
+        "properties": {
+          "quoteId": {
+            "type": "string"
+          },
+          "brlAmount": {
+            "type": "string",
+            "pattern": "^(0|[1-9]\\d{0,15})$"
+          },
+          "feeBrl": {
+            "type": "string",
+            "pattern": "^(0|[1-9]\\d{0,15})$"
+          },
+          "usdtAmount": {
+            "type": "string",
+            "pattern": "^(0|[1-9]\\d{0,15})$"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "availableBrl": {
+            "type": "string",
+            "pattern": "^(0|[1-9]\\d{0,15})$"
+          }
+        },
+        "required": [
+          "quoteId",
+          "brlAmount",
+          "feeBrl",
+          "usdtAmount",
+          "expiresAt",
+          "availableBrl"
+        ],
+        "additionalProperties": false
+      },
+      "Buy": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "quoteId": {
+            "type": "string"
+          },
+          "network": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "TRC20",
+                  "ERC20",
+                  "BEP20"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "brlAmount": {
+            "type": "string",
+            "pattern": "^(0|[1-9]\\d{0,15})$"
+          },
+          "usdtAmount": {
+            "type": "string",
+            "pattern": "^(0|[1-9]\\d{0,15})$"
+          },
+          "awaitingDesk": {
+            "type": "boolean",
+            "description": "`true` while the purchase still waits for the USDT to be released."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "code",
+          "quoteId",
+          "network",
+          "brlAmount",
+          "usdtAmount",
+          "awaitingDesk",
+          "createdAt"
+        ],
+        "additionalProperties": false
+      },
+      "Wallet": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "network": {
+            "type": "string",
+            "enum": [
+              "TRC20",
+              "ERC20",
+              "BEP20"
+            ]
+          },
+          "address": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "network",
+          "address",
+          "createdAt"
+        ],
+        "additionalProperties": false
+      },
+      "WalletList": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "network": {
+                  "type": "string",
+                  "enum": [
+                    "TRC20",
+                    "ERC20",
+                    "BEP20"
+                  ]
+                },
+                "address": {
+                  "type": "string"
+                },
+                "createdAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                }
+              },
+              "required": [
+                "id",
+                "label",
+                "network",
+                "address",
+                "createdAt"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "additionalProperties": false
+      },
+      "WithdrawalQuote": {
+        "type": "object",
+        "properties": {
+          "walletId": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "network": {
+            "type": "string",
+            "enum": [
+              "TRC20",
+              "ERC20",
+              "BEP20"
+            ]
+          },
+          "address": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "string",
+            "pattern": "^(0|[1-9]\\d{0,15})$",
+            "description": "Requested gross amount, in USDT minor units."
+          },
+          "fee": {
+            "type": "string",
+            "pattern": "^(0|[1-9]\\d{0,15})$",
+            "description": "Withdrawal fee, in USDT minor units."
+          },
+          "net": {
+            "type": "string",
+            "pattern": "^(0|[1-9]\\d{0,15})$",
+            "description": "Net amount that reaches the wallet: `amount` minus `fee`."
+          },
+          "available": {
+            "type": "string",
+            "pattern": "^(0|[1-9]\\d{0,15})$"
+          },
+          "minimum": {
+            "type": "string",
+            "pattern": "^(0|[1-9]\\d{0,15})$"
+          },
+          "coversFee": {
+            "type": "boolean"
+          },
+          "belowMinimum": {
+            "type": "boolean"
+          },
+          "overAvailable": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "walletId",
+          "label",
+          "network",
+          "address",
+          "amount",
+          "fee",
+          "net",
+          "available",
+          "minimum",
+          "coversFee",
+          "belowMinimum",
+          "overAvailable"
+        ],
+        "additionalProperties": false
+      },
+      "Withdrawal": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "description": "Current values: `pending`, `submitted`, `confirmed`, `failed`, `expired`. Other values may appear."
+          },
+          "network": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "TRC20",
+                  "ERC20",
+                  "BEP20"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "address": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "walletLabel": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "amount": {
+            "type": "string",
+            "pattern": "^(0|[1-9]\\d{0,15})$",
+            "description": "Net amount, the one that reaches the wallet. The `amount` sent in the request is the gross amount: this value plus `fee`."
+          },
+          "fee": {
+            "type": "string",
+            "pattern": "^(0|[1-9]\\d{0,15})$"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          },
+          "submittedAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "confirmedAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "txId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Hash of the transaction on the network. `null` until the withdrawal is confirmed; it may stay `null`."
+          },
+          "explorerUrl": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Page of the transaction on the network. `null` while there is no `txId`; it may stay `null`."
+          }
+        },
+        "required": [
+          "code",
+          "status",
+          "network",
+          "address",
+          "walletLabel",
+          "amount",
+          "fee",
+          "createdAt",
+          "submittedAt",
+          "confirmedAt",
+          "txId",
+          "explorerUrl"
+        ],
+        "additionalProperties": false
+      },
+      "ActivityCodeParams": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32,
+            "pattern": "^[A-Za-z0-9_-]+$"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "additionalProperties": false
+      },
+      "WalletParams": {
+        "type": "object",
+        "properties": {
+          "walletId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$"
+          }
+        },
+        "required": [
+          "walletId"
+        ],
+        "additionalProperties": false
+      },
+      "WithdrawalCodeParams": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "additionalProperties": false
+      },
+      "BuyQuoteRequest": {
+        "type": "object",
+        "properties": {
+          "brlAmount": {
+            "type": "string",
+            "description": "Amount of the purchase, in BRL cents. String with a positive integer in minor units, without leading zeros. A JSON number is refused with `invalid_request`."
+          }
+        },
+        "required": [
+          "brlAmount"
+        ],
+        "additionalProperties": false
+      },
+      "BuyRequest": {
+        "type": "object",
+        "properties": {
+          "quoteId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "network": {
+            "type": "string",
+            "enum": [
+              "TRC20",
+              "ERC20",
+              "BEP20"
+            ]
+          }
+        },
+        "required": [
+          "quoteId",
+          "network"
+        ],
+        "additionalProperties": false
+      },
+      "WalletRequest": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "address": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9]+$"
+          },
+          "network": {
+            "type": "string",
+            "enum": [
+              "TRC20",
+              "ERC20",
+              "BEP20"
+            ]
+          }
+        },
+        "required": [
+          "label",
+          "address",
+          "network"
+        ],
+        "additionalProperties": false
+      },
+      "WalletRenameRequest": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "label"
+        ],
+        "additionalProperties": false
+      },
+      "WithdrawalQuoteRequest": {
+        "type": "object",
+        "properties": {
+          "walletId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "amount": {
+            "type": "string",
+            "description": "Gross amount of the withdrawal, in USDT minor units: the net amount plus the fee. String with a positive integer in minor units, without leading zeros. A JSON number is refused with `invalid_request`. It must be a multiple of 1000000 units (0.01 USDT).",
+            "pattern": "^[1-9]\\d{0,9}0{6}$"
+          }
+        },
+        "required": [
+          "walletId",
+          "amount"
+        ],
+        "additionalProperties": false
+      },
+      "WithdrawalRequest": {
+        "type": "object",
+        "properties": {
+          "walletId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "amount": {
+            "type": "string",
+            "description": "Gross amount of the withdrawal, in USDT minor units: the net amount plus the fee. String with a positive integer in minor units, without leading zeros. A JSON number is refused with `invalid_request`. It must be a multiple of 1000000 units (0.01 USDT).",
+            "pattern": "^[1-9]\\d{0,9}0{6}$"
+          },
+          "statedNetAmount": {
+            "type": "string",
+            "description": "Net amount the client expects, the `net` of the withdrawal quote. String with a positive integer in minor units, without leading zeros. A JSON number is refused with `invalid_request`. When it no longer matches, the API answers 409 `stated_net_stale`, with the current values in `details`, and creates no withdrawal."
+          }
+        },
+        "required": [
+          "walletId",
+          "amount",
+          "statedNetAmount"
+        ],
+        "additionalProperties": false
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "enum": [
+                  "invalid_request",
+                  "invalid_json",
+                  "invalid_cursor",
+                  "idempotency_key_required",
+                  "below_minimum",
+                  "dust",
+                  "invalid_address",
+                  "invalid_checksum",
+                  "invalid_label",
+                  "invalid_amount",
+                  "amount_out_of_range",
+                  "unauthorized",
+                  "key_revoked",
+                  "key_expired",
+                  "api_not_enabled",
+                  "ip_not_allowed",
+                  "insufficient_scope",
+                  "account_blocked",
+                  "buy_not_enabled",
+                  "not_found",
+                  "exchange_not_activated",
+                  "idempotency_in_progress",
+                  "over_available",
+                  "over_cap",
+                  "no_inventory",
+                  "quote_expired",
+                  "stated_net_stale",
+                  "request_id_reused",
+                  "address_exists",
+                  "label_exists",
+                  "address_limit",
+                  "payload_too_large",
+                  "unsupported_media_type",
+                  "idempotency_key_reused",
+                  "cannot_price",
+                  "rejected",
+                  "rate_limited",
+                  "internal_error",
+                  "service_unavailable",
+                  "account_setting_up"
+                ]
+              },
+              "requestId": {
+                "type": "string",
+                "description": "Identifier of the request, also sent in the `X-Request-Id` response header."
+              },
+              "details": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  ]
+                },
+                "description": "Present only for some codes, with these keys: `invalid_request`: `issues`, the list of refused paths, such as `brlAmount` or `query.limit`; `below_minimum`: `minimum`; `dust`: `fee`; `amount_out_of_range`: `minBrl` or `maxBrl`; `over_available`: `availableBrl` on a buy, `available` on a withdrawal; `over_cap`: `capBrl`; `no_inventory`: `network`; `stated_net_stale`: `net` and, when available, `fee`; `address_exists`: `walletId`; `address_limit`: `max`. Money values are strings in minor units."
+              },
+              "supportId": {
+                "type": "string",
+                "description": "Additional identifier for support, present in some errors."
+              }
+            },
+            "required": [
+              "code",
+              "requestId"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "WebhookEvent": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Identifier of the event (`evt_` followed by a UUID), the same on every attempt."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "deposit.confirmed",
+              "deposit.failed",
+              "buy.settled",
+              "buy.refunded",
+              "withdrawal.confirmed",
+              "withdrawal.failed",
+              "withdrawal.expired"
+            ]
+          },
+          "version": {
+            "type": "integer",
+            "description": "Version of the event format. Current value: 1."
+          },
+          "occurredAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the event happened."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the event was recorded."
+          },
+          "accountNumber": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/ActivityItem",
+            "description": "The activity item, in the same format of `GET /v1/activity/{code}`."
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "version",
+          "occurredAt",
+          "createdAt",
+          "accountNumber",
+          "data"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "paths": {
+    "/v1/api-key": {
+      "get": {
+        "operationId": "readApiKey",
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "readApiKey",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiKeySelf"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid_request",
+            "x-error-codes": [
+              "invalid_request"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized, key_revoked, key_expired",
+            "x-error-codes": [
+              "unauthorized",
+              "key_revoked",
+              "key_expired"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "api_not_enabled, ip_not_allowed",
+            "x-error-codes": [
+              "api_not_enabled",
+              "ip_not_allowed"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error",
+            "x-error-codes": [
+              "internal_error"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "service_unavailable",
+            "x-error-codes": [
+              "service_unavailable"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/balances": {
+      "get": {
+        "operationId": "readBalances",
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "readBalances",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Balances"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid_request",
+            "x-error-codes": [
+              "invalid_request"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized, key_revoked, key_expired",
+            "x-error-codes": [
+              "unauthorized",
+              "key_revoked",
+              "key_expired"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "api_not_enabled, ip_not_allowed, account_blocked",
+            "x-error-codes": [
+              "api_not_enabled",
+              "ip_not_allowed",
+              "account_blocked"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "exchange_not_activated",
+            "x-error-codes": [
+              "exchange_not_activated"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error",
+            "x-error-codes": [
+              "internal_error"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "service_unavailable, account_setting_up",
+            "x-error-codes": [
+              "service_unavailable",
+              "account_setting_up"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/deposit-instructions": {
+      "get": {
+        "operationId": "readDepositInstructions",
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "readDepositInstructions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DepositInstructions"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid_request",
+            "x-error-codes": [
+              "invalid_request"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized, key_revoked, key_expired",
+            "x-error-codes": [
+              "unauthorized",
+              "key_revoked",
+              "key_expired"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "api_not_enabled, ip_not_allowed",
+            "x-error-codes": [
+              "api_not_enabled",
+              "ip_not_allowed"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error",
+            "x-error-codes": [
+              "internal_error"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "service_unavailable",
+            "x-error-codes": [
+              "service_unavailable"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/activity": {
+      "get": {
+        "operationId": "listActivity",
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "style": "form",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "deposit",
+                  "buy",
+                  "sell",
+                  "withdrawal"
+                ]
+              }
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "style": "form",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "completed",
+                  "processing",
+                  "pending",
+                  "requote_offered",
+                  "exception",
+                  "returning",
+                  "failed",
+                  "expired",
+                  "refunded",
+                  "cancelled"
+                ]
+              }
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            },
+            "description": "Only items created at or after this instant."
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            },
+            "description": "Only items created before this instant. `from` must not be after `to`."
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32
+            },
+            "description": "Part of the code of an item."
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "default": "desc",
+              "type": "string",
+              "enum": [
+                "desc",
+                "asc"
+              ]
+            },
+            "description": "Order by creation date: `desc`, newest first, or `asc`."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[1-9]\\d{0,2}$"
+            },
+            "description": "Items per page: a string with an integer from 1 to 100. Default: 50."
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "The `nextCursor` of the previous page. It is only valid with the same filters and the same `sort`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "listActivity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActivityPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid_request, invalid_cursor",
+            "x-error-codes": [
+              "invalid_request",
+              "invalid_cursor"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized, key_revoked, key_expired",
+            "x-error-codes": [
+              "unauthorized",
+              "key_revoked",
+              "key_expired"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "api_not_enabled, ip_not_allowed",
+            "x-error-codes": [
+              "api_not_enabled",
+              "ip_not_allowed"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error",
+            "x-error-codes": [
+              "internal_error"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "service_unavailable, account_setting_up",
+            "x-error-codes": [
+              "service_unavailable",
+              "account_setting_up"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "description": "A page may have fewer items than `limit`: keep reading while `nextCursor` is not `null`."
+      }
+    },
+    "/v1/activity/{code}": {
+      "get": {
+        "operationId": "readActivityItem",
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32,
+              "pattern": "^[A-Za-z0-9_-]+$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "readActivityItem",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActivityItem"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid_request",
+            "x-error-codes": [
+              "invalid_request"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized, key_revoked, key_expired",
+            "x-error-codes": [
+              "unauthorized",
+              "key_revoked",
+              "key_expired"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "api_not_enabled, ip_not_allowed",
+            "x-error-codes": [
+              "api_not_enabled",
+              "ip_not_allowed"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found",
+            "x-error-codes": [
+              "not_found"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error",
+            "x-error-codes": [
+              "internal_error"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "service_unavailable",
+            "x-error-codes": [
+              "service_unavailable"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/buys/{code}": {
+      "get": {
+        "operationId": "readBuy",
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32,
+              "pattern": "^[A-Za-z0-9_-]+$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "readBuy",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActivityItem"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid_request",
+            "x-error-codes": [
+              "invalid_request"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized, key_revoked, key_expired",
+            "x-error-codes": [
+              "unauthorized",
+              "key_revoked",
+              "key_expired"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "api_not_enabled, ip_not_allowed",
+            "x-error-codes": [
+              "api_not_enabled",
+              "ip_not_allowed"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found",
+            "x-error-codes": [
+              "not_found"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error",
+            "x-error-codes": [
+              "internal_error"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "service_unavailable",
+            "x-error-codes": [
+              "service_unavailable"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/buy-quotes": {
+      "post": {
+        "operationId": "createBuyQuote",
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BuyQuoteRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "createBuyQuote",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BuyQuote"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid_request, invalid_json, amount_out_of_range",
+            "x-error-codes": [
+              "invalid_request",
+              "invalid_json",
+              "amount_out_of_range"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized, key_revoked, key_expired",
+            "x-error-codes": [
+              "unauthorized",
+              "key_revoked",
+              "key_expired"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "api_not_enabled, ip_not_allowed, buy_not_enabled, account_blocked",
+            "x-error-codes": [
+              "api_not_enabled",
+              "ip_not_allowed",
+              "buy_not_enabled",
+              "account_blocked"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "over_available, over_cap, no_inventory",
+            "x-error-codes": [
+              "over_available",
+              "over_cap",
+              "no_inventory"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "payload_too_large",
+            "x-error-codes": [
+              "payload_too_large"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "unsupported_media_type",
+            "x-error-codes": [
+              "unsupported_media_type"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "cannot_price",
+            "x-error-codes": [
+              "cannot_price"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error",
+            "x-error-codes": [
+              "internal_error"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "service_unavailable, account_setting_up",
+            "x-error-codes": [
+              "service_unavailable",
+              "account_setting_up"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/buys": {
+      "post": {
+        "operationId": "createBuy",
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.:-]{1,255}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BuyRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "createBuy",
+            "headers": {
+              "Idempotent-Replayed": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "true"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Buy"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid_request, invalid_json, idempotency_key_required",
+            "x-error-codes": [
+              "invalid_request",
+              "invalid_json",
+              "idempotency_key_required"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized, key_revoked, key_expired",
+            "x-error-codes": [
+              "unauthorized",
+              "key_revoked",
+              "key_expired"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "api_not_enabled, ip_not_allowed, buy_not_enabled, account_blocked",
+            "x-error-codes": [
+              "api_not_enabled",
+              "ip_not_allowed",
+              "buy_not_enabled",
+              "account_blocked"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found",
+            "x-error-codes": [
+              "not_found"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "quote_expired, over_available, over_cap, no_inventory, idempotency_in_progress",
+            "x-error-codes": [
+              "quote_expired",
+              "over_available",
+              "over_cap",
+              "no_inventory",
+              "idempotency_in_progress"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "payload_too_large",
+            "x-error-codes": [
+              "payload_too_large"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "unsupported_media_type",
+            "x-error-codes": [
+              "unsupported_media_type"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "rejected, idempotency_key_reused",
+            "x-error-codes": [
+              "rejected",
+              "idempotency_key_reused"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error",
+            "x-error-codes": [
+              "internal_error"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "service_unavailable",
+            "x-error-codes": [
+              "service_unavailable"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "description": "Buys USDT with the BRL balance of the account, using a quote that has not expired."
+      }
+    },
+    "/v1/wallets": {
+      "get": {
+        "operationId": "listWallets",
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "listWallets",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WalletList"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid_request",
+            "x-error-codes": [
+              "invalid_request"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized, key_revoked, key_expired",
+            "x-error-codes": [
+              "unauthorized",
+              "key_revoked",
+              "key_expired"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "api_not_enabled, ip_not_allowed",
+            "x-error-codes": [
+              "api_not_enabled",
+              "ip_not_allowed"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error",
+            "x-error-codes": [
+              "internal_error"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "service_unavailable, account_setting_up",
+            "x-error-codes": [
+              "service_unavailable",
+              "account_setting_up"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "createWallet",
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.:-]{1,255}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WalletRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Retry of a request that had already created the wallet: the existing wallet.",
+            "headers": {
+              "Idempotent-Replayed": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "true"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Wallet"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "createWallet",
+            "headers": {
+              "Idempotent-Replayed": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "true"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Wallet"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid_request, invalid_json, invalid_address, invalid_checksum, invalid_label, idempotency_key_required",
+            "x-error-codes": [
+              "invalid_request",
+              "invalid_json",
+              "invalid_address",
+              "invalid_checksum",
+              "invalid_label",
+              "idempotency_key_required"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized, key_revoked, key_expired",
+            "x-error-codes": [
+              "unauthorized",
+              "key_revoked",
+              "key_expired"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "api_not_enabled, ip_not_allowed, account_blocked",
+            "x-error-codes": [
+              "api_not_enabled",
+              "ip_not_allowed",
+              "account_blocked"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "address_exists, label_exists, address_limit, idempotency_in_progress",
+            "x-error-codes": [
+              "address_exists",
+              "label_exists",
+              "address_limit",
+              "idempotency_in_progress"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "payload_too_large",
+            "x-error-codes": [
+              "payload_too_large"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "unsupported_media_type",
+            "x-error-codes": [
+              "unsupported_media_type"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "idempotency_key_reused",
+            "x-error-codes": [
+              "idempotency_key_reused"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error",
+            "x-error-codes": [
+              "internal_error"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "service_unavailable",
+            "x-error-codes": [
+              "service_unavailable"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/wallets/{walletId}": {
+      "get": {
+        "operationId": "readWallet",
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "walletId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "^[A-Za-z0-9_-]+$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "readWallet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Wallet"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid_request",
+            "x-error-codes": [
+              "invalid_request"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized, key_revoked, key_expired",
+            "x-error-codes": [
+              "unauthorized",
+              "key_revoked",
+              "key_expired"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "api_not_enabled, ip_not_allowed",
+            "x-error-codes": [
+              "api_not_enabled",
+              "ip_not_allowed"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found",
+            "x-error-codes": [
+              "not_found"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error",
+            "x-error-codes": [
+              "internal_error"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "service_unavailable",
+            "x-error-codes": [
+              "service_unavailable"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "operationId": "renameWallet",
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "walletId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "^[A-Za-z0-9_-]+$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WalletRenameRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "renameWallet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Wallet"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid_request, invalid_json, invalid_label",
+            "x-error-codes": [
+              "invalid_request",
+              "invalid_json",
+              "invalid_label"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized, key_revoked, key_expired",
+            "x-error-codes": [
+              "unauthorized",
+              "key_revoked",
+              "key_expired"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "api_not_enabled, ip_not_allowed",
+            "x-error-codes": [
+              "api_not_enabled",
+              "ip_not_allowed"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found",
+            "x-error-codes": [
+              "not_found"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "label_exists",
+            "x-error-codes": [
+              "label_exists"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "payload_too_large",
+            "x-error-codes": [
+              "payload_too_large"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "unsupported_media_type",
+            "x-error-codes": [
+              "unsupported_media_type"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error",
+            "x-error-codes": [
+              "internal_error"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "service_unavailable",
+            "x-error-codes": [
+              "service_unavailable"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteWallet",
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "walletId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "^[A-Za-z0-9_-]+$"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "deleteWallet"
+          },
+          "400": {
+            "description": "invalid_request",
+            "x-error-codes": [
+              "invalid_request"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized, key_revoked, key_expired",
+            "x-error-codes": [
+              "unauthorized",
+              "key_revoked",
+              "key_expired"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "api_not_enabled, ip_not_allowed",
+            "x-error-codes": [
+              "api_not_enabled",
+              "ip_not_allowed"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found",
+            "x-error-codes": [
+              "not_found"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error",
+            "x-error-codes": [
+              "internal_error"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "service_unavailable",
+            "x-error-codes": [
+              "service_unavailable"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/withdrawal-quotes": {
+      "post": {
+        "operationId": "createWithdrawalQuote",
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WithdrawalQuoteRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "createWithdrawalQuote",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WithdrawalQuote"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid_request, invalid_json, invalid_amount",
+            "x-error-codes": [
+              "invalid_request",
+              "invalid_json",
+              "invalid_amount"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized, key_revoked, key_expired",
+            "x-error-codes": [
+              "unauthorized",
+              "key_revoked",
+              "key_expired"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "api_not_enabled, ip_not_allowed",
+            "x-error-codes": [
+              "api_not_enabled",
+              "ip_not_allowed"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found",
+            "x-error-codes": [
+              "not_found"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "payload_too_large",
+            "x-error-codes": [
+              "payload_too_large"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "unsupported_media_type",
+            "x-error-codes": [
+              "unsupported_media_type"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error",
+            "x-error-codes": [
+              "internal_error"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "service_unavailable",
+            "x-error-codes": [
+              "service_unavailable"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "description": "Answers 200 also when the amount is below the minimum, over the available balance or does not cover the fee: check `belowMinimum`, `overAvailable` and `coversFee`."
+      }
+    },
+    "/v1/withdrawals": {
+      "post": {
+        "operationId": "createWithdrawal",
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.:-]{1,255}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WithdrawalRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "createWithdrawal",
+            "headers": {
+              "Idempotent-Replayed": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "true"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Withdrawal"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid_request, invalid_json, below_minimum, dust, invalid_amount, idempotency_key_required",
+            "x-error-codes": [
+              "invalid_request",
+              "invalid_json",
+              "below_minimum",
+              "dust",
+              "invalid_amount",
+              "idempotency_key_required"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized, key_revoked, key_expired",
+            "x-error-codes": [
+              "unauthorized",
+              "key_revoked",
+              "key_expired"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "api_not_enabled, ip_not_allowed, account_blocked",
+            "x-error-codes": [
+              "api_not_enabled",
+              "ip_not_allowed",
+              "account_blocked"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found",
+            "x-error-codes": [
+              "not_found"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "over_available, stated_net_stale, request_id_reused, idempotency_in_progress",
+            "x-error-codes": [
+              "over_available",
+              "stated_net_stale",
+              "request_id_reused",
+              "idempotency_in_progress"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "payload_too_large",
+            "x-error-codes": [
+              "payload_too_large"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "unsupported_media_type",
+            "x-error-codes": [
+              "unsupported_media_type"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "idempotency_key_reused",
+            "x-error-codes": [
+              "idempotency_key_reused"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error",
+            "x-error-codes": [
+              "internal_error"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "service_unavailable",
+            "x-error-codes": [
+              "service_unavailable"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/withdrawals/{code}": {
+      "get": {
+        "operationId": "readWithdrawal",
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "^[A-Za-z0-9_-]+$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "readWithdrawal",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Withdrawal"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid_request",
+            "x-error-codes": [
+              "invalid_request"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized, key_revoked, key_expired",
+            "x-error-codes": [
+              "unauthorized",
+              "key_revoked",
+              "key_expired"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "api_not_enabled, ip_not_allowed",
+            "x-error-codes": [
+              "api_not_enabled",
+              "ip_not_allowed"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found",
+            "x-error-codes": [
+              "not_found"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error",
+            "x-error-codes": [
+              "internal_error"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "service_unavailable",
+            "x-error-codes": [
+              "service_unavailable"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "webhooks": {
+    "deposit.confirmed": {
+      "post": {
+        "summary": "Deposit confirmed.",
+        "parameters": [
+          {
+            "name": "PayZu-Signature",
+            "in": "header",
+            "required": true,
+            "description": "`t=<unix seconds of this attempt>,v1=<lowercase hex HMAC-SHA256 of \"<t>.<raw body>\">`, keyed by the full webhook signing secret.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "PayZu-Event-Id",
+            "in": "header",
+            "required": true,
+            "description": "The `id` of the event, the same on every attempt.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "PayZu-Event-Type",
+            "in": "header",
+            "required": true,
+            "description": "The `type` of the event.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "PayZu-Delivery-Id",
+            "in": "header",
+            "required": true,
+            "description": "Identifier of the delivery.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "PayZu-Delivery-Attempt",
+            "in": "header",
+            "required": true,
+            "description": "Number of the attempt.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WebhookEvent"
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Delivery accepted."
+          }
+        },
+        "security": []
+      }
+    },
+    "deposit.failed": {
+      "post": {
+        "summary": "Deposit not completed.",
+        "parameters": [
+          {
+            "name": "PayZu-Signature",
+            "in": "header",
+            "required": true,
+            "description": "`t=<unix seconds of this attempt>,v1=<lowercase hex HMAC-SHA256 of \"<t>.<raw body>\">`, keyed by the full webhook signing secret.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "PayZu-Event-Id",
+            "in": "header",
+            "required": true,
+            "description": "The `id` of the event, the same on every attempt.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "PayZu-Event-Type",
+            "in": "header",
+            "required": true,
+            "description": "The `type` of the event.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "PayZu-Delivery-Id",
+            "in": "header",
+            "required": true,
+            "description": "Identifier of the delivery.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "PayZu-Delivery-Attempt",
+            "in": "header",
+            "required": true,
+            "description": "Number of the attempt.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WebhookEvent"
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Delivery accepted."
+          }
+        },
+        "security": []
+      }
+    },
+    "buy.settled": {
+      "post": {
+        "summary": "Buy settled.",
+        "parameters": [
+          {
+            "name": "PayZu-Signature",
+            "in": "header",
+            "required": true,
+            "description": "`t=<unix seconds of this attempt>,v1=<lowercase hex HMAC-SHA256 of \"<t>.<raw body>\">`, keyed by the full webhook signing secret.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "PayZu-Event-Id",
+            "in": "header",
+            "required": true,
+            "description": "The `id` of the event, the same on every attempt.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "PayZu-Event-Type",
+            "in": "header",
+            "required": true,
+            "description": "The `type` of the event.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "PayZu-Delivery-Id",
+            "in": "header",
+            "required": true,
+            "description": "Identifier of the delivery.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "PayZu-Delivery-Attempt",
+            "in": "header",
+            "required": true,
+            "description": "Number of the attempt.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WebhookEvent"
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Delivery accepted."
+          }
+        },
+        "security": []
+      }
+    },
+    "buy.refunded": {
+      "post": {
+        "summary": "Buy refunded.",
+        "parameters": [
+          {
+            "name": "PayZu-Signature",
+            "in": "header",
+            "required": true,
+            "description": "`t=<unix seconds of this attempt>,v1=<lowercase hex HMAC-SHA256 of \"<t>.<raw body>\">`, keyed by the full webhook signing secret.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "PayZu-Event-Id",
+            "in": "header",
+            "required": true,
+            "description": "The `id` of the event, the same on every attempt.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "PayZu-Event-Type",
+            "in": "header",
+            "required": true,
+            "description": "The `type` of the event.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "PayZu-Delivery-Id",
+            "in": "header",
+            "required": true,
+            "description": "Identifier of the delivery.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "PayZu-Delivery-Attempt",
+            "in": "header",
+            "required": true,
+            "description": "Number of the attempt.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WebhookEvent"
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Delivery accepted."
+          }
+        },
+        "security": []
+      }
+    },
+    "withdrawal.confirmed": {
+      "post": {
+        "summary": "Withdrawal confirmed.",
+        "parameters": [
+          {
+            "name": "PayZu-Signature",
+            "in": "header",
+            "required": true,
+            "description": "`t=<unix seconds of this attempt>,v1=<lowercase hex HMAC-SHA256 of \"<t>.<raw body>\">`, keyed by the full webhook signing secret.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "PayZu-Event-Id",
+            "in": "header",
+            "required": true,
+            "description": "The `id` of the event, the same on every attempt.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "PayZu-Event-Type",
+            "in": "header",
+            "required": true,
+            "description": "The `type` of the event.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "PayZu-Delivery-Id",
+            "in": "header",
+            "required": true,
+            "description": "Identifier of the delivery.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "PayZu-Delivery-Attempt",
+            "in": "header",
+            "required": true,
+            "description": "Number of the attempt.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WebhookEvent"
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Delivery accepted."
+          }
+        },
+        "security": []
+      }
+    },
+    "withdrawal.failed": {
+      "post": {
+        "summary": "Withdrawal failed.",
+        "parameters": [
+          {
+            "name": "PayZu-Signature",
+            "in": "header",
+            "required": true,
+            "description": "`t=<unix seconds of this attempt>,v1=<lowercase hex HMAC-SHA256 of \"<t>.<raw body>\">`, keyed by the full webhook signing secret.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "PayZu-Event-Id",
+            "in": "header",
+            "required": true,
+            "description": "The `id` of the event, the same on every attempt.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "PayZu-Event-Type",
+            "in": "header",
+            "required": true,
+            "description": "The `type` of the event.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "PayZu-Delivery-Id",
+            "in": "header",
+            "required": true,
+            "description": "Identifier of the delivery.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "PayZu-Delivery-Attempt",
+            "in": "header",
+            "required": true,
+            "description": "Number of the attempt.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WebhookEvent"
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Delivery accepted."
+          }
+        },
+        "security": []
+      }
+    },
+    "withdrawal.expired": {
+      "post": {
+        "summary": "Withdrawal expired.",
+        "parameters": [
+          {
+            "name": "PayZu-Signature",
+            "in": "header",
+            "required": true,
+            "description": "`t=<unix seconds of this attempt>,v1=<lowercase hex HMAC-SHA256 of \"<t>.<raw body>\">`, keyed by the full webhook signing secret.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "PayZu-Event-Id",
+            "in": "header",
+            "required": true,
+            "description": "The `id` of the event, the same on every attempt.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "PayZu-Event-Type",
+            "in": "header",
+            "required": true,
+            "description": "The `type` of the event.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "PayZu-Delivery-Id",
+            "in": "header",
+            "required": true,
+            "description": "Identifier of the delivery.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "PayZu-Delivery-Attempt",
+            "in": "header",
+            "required": true,
+            "description": "Number of the attempt.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WebhookEvent"
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Delivery accepted."
+          }
+        },
+        "security": []
+      }
+    }
+  }
+}

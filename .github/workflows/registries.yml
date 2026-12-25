@@ -1,0 +1,176 @@
+name: Registries
+
+# Publica nos registros cada versão que os projetos públicos têm e os registros ainda não.
+on:
+  schedule:
+    - cron: '43 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: registries
+  cancel-in-progress: false
+
+jobs:
+  missing:
+    name: versões que faltam
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      packages: ${{ steps.list.outputs.packages }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - id: list
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          packages=$(node scripts/registries.mjs)
+          echo "packages=$packages" >> "$GITHUB_OUTPUT"
+          jq -r '.[] | "- \(.registry) \(.package) \(.tag)"' <<< "$packages" >> "$GITHUB_STEP_SUMMARY"
+
+  # O código dos pacotes roda aqui, onde não há segredo nenhum.
+  build:
+    name: gerar ${{ matrix.registry }} ${{ matrix.package }}
+    needs: missing
+    if: needs.missing.outputs.packages != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.missing.outputs.packages) }}
+    defaults:
+      run:
+        working-directory: package
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: payzu/${{ matrix.repository }}
+          ref: ${{ matrix.tag }}
+          path: package
+          persist-credentials: false
+
+      - name: npm
+        if: matrix.registry == 'npm'
+        run: |
+          npm install --no-audit --no-fund --ignore-scripts
+          mkdir "$RUNNER_TEMP/out"
+          npm pack --pack-destination "$RUNNER_TEMP/out"
+      - name: PyPI
+        if: matrix.registry == 'pypi'
+        run: pipx run build --outdir "$RUNNER_TEMP/out"
+      - uses: ruby/setup-ruby@v1
+        if: matrix.registry == 'gem'
+        with:
+          ruby-version: '3.3'
+      - name: RubyGems
+        if: matrix.registry == 'gem'
+        run: |
+          mkdir "$RUNNER_TEMP/out"
+          gem build ./*.gemspec --output "$RUNNER_TEMP/out/package.gem"
+      - uses: actions/setup-java@v4
+        if: matrix.registry == 'maven'
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Maven Central
+        if: matrix.registry == 'maven'
+        run: |
+          mvn -B -ntp -DskipTests -DaltDeploymentRepository="staging::file://$RUNNER_TEMP/out" \
+            package org.apache.maven.plugins:maven-deploy-plugin:3.1.4:deploy
+
+      - uses: actions/upload-artifact@v4
+        if: matrix.registry != 'composer'
+        with:
+          name: ${{ matrix.registry }}-${{ matrix.repository }}
+          path: ${{ runner.temp }}/out
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    name: publicar ${{ matrix.registry }} ${{ matrix.package }}
+    needs: [missing, build]
+    # Um pacote que não gera não segura os outros.
+    if: ${{ !cancelled() && needs.missing.result == 'success' && needs.missing.outputs.packages != '[]' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      id-token: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.missing.outputs.packages) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        if: matrix.registry != 'composer'
+        with:
+          name: ${{ matrix.registry }}-${{ matrix.repository }}
+          path: package
+
+      - uses: actions/setup-node@v4
+        if: matrix.registry == 'npm'
+        with:
+          node-version: '22'
+          registry-url: 'https://registry.npmjs.org'
+      - name: npm
+        if: matrix.registry == 'npm'
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish ./package/*.tgz --access public --ignore-scripts
+
+      - name: PyPI
+        if: matrix.registry == 'pypi'
+        env:
+          TWINE_USERNAME: __token__
+          TWINE_PASSWORD: ${{ secrets.PYPI_TOKEN }}
+        run: pipx run twine==7.0.0 upload --skip-existing package/*
+
+      # A conta exige o segundo fator, e por isso não há chave: o RubyGems confia neste workflow.
+      # `owner` é a conta que fica dona do pacote. Sem ele, o RubyGems recusa a primeira versão.
+      - uses: ruby/setup-ruby@v1
+        if: matrix.registry == 'gem'
+        with:
+          ruby-version: '3.3'
+      - name: RubyGems
+        if: matrix.registry == 'gem'
+        run: |
+          identity=$(curl -sf -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=rubygems.org" | jq -r .value)
+          GEM_HOST_API_KEY=$(jq -n --arg jwt "$identity" --arg owner 252626 '{$jwt, $owner}' | curl -sS --fail-with-body -H 'Content-Type: application/json' \
+            -d @- https://rubygems.org/api/v1/oidc/trusted_publisher/exchange_token | jq -r .rubygems_api_key)
+          export GEM_HOST_API_KEY
+          gem push package/package.gem
+
+      - name: Maven Central
+        if: matrix.registry == 'maven'
+        env:
+          MAVEN_GPG_KEY: ${{ secrets.MAVEN_GPG_PRIVATE_KEY }}
+          MAVEN_GPG_PASSPHRASE: ${{ secrets.MAVEN_GPG_PASSPHRASE }}
+          MAVEN_CENTRAL_USERNAME: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+          MAVEN_CENTRAL_PASSWORD: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+          NAME: ${{ matrix.package }}-${{ matrix.tag }}
+        run: scripts/publish-maven.sh package "$NAME"
+
+      # O Packagist lê o código e a tag direto do GitHub. Aqui ele só é avisado, ou o pacote é cadastrado.
+      - name: Packagist
+        if: matrix.registry == 'composer'
+        env:
+          AUTHORIZATION: 'Authorization: Bearer ${{ vars.PACKAGIST_USERNAME }}:${{ secrets.PACKAGIST_TOKEN }}'
+          PACKAGE: ${{ matrix.package }}
+          REPOSITORY: https://github.com/payzu/${{ matrix.repository }}
+        run: |
+          action=update-package
+          curl -sf -o /dev/null "https://repo.packagist.org/p2/$PACKAGE.json" || action=create-package
+          curl -sS --fail-with-body -X POST -H 'Content-Type: application/json' -H "$AUTHORIZATION" \
+            "https://packagist.org/api/$action" -d "{\"repository\":\"$REPOSITORY\"}"

@@ -1,0 +1,120 @@
+{
+  "version": "0.1.0",
+  "title": "PayZu Gateway",
+  "description": "faturas, assinaturas, planos, clientes, cartões, links de pagamento, contestações e webhooks",
+  "docs": "https://docs.payzu.com.br",
+  "contract": "https://docs.payzu.com.br/openapi/gateway.json",
+  "npm": "@payzu/gateway",
+  "pypi": "payzu-gateway",
+  "python": "payzu_gateway",
+  "composer": "payzu/gateway",
+  "phpNamespace": "PayZu\\Gateway",
+  "module": "PayZuGateway",
+  "gem": "payzu-gateway",
+  "maven": "payzu-gateway",
+  "javaPackage": "br.com.payzu.gateway",
+  "goPackage": "payzugateway",
+  "repository": "payzu-gateway",
+  "webhookModel": "WebhookPayload",
+  "operations": {
+    "listMerchantChargebacks": "listMerchantDisputes",
+    "getMerchantChargeback": "getMerchantDispute",
+    "acceptMerchantChargeback": "acceptMerchantDispute",
+    "defendMerchantChargeback": "defendMerchantDispute",
+    "getMerchantChargebackDocument": "getMerchantDisputeDocument"
+  },
+  "models": {
+    "Error": "ErrorResponse",
+    "V2Account": "Account",
+    "V2Settings": "Settings",
+    "UpdateV2Settings": "UpdateSettingsRequest",
+    "Chargeback": "Dispute",
+    "GetCheckoutInvoiceResponse": "CheckoutInvoice",
+    "GetCheckoutPaymentLinkResponse": "CheckoutPaymentLink",
+    "GetCheckoutPlanResponse": "CheckoutPlan",
+    "CreateCheckoutSubscriptionResponse": "CheckoutSubscription",
+    "GetCheckoutSubscriptionResponse": "CheckoutSubscriptionStatus",
+    "CreateMerchantCustomerCardAuthenticationResponse": "CardAuthentication",
+    "CreateSubscription": "CreatedSubscription",
+    "PayInvoice": "InvoicePaymentResult",
+    "CreateMerchantCustomerCardAuthenticationRequest": "CardAuthenticationRequest",
+    "DefendMerchantChargebackRequest": "DisputeDefenseRequest",
+    "WebhookPayloadEvent": "WebhookEvent",
+    "WebhookEventDataInvoice": "WebhookInvoice",
+    "WebhookEventDataSubscription": "WebhookSubscription",
+    "WebhookEventDataDispute": "WebhookDispute",
+    "CheckoutInvoicePaymentCreditCardCard": "CheckoutInvoicePaymentCard",
+    "CheckoutPayInvoiceRequestCreditCardCard": "CheckoutPayInvoiceRequestCard",
+    "CheckoutSubscriptionCreditCardCard": "CheckoutSubscriptionCard",
+    "CreatedSubscriptionCreditCardCard": "CreatedSubscriptionCard",
+    "PaymentCreditCardCard": "PaymentCard",
+    "WebhookSubscriptionCreditCardCard": "WebhookSubscriptionCard",
+    "CurrencyRateRate": "CurrencyRateValue",
+    "WebhookDisputeDispute": "WebhookDisputeDetail"
+  },
+  "keywords": [
+    "payzu",
+    "gateway",
+    "pagamentos",
+    "payments",
+    "pix",
+    "cartao",
+    "boleto",
+    "brasil",
+    "sdk",
+    "api"
+  ],
+  "guide": {
+    "sandbox": "https://api.gateway.sandbox.payzu.dev",
+    "production": "https://api.payzu.io",
+    "tokenEnv": "PAYZU_TOKEN",
+    "errorCode": "code",
+    "about": "the PayZu Gateway API: invoices by card, Pix and boleto, payment links, plans, subscriptions, customers, disputes and webhooks",
+    "rules": [
+      "**Amounts are integers in cents**: `9990` is R$ 99,90.",
+      "**Send one `Idempotency-Key` per request.** To repeat it, send the same key and the same body within 24 hours: nothing is done twice. Where the key does not protect, such as saving a card or defending a dispute, read the result before repeating: https://docs.payzu.com.br/docs/gateway/idempotencia.md",
+      "**No answer is not a failure.** After a timeout or a 5xx, read the invoice before repeating, and repeat only with the same key.",
+      "**Created is not paid.** Confirm by the webhook or by reading the invoice again.",
+      "**Card data does not go through your server.** Send the customer to the `url` of the invoice, or tokenize the card in the browser.",
+      "**Check the signature of every webhook** before trusting it, on the raw body: https://docs.payzu.com.br/docs/gateway/assinatura-dos-webhooks.md",
+      "**Webhook bodies** are read with the model `WebhookPayload`: decide by `event.type` and use `event.id` to not process the same event twice."
+    ],
+    "errors": [
+      [
+        "PZ001",
+        "Fix the fields in `details`."
+      ],
+      [
+        "PZ109",
+        "The charge may have passed. Read the invoice before anything else."
+      ]
+    ],
+    "read": [
+      "Gateway in one file: https://docs.payzu.com.br/gateway/llms-full.txt",
+      "Any page of the documentation as Markdown: add `.md` to its address, as in https://docs.payzu.com.br/docs/gateway/sobre.md"
+    ],
+    "amounts": "Valores são inteiros em centavos: `9990` é R$ 99,90."
+  },
+  "support": "https://suporte.payzu.com.br",
+  "organization": {
+    "name": "PayZu",
+    "url": "https://payzu.com.br",
+    "email": "suporte@payzu.com.br",
+    "legalName": "PayZu"
+  },
+  "omit": [
+    "createSopSession",
+    "SopSessionResponseSchema"
+  ],
+  "wording": {
+    "CardToken permanente emitido pelo Silent Order Post (Cartão Protegido) com EnableTokenize=true": "CardToken permanente emitido pelo tokenizador no navegador",
+    "CardToken permanente (Cartão Protegido) já salvo": "CardToken permanente já salvo",
+    "emitido pelo Silent Order Post no navegador": "emitido pelo tokenizador no navegador",
+    "retornados pelo BinQuery do Silent Order Post": "retornados pelo tokenizador no navegador",
+    "informada pelo Silent Order Post": "informada pelo tokenizador no navegador",
+    "Disponibilidade do Silent Order Post na conta": "Disponibilidade do tokenizador no navegador para a conta",
+    "emitir sessões e cobrar via Silent Order Post": "emitir sessões e cobrar pelo tokenizador no navegador",
+    "orienta o fluxo de Silent Order Post a gerar CardToken reutilizável (Cartão Protegido)": "orienta o tokenizador no navegador a gerar CardToken reutilizável",
+    "Cartão Protegido (SOP)": "Cartão salvo"
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "version": "0.1.0",
+  "title": "PayZu Conta Hub",
+  "description": "cobranças e saques Pix, chaves, transferências, extrato, infrações e webhooks",
+  "docs": "https://docs.payzu.com.br",
+  "contract": "https://docs.payzu.com.br/openapi/account-hub.json",
+  "npm": "@payzu/hub",
+  "pypi": "payzu-hub",
+  "python": "payzu_hub",
+  "composer": "payzu/hub",
+  "phpNamespace": "PayZu\\Hub",
+  "module": "PayZuHub",
+  "gem": "payzu-hub",
+  "maven": "payzu-hub",
+  "javaPackage": "br.com.payzu.hub",
+  "goPackage": "payzuhub",
+  "repository": "payzu-hub",
+  "groups": {
+    "Conta": "Account",
+    "Cobrança": "Charges",
+    "Pix Keys": "PixKeys",
+    "Internal Transfers": "InternalTransfers"
+  },
+  "models": {
+    "Error": "ErrorResponse"
+  },
+  "keywords": [
+    "payzu",
+    "conta",
+    "pix",
+    "pagamentos",
+    "payments",
+    "brasil",
+    "sdk",
+    "api"
+  ],
+  "guide": {
+    "production": "https://api.hub.payzu.com.br/api/v1",
+    "tokenEnv": "PAYZU_TOKEN",
+    "errorCode": "code",
+    "about": "the PayZu Conta Hub API: Pix charges, deposits, withdrawals, Pix keys, internal transfers, statement, disputes and webhooks",
+    "rules": [
+      "**There is no sandbox.** Every call acts on the real account.",
+      "**Amounts are integers in cents**: `9990` is R$ 99,90.",
+      "**Look before paying.** Read the destination with `post_pix_destination` and show the name of who receives.",
+      "**Send one `Idempotency-Key` per request.** To repeat it, send the same key and the same body: nothing is done twice.",
+      "**No answer is not a failure.** After a timeout or a 5xx, read the operation before repeating, and repeat only with the same key.",
+      "**Created is not paid.** Confirm by the webhook or by reading the charge again.",
+      "**Check the signature of every webhook** before trusting it, on the raw body: https://docs.payzu.com.br/docs/conta-hub/verificar-assinatura.md",
+      "**Webhook bodies** have one model per event, such as `PaymentPaidWebhook`: decide by `event` and use `eventId` to not process the same event twice."
+    ],
+    "errors": [
+      [
+        "WITHDRAW_INSUFFICIENT_BALANCE",
+        "There is not enough balance."
+      ],
+      [
+        "PROVIDER_UNAVAILABLE",
+        "The bank did not answer in time. Repeat only with the same key."
+      ],
+      [
+        "WITHDRAW_SEND_SUSPENDED",
+        "It was registered and may still be sent. Do not ask for it again."
+      ],
+      [
+        "WITHDRAW_ALREADY_REFUSED",
+        "It was refused and the amount is back in the balance. To try again, use another key."
+      ]
+    ],
+    "read": [
+      "Documentation: https://docs.payzu.com.br/docs/conta-hub/sobre.md",
+      "Every error code: https://docs.payzu.com.br/docs/conta-hub/catalogo-de-erros.md",
+      "Any page of the documentation as Markdown: add `.md` to its address"
+    ],
+    "amounts": "Valores são inteiros em centavos: `9990` é R$ 99,90."
+  },
+  "support": "https://suporte.payzu.com.br",
+  "organization": {
+    "name": "PayZu",
+    "url": "https://payzu.com.br",
+    "email": "suporte@payzu.com.br",
+    "legalName": "PayZu"
+  }
+}

@@ -584,7 +584,7 @@ use {{invokerPackage}}\ObjectSerializer;
         {{#queryParams}}
         // query params
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            ${{paramName}},
+            {{#isDate}}${{paramName}} instanceof \DateTimeInterface ? ${{paramName}}->format('Y-m-d') : {{/isDate}}${{paramName}},
             '{{baseName}}', // param base name
             '{{#schema}}{{openApiType}}{{/schema}}', // openApiType
             '{{style}}', // style

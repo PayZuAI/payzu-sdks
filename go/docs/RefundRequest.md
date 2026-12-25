@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Amount** | Pointer to **float32** | Valor a devolver, em reais, com no máximo 2 casas decimais. | [optional] 
+**Amount** | Pointer to **float64** | Valor a devolver, em reais, com no máximo 2 casas decimais. | [optional] 
 **Description** | Pointer to **string** | Descrição livre da devolução. | [optional] 
 **ClientReference** | Pointer to **string** | Chave de idempotência. | [optional] 
 
@@ -29,20 +29,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetAmount
 
-`func (o *RefundRequest) GetAmount() float32`
+`func (o *RefundRequest) GetAmount() float64`
 
 GetAmount returns the Amount field if non-nil, zero value otherwise.
 
 ### GetAmountOk
 
-`func (o *RefundRequest) GetAmountOk() (*float32, bool)`
+`func (o *RefundRequest) GetAmountOk() (*float64, bool)`
 
 GetAmountOk returns a tuple with the Amount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAmount
 
-`func (o *RefundRequest) SetAmount(v float32)`
+`func (o *RefundRequest) SetAmount(v float64)`
 
 SetAmount sets Amount field to given value.
 

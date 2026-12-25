@@ -95,9 +95,9 @@ type InfractionChangedEvent struct {
 	// A URL de aviso enviada na criação da transação.
 	CallbackUrl NullableString `json:"callbackUrl"`
 	// Valor da transação, em reais.
-	Amount float32 `json:"amount"`
+	Amount float64 `json:"amount"`
 	// Tarifa PayZu, em reais, que pode ter mais de duas casas decimais. Pode não vir, conforme a configuração da conta.
-	ServiceFeeCharged *float32 `json:"serviceFeeCharged,omitempty"`
+	ServiceFeeCharged *float64 `json:"serviceFeeCharged,omitempty"`
 	// Conta PayZu de destino. Não vem no saque para chave pago como transferência entre contas PayZu.
 	ReceiverAccountNumber NullableString `json:"receiverAccountNumber,omitempty"`
 	// Dados da infração.
@@ -110,7 +110,7 @@ type _InfractionChangedEvent InfractionChangedEvent
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewInfractionChangedEvent(id string, type_ string, status string, method string, clientReference NullableString, virtualAccount NullableString, qrCodeText NullableString, qrCodeUrl NullableString, generatedName NullableString, generatedDocument NullableString, generatedEmail NullableString, payerName NullableString, payerDocument NullableString, payerAccountNumber NullableString, payerInstitutionIspb NullableString, payerInstitutionName NullableString, receiverName NullableString, receiverDocument NullableString, receiverInstitutionIspb NullableString, receiverInstitutionName NullableString, withdrawPixKey NullableString, withdrawPixType NullableString, withdrawQrCodeText NullableString, endToEndId NullableString, cancellationReason NullableString, paidAt NullableTime, refundEndToEndId NullableString, refundAmount NullableString, refundStatus NullableString, refundReason NullableString, refundDescription NullableString, refundedAt NullableTime, qrCodeBase64 NullableString, createdAt time.Time, updatedAt time.Time, callbackUrl NullableString, amount float32) *InfractionChangedEvent {
+func NewInfractionChangedEvent(id string, type_ string, status string, method string, clientReference NullableString, virtualAccount NullableString, qrCodeText NullableString, qrCodeUrl NullableString, generatedName NullableString, generatedDocument NullableString, generatedEmail NullableString, payerName NullableString, payerDocument NullableString, payerAccountNumber NullableString, payerInstitutionIspb NullableString, payerInstitutionName NullableString, receiverName NullableString, receiverDocument NullableString, receiverInstitutionIspb NullableString, receiverInstitutionName NullableString, withdrawPixKey NullableString, withdrawPixType NullableString, withdrawQrCodeText NullableString, endToEndId NullableString, cancellationReason NullableString, paidAt NullableTime, refundEndToEndId NullableString, refundAmount NullableString, refundStatus NullableString, refundReason NullableString, refundDescription NullableString, refundedAt NullableTime, qrCodeBase64 NullableString, createdAt time.Time, updatedAt time.Time, callbackUrl NullableString, amount float64) *InfractionChangedEvent {
 	this := InfractionChangedEvent{}
 	this.Id = id
 	this.Type = type_
@@ -1085,9 +1085,9 @@ func (o *InfractionChangedEvent) SetCallbackUrl(v string) {
 }
 
 // GetAmount returns the Amount field value
-func (o *InfractionChangedEvent) GetAmount() float32 {
+func (o *InfractionChangedEvent) GetAmount() float64 {
 	if o == nil {
-		var ret float32
+		var ret float64
 		return ret
 	}
 
@@ -1096,7 +1096,7 @@ func (o *InfractionChangedEvent) GetAmount() float32 {
 
 // GetAmountOk returns a tuple with the Amount field value
 // and a boolean to check if the value has been set.
-func (o *InfractionChangedEvent) GetAmountOk() (*float32, bool) {
+func (o *InfractionChangedEvent) GetAmountOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1104,14 +1104,14 @@ func (o *InfractionChangedEvent) GetAmountOk() (*float32, bool) {
 }
 
 // SetAmount sets field value
-func (o *InfractionChangedEvent) SetAmount(v float32) {
+func (o *InfractionChangedEvent) SetAmount(v float64) {
 	o.Amount = v
 }
 
 // GetServiceFeeCharged returns the ServiceFeeCharged field value if set, zero value otherwise.
-func (o *InfractionChangedEvent) GetServiceFeeCharged() float32 {
+func (o *InfractionChangedEvent) GetServiceFeeCharged() float64 {
 	if o == nil || IsNil(o.ServiceFeeCharged) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.ServiceFeeCharged
@@ -1119,7 +1119,7 @@ func (o *InfractionChangedEvent) GetServiceFeeCharged() float32 {
 
 // GetServiceFeeChargedOk returns a tuple with the ServiceFeeCharged field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *InfractionChangedEvent) GetServiceFeeChargedOk() (*float32, bool) {
+func (o *InfractionChangedEvent) GetServiceFeeChargedOk() (*float64, bool) {
 	if o == nil || IsNil(o.ServiceFeeCharged) {
 		return nil, false
 	}
@@ -1135,8 +1135,8 @@ func (o *InfractionChangedEvent) HasServiceFeeCharged() bool {
 	return false
 }
 
-// SetServiceFeeCharged gets a reference to the given float32 and assigns it to the ServiceFeeCharged field.
-func (o *InfractionChangedEvent) SetServiceFeeCharged(v float32) {
+// SetServiceFeeCharged gets a reference to the given float64 and assigns it to the ServiceFeeCharged field.
+func (o *InfractionChangedEvent) SetServiceFeeCharged(v float64) {
 	o.ServiceFeeCharged = &v
 }
 

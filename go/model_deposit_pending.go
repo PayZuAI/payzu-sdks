@@ -25,7 +25,7 @@ type DepositPending struct {
 	// Situação do depósito: PENDING, COMPLETED ou REJECTED.
 	Status *string `json:"status,omitempty"`
 	// Valor recebido.
-	Amount *float32 `json:"amount,omitempty"`
+	Amount *float64 `json:"amount,omitempty"`
 	// CNPJ de quem enviou o Pix.
 	PayerDocument *string `json:"payerDocument,omitempty"`
 	// Nome de quem enviou o Pix.
@@ -149,9 +149,9 @@ func (o *DepositPending) SetStatus(v string) {
 }
 
 // GetAmount returns the Amount field value if set, zero value otherwise.
-func (o *DepositPending) GetAmount() float32 {
+func (o *DepositPending) GetAmount() float64 {
 	if o == nil || IsNil(o.Amount) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.Amount
@@ -159,7 +159,7 @@ func (o *DepositPending) GetAmount() float32 {
 
 // GetAmountOk returns a tuple with the Amount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *DepositPending) GetAmountOk() (*float32, bool) {
+func (o *DepositPending) GetAmountOk() (*float64, bool) {
 	if o == nil || IsNil(o.Amount) {
 		return nil, false
 	}
@@ -175,8 +175,8 @@ func (o *DepositPending) HasAmount() bool {
 	return false
 }
 
-// SetAmount gets a reference to the given float32 and assigns it to the Amount field.
-func (o *DepositPending) SetAmount(v float32) {
+// SetAmount gets a reference to the given float64 and assigns it to the Amount field.
+func (o *DepositPending) SetAmount(v float64) {
 	o.Amount = &v
 }
 

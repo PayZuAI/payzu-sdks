@@ -5,13 +5,13 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Count** | **int32** | Quantidade de itens. | 
-**Amount** | **float32** | Soma dos itens, em reais. | 
+**Amount** | **float64** | Soma dos itens, em reais. | 
 
 ## Methods
 
 ### NewWithdrawBatchFinishedEventSummaryRefused
 
-`func NewWithdrawBatchFinishedEventSummaryRefused(count int32, amount float32, ) *WithdrawBatchFinishedEventSummaryRefused`
+`func NewWithdrawBatchFinishedEventSummaryRefused(count int32, amount float64, ) *WithdrawBatchFinishedEventSummaryRefused`
 
 NewWithdrawBatchFinishedEventSummaryRefused instantiates a new WithdrawBatchFinishedEventSummaryRefused object
 This constructor will assign default values to properties that have it defined,
@@ -48,20 +48,20 @@ SetCount sets Count field to given value.
 
 ### GetAmount
 
-`func (o *WithdrawBatchFinishedEventSummaryRefused) GetAmount() float32`
+`func (o *WithdrawBatchFinishedEventSummaryRefused) GetAmount() float64`
 
 GetAmount returns the Amount field if non-nil, zero value otherwise.
 
 ### GetAmountOk
 
-`func (o *WithdrawBatchFinishedEventSummaryRefused) GetAmountOk() (*float32, bool)`
+`func (o *WithdrawBatchFinishedEventSummaryRefused) GetAmountOk() (*float64, bool)`
 
 GetAmountOk returns a tuple with the Amount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAmount
 
-`func (o *WithdrawBatchFinishedEventSummaryRefused) SetAmount(v float32)`
+`func (o *WithdrawBatchFinishedEventSummaryRefused) SetAmount(v float64)`
 
 SetAmount sets Amount field to given value.
 

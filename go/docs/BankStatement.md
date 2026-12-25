@@ -5,14 +5,14 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | Pointer to **string** | Identificador do lançamento de saldo. | [optional] 
-**Amount** | Pointer to **float32** | Valor do lançamento. | [optional] 
+**Amount** | Pointer to **float64** | Valor do lançamento. | [optional] 
 **Operation** | Pointer to **string** | INCREMENT credita o saldo, DECREMENT debita. | [optional] 
 **Reason** | Pointer to **string** | Motivo do lançamento no extrato. | [optional] 
 **BalanceType** | Pointer to **string** | Saldo movimentado: AVAILABLE ou BLOCKED. | [optional] 
-**PreviousBalanceAvailable** | Pointer to **float32** | Saldo livre para uso que a conta tinha, em reais, imediatamente antes deste lançamento. | [optional] 
-**PreviousBalanceBlocked** | Pointer to **float32** | Saldo bloqueado antes do lançamento, em reais. | [optional] 
-**NewBalanceAvailable** | Pointer to **float32** | Saldo disponível depois do lançamento, em reais. | [optional] 
-**NewBalanceBlocked** | Pointer to **float32** | Saldo bloqueado depois do lançamento, em reais. | [optional] 
+**PreviousBalanceAvailable** | Pointer to **float64** | Saldo livre para uso que a conta tinha, em reais, imediatamente antes deste lançamento. | [optional] 
+**PreviousBalanceBlocked** | Pointer to **float64** | Saldo bloqueado antes do lançamento, em reais. | [optional] 
+**NewBalanceAvailable** | Pointer to **float64** | Saldo disponível depois do lançamento, em reais. | [optional] 
+**NewBalanceBlocked** | Pointer to **float64** | Saldo bloqueado depois do lançamento, em reais. | [optional] 
 **TransactionId** | Pointer to **NullableString** | Transação que originou o lançamento. | [optional] 
 **InfractionId** | Pointer to **NullableString** | Infração relacionada ao lançamento. | [optional] 
 **CreatedAt** | Pointer to **time.Time** | Data e hora em que a movimentação de saldo foi registrada. | [optional] 
@@ -64,20 +64,20 @@ HasId returns a boolean if a field has been set.
 
 ### GetAmount
 
-`func (o *BankStatement) GetAmount() float32`
+`func (o *BankStatement) GetAmount() float64`
 
 GetAmount returns the Amount field if non-nil, zero value otherwise.
 
 ### GetAmountOk
 
-`func (o *BankStatement) GetAmountOk() (*float32, bool)`
+`func (o *BankStatement) GetAmountOk() (*float64, bool)`
 
 GetAmountOk returns a tuple with the Amount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAmount
 
-`func (o *BankStatement) SetAmount(v float32)`
+`func (o *BankStatement) SetAmount(v float64)`
 
 SetAmount sets Amount field to given value.
 
@@ -164,20 +164,20 @@ HasBalanceType returns a boolean if a field has been set.
 
 ### GetPreviousBalanceAvailable
 
-`func (o *BankStatement) GetPreviousBalanceAvailable() float32`
+`func (o *BankStatement) GetPreviousBalanceAvailable() float64`
 
 GetPreviousBalanceAvailable returns the PreviousBalanceAvailable field if non-nil, zero value otherwise.
 
 ### GetPreviousBalanceAvailableOk
 
-`func (o *BankStatement) GetPreviousBalanceAvailableOk() (*float32, bool)`
+`func (o *BankStatement) GetPreviousBalanceAvailableOk() (*float64, bool)`
 
 GetPreviousBalanceAvailableOk returns a tuple with the PreviousBalanceAvailable field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPreviousBalanceAvailable
 
-`func (o *BankStatement) SetPreviousBalanceAvailable(v float32)`
+`func (o *BankStatement) SetPreviousBalanceAvailable(v float64)`
 
 SetPreviousBalanceAvailable sets PreviousBalanceAvailable field to given value.
 
@@ -189,20 +189,20 @@ HasPreviousBalanceAvailable returns a boolean if a field has been set.
 
 ### GetPreviousBalanceBlocked
 
-`func (o *BankStatement) GetPreviousBalanceBlocked() float32`
+`func (o *BankStatement) GetPreviousBalanceBlocked() float64`
 
 GetPreviousBalanceBlocked returns the PreviousBalanceBlocked field if non-nil, zero value otherwise.
 
 ### GetPreviousBalanceBlockedOk
 
-`func (o *BankStatement) GetPreviousBalanceBlockedOk() (*float32, bool)`
+`func (o *BankStatement) GetPreviousBalanceBlockedOk() (*float64, bool)`
 
 GetPreviousBalanceBlockedOk returns a tuple with the PreviousBalanceBlocked field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPreviousBalanceBlocked
 
-`func (o *BankStatement) SetPreviousBalanceBlocked(v float32)`
+`func (o *BankStatement) SetPreviousBalanceBlocked(v float64)`
 
 SetPreviousBalanceBlocked sets PreviousBalanceBlocked field to given value.
 
@@ -214,20 +214,20 @@ HasPreviousBalanceBlocked returns a boolean if a field has been set.
 
 ### GetNewBalanceAvailable
 
-`func (o *BankStatement) GetNewBalanceAvailable() float32`
+`func (o *BankStatement) GetNewBalanceAvailable() float64`
 
 GetNewBalanceAvailable returns the NewBalanceAvailable field if non-nil, zero value otherwise.
 
 ### GetNewBalanceAvailableOk
 
-`func (o *BankStatement) GetNewBalanceAvailableOk() (*float32, bool)`
+`func (o *BankStatement) GetNewBalanceAvailableOk() (*float64, bool)`
 
 GetNewBalanceAvailableOk returns a tuple with the NewBalanceAvailable field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetNewBalanceAvailable
 
-`func (o *BankStatement) SetNewBalanceAvailable(v float32)`
+`func (o *BankStatement) SetNewBalanceAvailable(v float64)`
 
 SetNewBalanceAvailable sets NewBalanceAvailable field to given value.
 
@@ -239,20 +239,20 @@ HasNewBalanceAvailable returns a boolean if a field has been set.
 
 ### GetNewBalanceBlocked
 
-`func (o *BankStatement) GetNewBalanceBlocked() float32`
+`func (o *BankStatement) GetNewBalanceBlocked() float64`
 
 GetNewBalanceBlocked returns the NewBalanceBlocked field if non-nil, zero value otherwise.
 
 ### GetNewBalanceBlockedOk
 
-`func (o *BankStatement) GetNewBalanceBlockedOk() (*float32, bool)`
+`func (o *BankStatement) GetNewBalanceBlockedOk() (*float64, bool)`
 
 GetNewBalanceBlockedOk returns a tuple with the NewBalanceBlocked field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetNewBalanceBlocked
 
-`func (o *BankStatement) SetNewBalanceBlocked(v float32)`
+`func (o *BankStatement) SetNewBalanceBlocked(v float64)`
 
 SetNewBalanceBlocked sets NewBalanceBlocked field to given value.
 

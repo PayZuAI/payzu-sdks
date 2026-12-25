@@ -20,7 +20,7 @@ var _ MappedNullable = &SummaryBlock{}
 // SummaryBlock struct for SummaryBlock
 type SummaryBlock struct {
 	// Soma dos valores no período.
-	TotalAmount *float32 `json:"totalAmount,omitempty"`
+	TotalAmount *float64 `json:"totalAmount,omitempty"`
 	// Quantidade de transações desse tipo no período, também somando todos os status.
 	TotalTransactions *int32 `json:"totalTransactions,omitempty"`
 	Statuses *SummaryBlockStatuses `json:"statuses,omitempty"`
@@ -46,9 +46,9 @@ func NewSummaryBlockWithDefaults() *SummaryBlock {
 }
 
 // GetTotalAmount returns the TotalAmount field value if set, zero value otherwise.
-func (o *SummaryBlock) GetTotalAmount() float32 {
+func (o *SummaryBlock) GetTotalAmount() float64 {
 	if o == nil || IsNil(o.TotalAmount) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.TotalAmount
@@ -56,7 +56,7 @@ func (o *SummaryBlock) GetTotalAmount() float32 {
 
 // GetTotalAmountOk returns a tuple with the TotalAmount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *SummaryBlock) GetTotalAmountOk() (*float32, bool) {
+func (o *SummaryBlock) GetTotalAmountOk() (*float64, bool) {
 	if o == nil || IsNil(o.TotalAmount) {
 		return nil, false
 	}
@@ -72,8 +72,8 @@ func (o *SummaryBlock) HasTotalAmount() bool {
 	return false
 }
 
-// SetTotalAmount gets a reference to the given float32 and assigns it to the TotalAmount field.
-func (o *SummaryBlock) SetTotalAmount(v float32) {
+// SetTotalAmount gets a reference to the given float64 and assigns it to the TotalAmount field.
+func (o *SummaryBlock) SetTotalAmount(v float64) {
 	o.TotalAmount = &v
 }
 

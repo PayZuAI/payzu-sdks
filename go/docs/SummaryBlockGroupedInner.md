@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Date** | Pointer to **string** | Dia (YYYY-MM-DD, fuso America/Sao_Paulo). | [optional] 
-**Amount** | Pointer to **float32** | Soma dos valores, em reais, das transações concluídas no dia. | [optional] 
+**Amount** | Pointer to **float64** | Soma dos valores, em reais, das transações concluídas no dia. | [optional] 
 
 ## Methods
 
@@ -53,20 +53,20 @@ HasDate returns a boolean if a field has been set.
 
 ### GetAmount
 
-`func (o *SummaryBlockGroupedInner) GetAmount() float32`
+`func (o *SummaryBlockGroupedInner) GetAmount() float64`
 
 GetAmount returns the Amount field if non-nil, zero value otherwise.
 
 ### GetAmountOk
 
-`func (o *SummaryBlockGroupedInner) GetAmountOk() (*float32, bool)`
+`func (o *SummaryBlockGroupedInner) GetAmountOk() (*float64, bool)`
 
 GetAmountOk returns a tuple with the Amount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAmount
 
-`func (o *SummaryBlockGroupedInner) SetAmount(v float32)`
+`func (o *SummaryBlockGroupedInner) SetAmount(v float64)`
 
 SetAmount sets Amount field to given value.
 

@@ -34,8 +34,8 @@ type ApiGetInfractionsRequest struct {
 	type_ *string
 	endToEndId *string
 	transactionId *string
-	amountMin *float32
-	amountMax *float32
+	amountMin *float64
+	amountMax *float64
 	analysisResult *string
 	reportedBy *string
 	participantDocument *string
@@ -91,13 +91,13 @@ func (r ApiGetInfractionsRequest) TransactionId(transactionId string) ApiGetInfr
 }
 
 // Valor mínimo.
-func (r ApiGetInfractionsRequest) AmountMin(amountMin float32) ApiGetInfractionsRequest {
+func (r ApiGetInfractionsRequest) AmountMin(amountMin float64) ApiGetInfractionsRequest {
 	r.amountMin = &amountMin
 	return r
 }
 
 // Valor máximo.
-func (r ApiGetInfractionsRequest) AmountMax(amountMax float32) ApiGetInfractionsRequest {
+func (r ApiGetInfractionsRequest) AmountMax(amountMax float64) ApiGetInfractionsRequest {
 	r.amountMax = &amountMax
 	return r
 }

@@ -22,7 +22,7 @@ type SummaryBlockGroupedInner struct {
 	// Dia (YYYY-MM-DD, fuso America/Sao_Paulo).
 	Date *string `json:"date,omitempty"`
 	// Soma dos valores, em reais, das transações concluídas no dia.
-	Amount *float32 `json:"amount,omitempty"`
+	Amount *float64 `json:"amount,omitempty"`
 }
 
 // NewSummaryBlockGroupedInner instantiates a new SummaryBlockGroupedInner object
@@ -75,9 +75,9 @@ func (o *SummaryBlockGroupedInner) SetDate(v string) {
 }
 
 // GetAmount returns the Amount field value if set, zero value otherwise.
-func (o *SummaryBlockGroupedInner) GetAmount() float32 {
+func (o *SummaryBlockGroupedInner) GetAmount() float64 {
 	if o == nil || IsNil(o.Amount) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.Amount
@@ -85,7 +85,7 @@ func (o *SummaryBlockGroupedInner) GetAmount() float32 {
 
 // GetAmountOk returns a tuple with the Amount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *SummaryBlockGroupedInner) GetAmountOk() (*float32, bool) {
+func (o *SummaryBlockGroupedInner) GetAmountOk() (*float64, bool) {
 	if o == nil || IsNil(o.Amount) {
 		return nil, false
 	}
@@ -101,8 +101,8 @@ func (o *SummaryBlockGroupedInner) HasAmount() bool {
 	return false
 }
 
-// SetAmount gets a reference to the given float32 and assigns it to the Amount field.
-func (o *SummaryBlockGroupedInner) SetAmount(v float32) {
+// SetAmount gets a reference to the given float64 and assigns it to the Amount field.
+func (o *SummaryBlockGroupedInner) SetAmount(v float64) {
 	o.Amount = &v
 }
 

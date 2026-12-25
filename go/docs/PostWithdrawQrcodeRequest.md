@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **QrCode** | **string** | Payload do Pix QR Code (formato EMV). | 
-**Amount** | Pointer to **float32** | Valor em BRL, com no máximo 2 casas decimais. Opcional: sem ele, vale o valor do QR Code. | [optional] 
+**Amount** | Pointer to **float64** | Valor em BRL, com no máximo 2 casas decimais. Opcional: sem ele, vale o valor do QR Code. | [optional] 
 **CallbackUrl** | Pointer to **string** | URL para notificações da transação: http ou https, pública, sem usuário e senha e sem IPv6 literal. | [optional] 
 **Description** | Pointer to **string** | Descrição opcional para o pagamento. | [optional] 
 **ClientReference** | Pointer to **string** | Referência externa deste saque. Repetida com o mesmo valor e o mesmo QR Code, devolve o saque já criado; com dados diferentes, a requisição é recusada com PZC210. | [optional] 
@@ -52,20 +52,20 @@ SetQrCode sets QrCode field to given value.
 
 ### GetAmount
 
-`func (o *PostWithdrawQrcodeRequest) GetAmount() float32`
+`func (o *PostWithdrawQrcodeRequest) GetAmount() float64`
 
 GetAmount returns the Amount field if non-nil, zero value otherwise.
 
 ### GetAmountOk
 
-`func (o *PostWithdrawQrcodeRequest) GetAmountOk() (*float32, bool)`
+`func (o *PostWithdrawQrcodeRequest) GetAmountOk() (*float64, bool)`
 
 GetAmountOk returns a tuple with the Amount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAmount
 
-`func (o *PostWithdrawQrcodeRequest) SetAmount(v float32)`
+`func (o *PostWithdrawQrcodeRequest) SetAmount(v float64)`
 
 SetAmount sets Amount field to given value.
 

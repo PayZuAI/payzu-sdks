@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Amount** | **float32** | Valor da cobrança, em reais, com no máximo 2 casas decimais. | 
+**Amount** | **float64** | Valor da cobrança, em reais, com no máximo 2 casas decimais. | 
 **CallbackUrl** | Pointer to **string** | URL para notificações da transação: http ou https, pública, sem usuário e senha e sem IPv6 literal. | [optional] 
 **GeneratedName** | Pointer to **string** | Nome usado para montar a cobrança. | [optional] 
 **GeneratedEmail** | Pointer to **string** | E-mail usado para montar a cobrança. | [optional] 
@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 
 ### NewPostPixRequest
 
-`func NewPostPixRequest(amount float32, ) *PostPixRequest`
+`func NewPostPixRequest(amount float64, ) *PostPixRequest`
 
 NewPostPixRequest instantiates a new PostPixRequest object
 This constructor will assign default values to properties that have it defined,
@@ -34,20 +34,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetAmount
 
-`func (o *PostPixRequest) GetAmount() float32`
+`func (o *PostPixRequest) GetAmount() float64`
 
 GetAmount returns the Amount field if non-nil, zero value otherwise.
 
 ### GetAmountOk
 
-`func (o *PostPixRequest) GetAmountOk() (*float32, bool)`
+`func (o *PostPixRequest) GetAmountOk() (*float64, bool)`
 
 GetAmountOk returns a tuple with the Amount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAmount
 
-`func (o *PostPixRequest) SetAmount(v float32)`
+`func (o *PostPixRequest) SetAmount(v float64)`
 
 SetAmount sets Amount field to given value.
 

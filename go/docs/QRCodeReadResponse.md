@@ -7,11 +7,11 @@ Name | Type | Description | Notes
 **QrCodeType** | Pointer to **string** | Tipo de QR Code. | [optional] 
 **Name** | Pointer to **NullableString** | Nome do recebedor do pagamento. | [optional] 
 **Document** | Pointer to **NullableString** | CPF ou CNPJ do recebedor. | [optional] 
-**Amount** | Pointer to **NullableFloat32** | Valor a ser pago. | [optional] 
-**OriginalAmount** | Pointer to **NullableFloat32** | Valor embutido no QR Code. | [optional] 
+**Amount** | Pointer to **NullableFloat64** | Valor a ser pago. | [optional] 
+**OriginalAmount** | Pointer to **NullableFloat64** | Valor embutido no QR Code. | [optional] 
 **Txid** | Pointer to **NullableString** | Identificador da transação. | [optional] 
 **AdditionalInfo** | Pointer to **NullableString** | Informações adicionais ou descrição. | [optional] 
-**ExpiresIn** | Pointer to **NullableFloat32** | Segundos até o QR Code expirar (0 para QR Codes estáticos). | [optional] 
+**ExpiresIn** | Pointer to **NullableFloat64** | Segundos até o QR Code expirar (0 para QR Codes estáticos). | [optional] 
 **CreatedAt** | Pointer to **NullableString** | Data de criação do QR Code dinâmico, como veio no QR Code: o horário pode vir sem fuso. | [optional] 
 **AmountEditable** | Pointer to **NullableBool** | Indica se o pagador pode alterar o valor. | [optional] 
 **DueDate** | Pointer to **NullableString** | Data de vencimento da cobrança, quando o QR Code tiver. | [optional] 
@@ -132,20 +132,20 @@ HasDocument returns a boolean if a field has been set.
 UnsetDocument ensures that no value is present for Document, not even an explicit nil
 ### GetAmount
 
-`func (o *QRCodeReadResponse) GetAmount() float32`
+`func (o *QRCodeReadResponse) GetAmount() float64`
 
 GetAmount returns the Amount field if non-nil, zero value otherwise.
 
 ### GetAmountOk
 
-`func (o *QRCodeReadResponse) GetAmountOk() (*float32, bool)`
+`func (o *QRCodeReadResponse) GetAmountOk() (*float64, bool)`
 
 GetAmountOk returns a tuple with the Amount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAmount
 
-`func (o *QRCodeReadResponse) SetAmount(v float32)`
+`func (o *QRCodeReadResponse) SetAmount(v float64)`
 
 SetAmount sets Amount field to given value.
 
@@ -167,20 +167,20 @@ HasAmount returns a boolean if a field has been set.
 UnsetAmount ensures that no value is present for Amount, not even an explicit nil
 ### GetOriginalAmount
 
-`func (o *QRCodeReadResponse) GetOriginalAmount() float32`
+`func (o *QRCodeReadResponse) GetOriginalAmount() float64`
 
 GetOriginalAmount returns the OriginalAmount field if non-nil, zero value otherwise.
 
 ### GetOriginalAmountOk
 
-`func (o *QRCodeReadResponse) GetOriginalAmountOk() (*float32, bool)`
+`func (o *QRCodeReadResponse) GetOriginalAmountOk() (*float64, bool)`
 
 GetOriginalAmountOk returns a tuple with the OriginalAmount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetOriginalAmount
 
-`func (o *QRCodeReadResponse) SetOriginalAmount(v float32)`
+`func (o *QRCodeReadResponse) SetOriginalAmount(v float64)`
 
 SetOriginalAmount sets OriginalAmount field to given value.
 
@@ -272,20 +272,20 @@ HasAdditionalInfo returns a boolean if a field has been set.
 UnsetAdditionalInfo ensures that no value is present for AdditionalInfo, not even an explicit nil
 ### GetExpiresIn
 
-`func (o *QRCodeReadResponse) GetExpiresIn() float32`
+`func (o *QRCodeReadResponse) GetExpiresIn() float64`
 
 GetExpiresIn returns the ExpiresIn field if non-nil, zero value otherwise.
 
 ### GetExpiresInOk
 
-`func (o *QRCodeReadResponse) GetExpiresInOk() (*float32, bool)`
+`func (o *QRCodeReadResponse) GetExpiresInOk() (*float64, bool)`
 
 GetExpiresInOk returns a tuple with the ExpiresIn field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetExpiresIn
 
-`func (o *QRCodeReadResponse) SetExpiresIn(v float32)`
+`func (o *QRCodeReadResponse) SetExpiresIn(v float64)`
 
 SetExpiresIn sets ExpiresIn field to given value.
 

@@ -5,8 +5,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Count** | Pointer to **int32** | Quantidade de transações nessa situação dentro do período. | [optional] 
-**Amount** | Pointer to **float32** | Soma dos valores dessas transações. | [optional] 
-**ServiceFeeCharged** | Pointer to **float32** | Soma das taxas cobradas nessas transações, em reais. | [optional] 
+**Amount** | Pointer to **float64** | Soma dos valores dessas transações. | [optional] 
+**ServiceFeeCharged** | Pointer to **float64** | Soma das taxas cobradas nessas transações, em reais. | [optional] 
 
 ## Methods
 
@@ -54,20 +54,20 @@ HasCount returns a boolean if a field has been set.
 
 ### GetAmount
 
-`func (o *SummaryStatus) GetAmount() float32`
+`func (o *SummaryStatus) GetAmount() float64`
 
 GetAmount returns the Amount field if non-nil, zero value otherwise.
 
 ### GetAmountOk
 
-`func (o *SummaryStatus) GetAmountOk() (*float32, bool)`
+`func (o *SummaryStatus) GetAmountOk() (*float64, bool)`
 
 GetAmountOk returns a tuple with the Amount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAmount
 
-`func (o *SummaryStatus) SetAmount(v float32)`
+`func (o *SummaryStatus) SetAmount(v float64)`
 
 SetAmount sets Amount field to given value.
 
@@ -79,20 +79,20 @@ HasAmount returns a boolean if a field has been set.
 
 ### GetServiceFeeCharged
 
-`func (o *SummaryStatus) GetServiceFeeCharged() float32`
+`func (o *SummaryStatus) GetServiceFeeCharged() float64`
 
 GetServiceFeeCharged returns the ServiceFeeCharged field if non-nil, zero value otherwise.
 
 ### GetServiceFeeChargedOk
 
-`func (o *SummaryStatus) GetServiceFeeChargedOk() (*float32, bool)`
+`func (o *SummaryStatus) GetServiceFeeChargedOk() (*float64, bool)`
 
 GetServiceFeeChargedOk returns a tuple with the ServiceFeeCharged field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetServiceFeeCharged
 
-`func (o *SummaryStatus) SetServiceFeeCharged(v float32)`
+`func (o *SummaryStatus) SetServiceFeeCharged(v float64)`
 
 SetServiceFeeCharged sets ServiceFeeCharged field to given value.
 

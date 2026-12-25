@@ -21,7 +21,7 @@ var _ MappedNullable = &InfractionDetailTransaction{}
 type InfractionDetailTransaction struct {
 	Id *string `json:"id,omitempty"`
 	// Valor da transação contestada, em reais com casas decimais.
-	Amount *float32 `json:"amount,omitempty"`
+	Amount *float64 `json:"amount,omitempty"`
 	// Nome do pagador do Pix, conforme informado pelo provedor.
 	PayerName NullableString `json:"payerName,omitempty"`
 	// CPF ou CNPJ do pagador do Pix, conforme informado pelo provedor.
@@ -84,9 +84,9 @@ func (o *InfractionDetailTransaction) SetId(v string) {
 }
 
 // GetAmount returns the Amount field value if set, zero value otherwise.
-func (o *InfractionDetailTransaction) GetAmount() float32 {
+func (o *InfractionDetailTransaction) GetAmount() float64 {
 	if o == nil || IsNil(o.Amount) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.Amount
@@ -94,7 +94,7 @@ func (o *InfractionDetailTransaction) GetAmount() float32 {
 
 // GetAmountOk returns a tuple with the Amount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *InfractionDetailTransaction) GetAmountOk() (*float32, bool) {
+func (o *InfractionDetailTransaction) GetAmountOk() (*float64, bool) {
 	if o == nil || IsNil(o.Amount) {
 		return nil, false
 	}
@@ -110,8 +110,8 @@ func (o *InfractionDetailTransaction) HasAmount() bool {
 	return false
 }
 
-// SetAmount gets a reference to the given float32 and assigns it to the Amount field.
-func (o *InfractionDetailTransaction) SetAmount(v float32) {
+// SetAmount gets a reference to the given float64 and assigns it to the Amount field.
+func (o *InfractionDetailTransaction) SetAmount(v float64) {
 	o.Amount = &v
 }
 

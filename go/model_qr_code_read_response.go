@@ -26,15 +26,15 @@ type QRCodeReadResponse struct {
 	// CPF ou CNPJ do recebedor.
 	Document NullableString `json:"document,omitempty"`
 	// Valor a ser pago.
-	Amount NullableFloat32 `json:"amount,omitempty"`
+	Amount NullableFloat64 `json:"amount,omitempty"`
 	// Valor embutido no QR Code.
-	OriginalAmount NullableFloat32 `json:"originalAmount,omitempty"`
+	OriginalAmount NullableFloat64 `json:"originalAmount,omitempty"`
 	// Identificador da transação.
 	Txid NullableString `json:"txid,omitempty"`
 	// Informações adicionais ou descrição.
 	AdditionalInfo NullableString `json:"additionalInfo,omitempty"`
 	// Segundos até o QR Code expirar (0 para QR Codes estáticos).
-	ExpiresIn NullableFloat32 `json:"expiresIn,omitempty"`
+	ExpiresIn NullableFloat64 `json:"expiresIn,omitempty"`
 	// Data de criação do QR Code dinâmico, como veio no QR Code: o horário pode vir sem fuso.
 	CreatedAt NullableString `json:"createdAt,omitempty"`
 	// Indica se o pagador pode alterar o valor.
@@ -177,9 +177,9 @@ func (o *QRCodeReadResponse) UnsetDocument() {
 }
 
 // GetAmount returns the Amount field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *QRCodeReadResponse) GetAmount() float32 {
+func (o *QRCodeReadResponse) GetAmount() float64 {
 	if o == nil || IsNil(o.Amount.Get()) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.Amount.Get()
@@ -188,7 +188,7 @@ func (o *QRCodeReadResponse) GetAmount() float32 {
 // GetAmountOk returns a tuple with the Amount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *QRCodeReadResponse) GetAmountOk() (*float32, bool) {
+func (o *QRCodeReadResponse) GetAmountOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -204,8 +204,8 @@ func (o *QRCodeReadResponse) HasAmount() bool {
 	return false
 }
 
-// SetAmount gets a reference to the given NullableFloat32 and assigns it to the Amount field.
-func (o *QRCodeReadResponse) SetAmount(v float32) {
+// SetAmount gets a reference to the given NullableFloat64 and assigns it to the Amount field.
+func (o *QRCodeReadResponse) SetAmount(v float64) {
 	o.Amount.Set(&v)
 }
 // SetAmountNil sets the value for Amount to be an explicit nil
@@ -219,9 +219,9 @@ func (o *QRCodeReadResponse) UnsetAmount() {
 }
 
 // GetOriginalAmount returns the OriginalAmount field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *QRCodeReadResponse) GetOriginalAmount() float32 {
+func (o *QRCodeReadResponse) GetOriginalAmount() float64 {
 	if o == nil || IsNil(o.OriginalAmount.Get()) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.OriginalAmount.Get()
@@ -230,7 +230,7 @@ func (o *QRCodeReadResponse) GetOriginalAmount() float32 {
 // GetOriginalAmountOk returns a tuple with the OriginalAmount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *QRCodeReadResponse) GetOriginalAmountOk() (*float32, bool) {
+func (o *QRCodeReadResponse) GetOriginalAmountOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -246,8 +246,8 @@ func (o *QRCodeReadResponse) HasOriginalAmount() bool {
 	return false
 }
 
-// SetOriginalAmount gets a reference to the given NullableFloat32 and assigns it to the OriginalAmount field.
-func (o *QRCodeReadResponse) SetOriginalAmount(v float32) {
+// SetOriginalAmount gets a reference to the given NullableFloat64 and assigns it to the OriginalAmount field.
+func (o *QRCodeReadResponse) SetOriginalAmount(v float64) {
 	o.OriginalAmount.Set(&v)
 }
 // SetOriginalAmountNil sets the value for OriginalAmount to be an explicit nil
@@ -345,9 +345,9 @@ func (o *QRCodeReadResponse) UnsetAdditionalInfo() {
 }
 
 // GetExpiresIn returns the ExpiresIn field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *QRCodeReadResponse) GetExpiresIn() float32 {
+func (o *QRCodeReadResponse) GetExpiresIn() float64 {
 	if o == nil || IsNil(o.ExpiresIn.Get()) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.ExpiresIn.Get()
@@ -356,7 +356,7 @@ func (o *QRCodeReadResponse) GetExpiresIn() float32 {
 // GetExpiresInOk returns a tuple with the ExpiresIn field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *QRCodeReadResponse) GetExpiresInOk() (*float32, bool) {
+func (o *QRCodeReadResponse) GetExpiresInOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -372,8 +372,8 @@ func (o *QRCodeReadResponse) HasExpiresIn() bool {
 	return false
 }
 
-// SetExpiresIn gets a reference to the given NullableFloat32 and assigns it to the ExpiresIn field.
-func (o *QRCodeReadResponse) SetExpiresIn(v float32) {
+// SetExpiresIn gets a reference to the given NullableFloat64 and assigns it to the ExpiresIn field.
+func (o *QRCodeReadResponse) SetExpiresIn(v float64) {
 	o.ExpiresIn.Set(&v)
 }
 // SetExpiresInNil sets the value for ExpiresIn to be an explicit nil

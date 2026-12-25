@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**TotalAmount** | Pointer to **float32** | Soma dos valores no período. | [optional] 
+**TotalAmount** | Pointer to **float64** | Soma dos valores no período. | [optional] 
 **TotalTransactions** | Pointer to **int32** | Quantidade de transações desse tipo no período, também somando todos os status. | [optional] 
 **Statuses** | Pointer to [**SummaryBlockStatuses**](SummaryBlockStatuses.md) |  | [optional] 
 **Grouped** | Pointer to [**[]SummaryBlockGroupedInner**](SummaryBlockGroupedInner.md) | Presente apenas quando grouped&#x3D;true. | [optional] 
@@ -30,20 +30,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetTotalAmount
 
-`func (o *SummaryBlock) GetTotalAmount() float32`
+`func (o *SummaryBlock) GetTotalAmount() float64`
 
 GetTotalAmount returns the TotalAmount field if non-nil, zero value otherwise.
 
 ### GetTotalAmountOk
 
-`func (o *SummaryBlock) GetTotalAmountOk() (*float32, bool)`
+`func (o *SummaryBlock) GetTotalAmountOk() (*float64, bool)`
 
 GetTotalAmountOk returns a tuple with the TotalAmount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTotalAmount
 
-`func (o *SummaryBlock) SetTotalAmount(v float32)`
+`func (o *SummaryBlock) SetTotalAmount(v float64)`
 
 SetTotalAmount sets TotalAmount field to given value.
 

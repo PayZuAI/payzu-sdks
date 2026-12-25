@@ -24,7 +24,7 @@ type GetUserTransactionById200Response struct {
 	// Status atual da transação.
 	Status *string `json:"status,omitempty"`
 	// Valor da transação, antes da taxa.
-	Amount *float32 `json:"amount,omitempty"`
+	Amount *float64 `json:"amount,omitempty"`
 	// Tipo da transação: DEPOSIT, WITHDRAW, COMMISSION, LIQUIDATION ou ADJUSTMENT.
 	Type *string `json:"type,omitempty"`
 	// Código copia e cola do Pix.
@@ -50,7 +50,7 @@ type GetUserTransactionById200Response struct {
 	// Conta PayZu do pagador.
 	PayerAccountNumber *string `json:"payerAccountNumber,omitempty"`
 	// Tarifa PayZu cobrada na operação, em reais. Pode ter mais de duas casas decimais: não arredonde ao conciliar.
-	ServiceFeeCharged *float32 `json:"serviceFeeCharged,omitempty"`
+	ServiceFeeCharged *float64 `json:"serviceFeeCharged,omitempty"`
 	// Chave Pix de destino do saque, já normalizada.
 	WithdrawPixKey *string `json:"withdrawPixKey,omitempty"`
 	// Tipo da chave de destino do saque, sendo evp a chave aleatória.
@@ -78,7 +78,7 @@ type GetUserTransactionById200Response struct {
 	// ID end-to-end do Pix de devolução.
 	RefundEndToEndId *string `json:"refundEndToEndId,omitempty"`
 	// Valor devolvido.
-	RefundAmount *float32 `json:"refundAmount,omitempty"`
+	RefundAmount *float64 `json:"refundAmount,omitempty"`
 	// Status da devolução.
 	RefundStatus NullableString `json:"refundStatus,omitempty"`
 	// Motivo da devolução: CUSTOMER_REQUEST (pedida pelo cliente, pela API ou pelo painel), INFRACTION (MED), DENY_COMPANY_DEPOSIT (Pix pago por CNPJ numa conta que não aceita depósito de CNPJ, devolvido sem pedido) ou ADMIN_REQUEST (feita pela PayZu).
@@ -181,9 +181,9 @@ func (o *GetUserTransactionById200Response) SetStatus(v string) {
 }
 
 // GetAmount returns the Amount field value if set, zero value otherwise.
-func (o *GetUserTransactionById200Response) GetAmount() float32 {
+func (o *GetUserTransactionById200Response) GetAmount() float64 {
 	if o == nil || IsNil(o.Amount) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.Amount
@@ -191,7 +191,7 @@ func (o *GetUserTransactionById200Response) GetAmount() float32 {
 
 // GetAmountOk returns a tuple with the Amount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GetUserTransactionById200Response) GetAmountOk() (*float32, bool) {
+func (o *GetUserTransactionById200Response) GetAmountOk() (*float64, bool) {
 	if o == nil || IsNil(o.Amount) {
 		return nil, false
 	}
@@ -207,8 +207,8 @@ func (o *GetUserTransactionById200Response) HasAmount() bool {
 	return false
 }
 
-// SetAmount gets a reference to the given float32 and assigns it to the Amount field.
-func (o *GetUserTransactionById200Response) SetAmount(v float32) {
+// SetAmount gets a reference to the given float64 and assigns it to the Amount field.
+func (o *GetUserTransactionById200Response) SetAmount(v float64) {
 	o.Amount = &v
 }
 
@@ -597,9 +597,9 @@ func (o *GetUserTransactionById200Response) SetPayerAccountNumber(v string) {
 }
 
 // GetServiceFeeCharged returns the ServiceFeeCharged field value if set, zero value otherwise.
-func (o *GetUserTransactionById200Response) GetServiceFeeCharged() float32 {
+func (o *GetUserTransactionById200Response) GetServiceFeeCharged() float64 {
 	if o == nil || IsNil(o.ServiceFeeCharged) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.ServiceFeeCharged
@@ -607,7 +607,7 @@ func (o *GetUserTransactionById200Response) GetServiceFeeCharged() float32 {
 
 // GetServiceFeeChargedOk returns a tuple with the ServiceFeeCharged field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GetUserTransactionById200Response) GetServiceFeeChargedOk() (*float32, bool) {
+func (o *GetUserTransactionById200Response) GetServiceFeeChargedOk() (*float64, bool) {
 	if o == nil || IsNil(o.ServiceFeeCharged) {
 		return nil, false
 	}
@@ -623,8 +623,8 @@ func (o *GetUserTransactionById200Response) HasServiceFeeCharged() bool {
 	return false
 }
 
-// SetServiceFeeCharged gets a reference to the given float32 and assigns it to the ServiceFeeCharged field.
-func (o *GetUserTransactionById200Response) SetServiceFeeCharged(v float32) {
+// SetServiceFeeCharged gets a reference to the given float64 and assigns it to the ServiceFeeCharged field.
+func (o *GetUserTransactionById200Response) SetServiceFeeCharged(v float64) {
 	o.ServiceFeeCharged = &v
 }
 
@@ -1055,9 +1055,9 @@ func (o *GetUserTransactionById200Response) SetRefundEndToEndId(v string) {
 }
 
 // GetRefundAmount returns the RefundAmount field value if set, zero value otherwise.
-func (o *GetUserTransactionById200Response) GetRefundAmount() float32 {
+func (o *GetUserTransactionById200Response) GetRefundAmount() float64 {
 	if o == nil || IsNil(o.RefundAmount) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.RefundAmount
@@ -1065,7 +1065,7 @@ func (o *GetUserTransactionById200Response) GetRefundAmount() float32 {
 
 // GetRefundAmountOk returns a tuple with the RefundAmount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GetUserTransactionById200Response) GetRefundAmountOk() (*float32, bool) {
+func (o *GetUserTransactionById200Response) GetRefundAmountOk() (*float64, bool) {
 	if o == nil || IsNil(o.RefundAmount) {
 		return nil, false
 	}
@@ -1081,8 +1081,8 @@ func (o *GetUserTransactionById200Response) HasRefundAmount() bool {
 	return false
 }
 
-// SetRefundAmount gets a reference to the given float32 and assigns it to the RefundAmount field.
-func (o *GetUserTransactionById200Response) SetRefundAmount(v float32) {
+// SetRefundAmount gets a reference to the given float64 and assigns it to the RefundAmount field.
+func (o *GetUserTransactionById200Response) SetRefundAmount(v float64) {
 	o.RefundAmount = &v
 }
 

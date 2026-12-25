@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | Pointer to **string** | Identificador da transação na PayZu. | [optional] 
 **Status** | Pointer to **string** | Status atual da transação. | [optional] 
-**Amount** | Pointer to **float32** | Valor da transação, antes da taxa. | [optional] 
+**Amount** | Pointer to **float64** | Valor da transação, antes da taxa. | [optional] 
 **Type** | Pointer to **string** | Tipo da transação: DEPOSIT, WITHDRAW, COMMISSION, LIQUIDATION ou ADJUSTMENT. | [optional] 
 **QrCodeText** | Pointer to **string** | Código copia e cola do Pix. | [optional] 
 **QrCodeBase64** | Pointer to **string** | Imagem PNG do QR Code em base64, sem o prefixo data:. | [optional] 
@@ -19,7 +19,7 @@ Name | Type | Description | Notes
 **PayerInstitutionIspb** | Pointer to **string** | Código ISPB da instituição de onde saiu o Pix. | [optional] 
 **PayerInstitutionName** | Pointer to **string** | Nome da instituição de onde saiu o Pix. | [optional] 
 **PayerAccountNumber** | Pointer to **string** | Conta PayZu do pagador. | [optional] 
-**ServiceFeeCharged** | Pointer to **float32** | Tarifa PayZu cobrada na operação, em reais. Pode ter mais de duas casas decimais: não arredonde ao conciliar. | [optional] 
+**ServiceFeeCharged** | Pointer to **float64** | Tarifa PayZu cobrada na operação, em reais. Pode ter mais de duas casas decimais: não arredonde ao conciliar. | [optional] 
 **WithdrawPixKey** | Pointer to **string** | Chave Pix de destino do saque, já normalizada. | [optional] 
 **WithdrawPixType** | Pointer to **NullableString** | Tipo da chave de destino do saque, sendo evp a chave aleatória. | [optional] 
 **ReceiverName** | Pointer to **string** | Nome do titular da conta que recebe. | [optional] 
@@ -33,7 +33,7 @@ Name | Type | Description | Notes
 **PaidAt** | Pointer to **string** | Data e hora da liquidação do Pix, informada pela instituição. | [optional] 
 **ClientReference** | Pointer to **string** | Seu identificador da transação, devolvido em consultas e callbacks. | [optional] 
 **RefundEndToEndId** | Pointer to **string** | ID end-to-end do Pix de devolução. | [optional] 
-**RefundAmount** | Pointer to **float32** | Valor devolvido. | [optional] 
+**RefundAmount** | Pointer to **float64** | Valor devolvido. | [optional] 
 **RefundStatus** | Pointer to **NullableString** | Status da devolução. | [optional] 
 **RefundReason** | Pointer to **NullableString** | Motivo da devolução: CUSTOMER_REQUEST (pedida pelo cliente, pela API ou pelo painel), INFRACTION (MED), DENY_COMPANY_DEPOSIT (Pix pago por CNPJ numa conta que não aceita depósito de CNPJ, devolvido sem pedido) ou ADMIN_REQUEST (feita pela PayZu). | [optional] 
 **RefundDescription** | Pointer to **string** | Descrição da devolução. | [optional] 
@@ -115,20 +115,20 @@ HasStatus returns a boolean if a field has been set.
 
 ### GetAmount
 
-`func (o *GetUserTransactionById200Response) GetAmount() float32`
+`func (o *GetUserTransactionById200Response) GetAmount() float64`
 
 GetAmount returns the Amount field if non-nil, zero value otherwise.
 
 ### GetAmountOk
 
-`func (o *GetUserTransactionById200Response) GetAmountOk() (*float32, bool)`
+`func (o *GetUserTransactionById200Response) GetAmountOk() (*float64, bool)`
 
 GetAmountOk returns a tuple with the Amount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAmount
 
-`func (o *GetUserTransactionById200Response) SetAmount(v float32)`
+`func (o *GetUserTransactionById200Response) SetAmount(v float64)`
 
 SetAmount sets Amount field to given value.
 
@@ -440,20 +440,20 @@ HasPayerAccountNumber returns a boolean if a field has been set.
 
 ### GetServiceFeeCharged
 
-`func (o *GetUserTransactionById200Response) GetServiceFeeCharged() float32`
+`func (o *GetUserTransactionById200Response) GetServiceFeeCharged() float64`
 
 GetServiceFeeCharged returns the ServiceFeeCharged field if non-nil, zero value otherwise.
 
 ### GetServiceFeeChargedOk
 
-`func (o *GetUserTransactionById200Response) GetServiceFeeChargedOk() (*float32, bool)`
+`func (o *GetUserTransactionById200Response) GetServiceFeeChargedOk() (*float64, bool)`
 
 GetServiceFeeChargedOk returns a tuple with the ServiceFeeCharged field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetServiceFeeCharged
 
-`func (o *GetUserTransactionById200Response) SetServiceFeeCharged(v float32)`
+`func (o *GetUserTransactionById200Response) SetServiceFeeCharged(v float64)`
 
 SetServiceFeeCharged sets ServiceFeeCharged field to given value.
 
@@ -800,20 +800,20 @@ HasRefundEndToEndId returns a boolean if a field has been set.
 
 ### GetRefundAmount
 
-`func (o *GetUserTransactionById200Response) GetRefundAmount() float32`
+`func (o *GetUserTransactionById200Response) GetRefundAmount() float64`
 
 GetRefundAmount returns the RefundAmount field if non-nil, zero value otherwise.
 
 ### GetRefundAmountOk
 
-`func (o *GetUserTransactionById200Response) GetRefundAmountOk() (*float32, bool)`
+`func (o *GetUserTransactionById200Response) GetRefundAmountOk() (*float64, bool)`
 
 GetRefundAmountOk returns a tuple with the RefundAmount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRefundAmount
 
-`func (o *GetUserTransactionById200Response) SetRefundAmount(v float32)`
+`func (o *GetUserTransactionById200Response) SetRefundAmount(v float64)`
 
 SetRefundAmount sets RefundAmount field to given value.
 

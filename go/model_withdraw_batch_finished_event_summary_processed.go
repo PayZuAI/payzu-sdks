@@ -24,7 +24,7 @@ type WithdrawBatchFinishedEventSummaryProcessed struct {
 	// Quantidade de itens.
 	Count int32 `json:"count"`
 	// Soma dos itens, em reais.
-	Amount float32 `json:"amount"`
+	Amount float64 `json:"amount"`
 }
 
 type _WithdrawBatchFinishedEventSummaryProcessed WithdrawBatchFinishedEventSummaryProcessed
@@ -33,7 +33,7 @@ type _WithdrawBatchFinishedEventSummaryProcessed WithdrawBatchFinishedEventSumma
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewWithdrawBatchFinishedEventSummaryProcessed(count int32, amount float32) *WithdrawBatchFinishedEventSummaryProcessed {
+func NewWithdrawBatchFinishedEventSummaryProcessed(count int32, amount float64) *WithdrawBatchFinishedEventSummaryProcessed {
 	this := WithdrawBatchFinishedEventSummaryProcessed{}
 	this.Count = count
 	this.Amount = amount
@@ -73,9 +73,9 @@ func (o *WithdrawBatchFinishedEventSummaryProcessed) SetCount(v int32) {
 }
 
 // GetAmount returns the Amount field value
-func (o *WithdrawBatchFinishedEventSummaryProcessed) GetAmount() float32 {
+func (o *WithdrawBatchFinishedEventSummaryProcessed) GetAmount() float64 {
 	if o == nil {
-		var ret float32
+		var ret float64
 		return ret
 	}
 
@@ -84,7 +84,7 @@ func (o *WithdrawBatchFinishedEventSummaryProcessed) GetAmount() float32 {
 
 // GetAmountOk returns a tuple with the Amount field value
 // and a boolean to check if the value has been set.
-func (o *WithdrawBatchFinishedEventSummaryProcessed) GetAmountOk() (*float32, bool) {
+func (o *WithdrawBatchFinishedEventSummaryProcessed) GetAmountOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -92,7 +92,7 @@ func (o *WithdrawBatchFinishedEventSummaryProcessed) GetAmountOk() (*float32, bo
 }
 
 // SetAmount sets field value
-func (o *WithdrawBatchFinishedEventSummaryProcessed) SetAmount(v float32) {
+func (o *WithdrawBatchFinishedEventSummaryProcessed) SetAmount(v float64) {
 	o.Amount = v
 }
 

@@ -27,7 +27,7 @@ type GetUserTransactionById200ResponseAllOfCallbackLogInner struct {
 	// Código de status HTTP retornado pelo receptor
 	Status *int32 `json:"status,omitempty"`
 	// Tempo de ida e volta em ms
-	ResponseTime *float32 `json:"responseTime,omitempty"`
+	ResponseTime *float64 `json:"responseTime,omitempty"`
 	// Data e hora em que a tentativa de envio do callback foi registrada.
 	CreatedAt *time.Time `json:"createdAt,omitempty"`
 }
@@ -146,9 +146,9 @@ func (o *GetUserTransactionById200ResponseAllOfCallbackLogInner) SetStatus(v int
 }
 
 // GetResponseTime returns the ResponseTime field value if set, zero value otherwise.
-func (o *GetUserTransactionById200ResponseAllOfCallbackLogInner) GetResponseTime() float32 {
+func (o *GetUserTransactionById200ResponseAllOfCallbackLogInner) GetResponseTime() float64 {
 	if o == nil || IsNil(o.ResponseTime) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.ResponseTime
@@ -156,7 +156,7 @@ func (o *GetUserTransactionById200ResponseAllOfCallbackLogInner) GetResponseTime
 
 // GetResponseTimeOk returns a tuple with the ResponseTime field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GetUserTransactionById200ResponseAllOfCallbackLogInner) GetResponseTimeOk() (*float32, bool) {
+func (o *GetUserTransactionById200ResponseAllOfCallbackLogInner) GetResponseTimeOk() (*float64, bool) {
 	if o == nil || IsNil(o.ResponseTime) {
 		return nil, false
 	}
@@ -172,8 +172,8 @@ func (o *GetUserTransactionById200ResponseAllOfCallbackLogInner) HasResponseTime
 	return false
 }
 
-// SetResponseTime gets a reference to the given float32 and assigns it to the ResponseTime field.
-func (o *GetUserTransactionById200ResponseAllOfCallbackLogInner) SetResponseTime(v float32) {
+// SetResponseTime gets a reference to the given float64 and assigns it to the ResponseTime field.
+func (o *GetUserTransactionById200ResponseAllOfCallbackLogInner) SetResponseTime(v float64) {
 	o.ResponseTime = &v
 }
 

@@ -100,7 +100,7 @@ import (
 )
 
 func main() {
-	postInternalTransferRequest := *openapiclient.NewPostInternalTransferRequest("000000", "987654", float32(100.5)) // PostInternalTransferRequest | 
+	postInternalTransferRequest := *openapiclient.NewPostInternalTransferRequest("000000", "987654", float64(100.5)) // PostInternalTransferRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)

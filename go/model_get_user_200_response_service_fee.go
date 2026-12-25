@@ -20,29 +20,29 @@ var _ MappedNullable = &GetUser200ResponseServiceFee{}
 // GetUser200ResponseServiceFee Tarifas de entrada, saída e transferência interna da conta, em reais.
 type GetUser200ResponseServiceFee struct {
 	// Piso da tarifa de entrada, em reais.
-	CashInMinimum *float32 `json:"cashInMinimum,omitempty"`
+	CashInMinimum *float64 `json:"cashInMinimum,omitempty"`
 	// Parcela fixa da tarifa de entrada, em reais.
-	CashInFixed *float32 `json:"cashInFixed,omitempty"`
+	CashInFixed *float64 `json:"cashInFixed,omitempty"`
 	// Percentual da tarifa de entrada.
-	CashInPercent *float32 `json:"cashInPercent,omitempty"`
+	CashInPercent *float64 `json:"cashInPercent,omitempty"`
 	// Piso da tarifa de saque, em reais.
-	CashOutMinimum *float32 `json:"cashOutMinimum,omitempty"`
+	CashOutMinimum *float64 `json:"cashOutMinimum,omitempty"`
 	// Parcela fixa da tarifa de saque, em reais.
-	CashOutFixed *float32 `json:"cashOutFixed,omitempty"`
+	CashOutFixed *float64 `json:"cashOutFixed,omitempty"`
 	// Percentual da tarifa de saque.
-	CashOutPercent *float32 `json:"cashOutPercent,omitempty"`
+	CashOutPercent *float64 `json:"cashOutPercent,omitempty"`
 	// Piso da tarifa do pagador na transferência interna, em reais.
-	InternalTransferOutMinimum *float32 `json:"internalTransferOutMinimum,omitempty"`
+	InternalTransferOutMinimum *float64 `json:"internalTransferOutMinimum,omitempty"`
 	// Parcela fixa da tarifa do pagador na transferência interna, em reais.
-	InternalTransferOutFixed *float32 `json:"internalTransferOutFixed,omitempty"`
+	InternalTransferOutFixed *float64 `json:"internalTransferOutFixed,omitempty"`
 	// Percentual da tarifa do pagador na transferência interna.
-	InternalTransferOutPercent *float32 `json:"internalTransferOutPercent,omitempty"`
+	InternalTransferOutPercent *float64 `json:"internalTransferOutPercent,omitempty"`
 	// Piso da tarifa do recebedor na transferência interna, em reais.
-	InternalTransferInMinimum *float32 `json:"internalTransferInMinimum,omitempty"`
+	InternalTransferInMinimum *float64 `json:"internalTransferInMinimum,omitempty"`
 	// Parcela fixa da tarifa do recebedor na transferência interna, em reais.
-	InternalTransferInFixed *float32 `json:"internalTransferInFixed,omitempty"`
+	InternalTransferInFixed *float64 `json:"internalTransferInFixed,omitempty"`
 	// Percentual da tarifa do recebedor na transferência interna.
-	InternalTransferInPercent *float32 `json:"internalTransferInPercent,omitempty"`
+	InternalTransferInPercent *float64 `json:"internalTransferInPercent,omitempty"`
 }
 
 // NewGetUser200ResponseServiceFee instantiates a new GetUser200ResponseServiceFee object
@@ -63,9 +63,9 @@ func NewGetUser200ResponseServiceFeeWithDefaults() *GetUser200ResponseServiceFee
 }
 
 // GetCashInMinimum returns the CashInMinimum field value if set, zero value otherwise.
-func (o *GetUser200ResponseServiceFee) GetCashInMinimum() float32 {
+func (o *GetUser200ResponseServiceFee) GetCashInMinimum() float64 {
 	if o == nil || IsNil(o.CashInMinimum) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.CashInMinimum
@@ -73,7 +73,7 @@ func (o *GetUser200ResponseServiceFee) GetCashInMinimum() float32 {
 
 // GetCashInMinimumOk returns a tuple with the CashInMinimum field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GetUser200ResponseServiceFee) GetCashInMinimumOk() (*float32, bool) {
+func (o *GetUser200ResponseServiceFee) GetCashInMinimumOk() (*float64, bool) {
 	if o == nil || IsNil(o.CashInMinimum) {
 		return nil, false
 	}
@@ -89,15 +89,15 @@ func (o *GetUser200ResponseServiceFee) HasCashInMinimum() bool {
 	return false
 }
 
-// SetCashInMinimum gets a reference to the given float32 and assigns it to the CashInMinimum field.
-func (o *GetUser200ResponseServiceFee) SetCashInMinimum(v float32) {
+// SetCashInMinimum gets a reference to the given float64 and assigns it to the CashInMinimum field.
+func (o *GetUser200ResponseServiceFee) SetCashInMinimum(v float64) {
 	o.CashInMinimum = &v
 }
 
 // GetCashInFixed returns the CashInFixed field value if set, zero value otherwise.
-func (o *GetUser200ResponseServiceFee) GetCashInFixed() float32 {
+func (o *GetUser200ResponseServiceFee) GetCashInFixed() float64 {
 	if o == nil || IsNil(o.CashInFixed) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.CashInFixed
@@ -105,7 +105,7 @@ func (o *GetUser200ResponseServiceFee) GetCashInFixed() float32 {
 
 // GetCashInFixedOk returns a tuple with the CashInFixed field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GetUser200ResponseServiceFee) GetCashInFixedOk() (*float32, bool) {
+func (o *GetUser200ResponseServiceFee) GetCashInFixedOk() (*float64, bool) {
 	if o == nil || IsNil(o.CashInFixed) {
 		return nil, false
 	}
@@ -121,15 +121,15 @@ func (o *GetUser200ResponseServiceFee) HasCashInFixed() bool {
 	return false
 }
 
-// SetCashInFixed gets a reference to the given float32 and assigns it to the CashInFixed field.
-func (o *GetUser200ResponseServiceFee) SetCashInFixed(v float32) {
+// SetCashInFixed gets a reference to the given float64 and assigns it to the CashInFixed field.
+func (o *GetUser200ResponseServiceFee) SetCashInFixed(v float64) {
 	o.CashInFixed = &v
 }
 
 // GetCashInPercent returns the CashInPercent field value if set, zero value otherwise.
-func (o *GetUser200ResponseServiceFee) GetCashInPercent() float32 {
+func (o *GetUser200ResponseServiceFee) GetCashInPercent() float64 {
 	if o == nil || IsNil(o.CashInPercent) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.CashInPercent
@@ -137,7 +137,7 @@ func (o *GetUser200ResponseServiceFee) GetCashInPercent() float32 {
 
 // GetCashInPercentOk returns a tuple with the CashInPercent field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GetUser200ResponseServiceFee) GetCashInPercentOk() (*float32, bool) {
+func (o *GetUser200ResponseServiceFee) GetCashInPercentOk() (*float64, bool) {
 	if o == nil || IsNil(o.CashInPercent) {
 		return nil, false
 	}
@@ -153,15 +153,15 @@ func (o *GetUser200ResponseServiceFee) HasCashInPercent() bool {
 	return false
 }
 
-// SetCashInPercent gets a reference to the given float32 and assigns it to the CashInPercent field.
-func (o *GetUser200ResponseServiceFee) SetCashInPercent(v float32) {
+// SetCashInPercent gets a reference to the given float64 and assigns it to the CashInPercent field.
+func (o *GetUser200ResponseServiceFee) SetCashInPercent(v float64) {
 	o.CashInPercent = &v
 }
 
 // GetCashOutMinimum returns the CashOutMinimum field value if set, zero value otherwise.
-func (o *GetUser200ResponseServiceFee) GetCashOutMinimum() float32 {
+func (o *GetUser200ResponseServiceFee) GetCashOutMinimum() float64 {
 	if o == nil || IsNil(o.CashOutMinimum) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.CashOutMinimum
@@ -169,7 +169,7 @@ func (o *GetUser200ResponseServiceFee) GetCashOutMinimum() float32 {
 
 // GetCashOutMinimumOk returns a tuple with the CashOutMinimum field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GetUser200ResponseServiceFee) GetCashOutMinimumOk() (*float32, bool) {
+func (o *GetUser200ResponseServiceFee) GetCashOutMinimumOk() (*float64, bool) {
 	if o == nil || IsNil(o.CashOutMinimum) {
 		return nil, false
 	}
@@ -185,15 +185,15 @@ func (o *GetUser200ResponseServiceFee) HasCashOutMinimum() bool {
 	return false
 }
 
-// SetCashOutMinimum gets a reference to the given float32 and assigns it to the CashOutMinimum field.
-func (o *GetUser200ResponseServiceFee) SetCashOutMinimum(v float32) {
+// SetCashOutMinimum gets a reference to the given float64 and assigns it to the CashOutMinimum field.
+func (o *GetUser200ResponseServiceFee) SetCashOutMinimum(v float64) {
 	o.CashOutMinimum = &v
 }
 
 // GetCashOutFixed returns the CashOutFixed field value if set, zero value otherwise.
-func (o *GetUser200ResponseServiceFee) GetCashOutFixed() float32 {
+func (o *GetUser200ResponseServiceFee) GetCashOutFixed() float64 {
 	if o == nil || IsNil(o.CashOutFixed) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.CashOutFixed
@@ -201,7 +201,7 @@ func (o *GetUser200ResponseServiceFee) GetCashOutFixed() float32 {
 
 // GetCashOutFixedOk returns a tuple with the CashOutFixed field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GetUser200ResponseServiceFee) GetCashOutFixedOk() (*float32, bool) {
+func (o *GetUser200ResponseServiceFee) GetCashOutFixedOk() (*float64, bool) {
 	if o == nil || IsNil(o.CashOutFixed) {
 		return nil, false
 	}
@@ -217,15 +217,15 @@ func (o *GetUser200ResponseServiceFee) HasCashOutFixed() bool {
 	return false
 }
 
-// SetCashOutFixed gets a reference to the given float32 and assigns it to the CashOutFixed field.
-func (o *GetUser200ResponseServiceFee) SetCashOutFixed(v float32) {
+// SetCashOutFixed gets a reference to the given float64 and assigns it to the CashOutFixed field.
+func (o *GetUser200ResponseServiceFee) SetCashOutFixed(v float64) {
 	o.CashOutFixed = &v
 }
 
 // GetCashOutPercent returns the CashOutPercent field value if set, zero value otherwise.
-func (o *GetUser200ResponseServiceFee) GetCashOutPercent() float32 {
+func (o *GetUser200ResponseServiceFee) GetCashOutPercent() float64 {
 	if o == nil || IsNil(o.CashOutPercent) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.CashOutPercent
@@ -233,7 +233,7 @@ func (o *GetUser200ResponseServiceFee) GetCashOutPercent() float32 {
 
 // GetCashOutPercentOk returns a tuple with the CashOutPercent field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GetUser200ResponseServiceFee) GetCashOutPercentOk() (*float32, bool) {
+func (o *GetUser200ResponseServiceFee) GetCashOutPercentOk() (*float64, bool) {
 	if o == nil || IsNil(o.CashOutPercent) {
 		return nil, false
 	}
@@ -249,15 +249,15 @@ func (o *GetUser200ResponseServiceFee) HasCashOutPercent() bool {
 	return false
 }
 
-// SetCashOutPercent gets a reference to the given float32 and assigns it to the CashOutPercent field.
-func (o *GetUser200ResponseServiceFee) SetCashOutPercent(v float32) {
+// SetCashOutPercent gets a reference to the given float64 and assigns it to the CashOutPercent field.
+func (o *GetUser200ResponseServiceFee) SetCashOutPercent(v float64) {
 	o.CashOutPercent = &v
 }
 
 // GetInternalTransferOutMinimum returns the InternalTransferOutMinimum field value if set, zero value otherwise.
-func (o *GetUser200ResponseServiceFee) GetInternalTransferOutMinimum() float32 {
+func (o *GetUser200ResponseServiceFee) GetInternalTransferOutMinimum() float64 {
 	if o == nil || IsNil(o.InternalTransferOutMinimum) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.InternalTransferOutMinimum
@@ -265,7 +265,7 @@ func (o *GetUser200ResponseServiceFee) GetInternalTransferOutMinimum() float32 {
 
 // GetInternalTransferOutMinimumOk returns a tuple with the InternalTransferOutMinimum field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GetUser200ResponseServiceFee) GetInternalTransferOutMinimumOk() (*float32, bool) {
+func (o *GetUser200ResponseServiceFee) GetInternalTransferOutMinimumOk() (*float64, bool) {
 	if o == nil || IsNil(o.InternalTransferOutMinimum) {
 		return nil, false
 	}
@@ -281,15 +281,15 @@ func (o *GetUser200ResponseServiceFee) HasInternalTransferOutMinimum() bool {
 	return false
 }
 
-// SetInternalTransferOutMinimum gets a reference to the given float32 and assigns it to the InternalTransferOutMinimum field.
-func (o *GetUser200ResponseServiceFee) SetInternalTransferOutMinimum(v float32) {
+// SetInternalTransferOutMinimum gets a reference to the given float64 and assigns it to the InternalTransferOutMinimum field.
+func (o *GetUser200ResponseServiceFee) SetInternalTransferOutMinimum(v float64) {
 	o.InternalTransferOutMinimum = &v
 }
 
 // GetInternalTransferOutFixed returns the InternalTransferOutFixed field value if set, zero value otherwise.
-func (o *GetUser200ResponseServiceFee) GetInternalTransferOutFixed() float32 {
+func (o *GetUser200ResponseServiceFee) GetInternalTransferOutFixed() float64 {
 	if o == nil || IsNil(o.InternalTransferOutFixed) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.InternalTransferOutFixed
@@ -297,7 +297,7 @@ func (o *GetUser200ResponseServiceFee) GetInternalTransferOutFixed() float32 {
 
 // GetInternalTransferOutFixedOk returns a tuple with the InternalTransferOutFixed field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GetUser200ResponseServiceFee) GetInternalTransferOutFixedOk() (*float32, bool) {
+func (o *GetUser200ResponseServiceFee) GetInternalTransferOutFixedOk() (*float64, bool) {
 	if o == nil || IsNil(o.InternalTransferOutFixed) {
 		return nil, false
 	}
@@ -313,15 +313,15 @@ func (o *GetUser200ResponseServiceFee) HasInternalTransferOutFixed() bool {
 	return false
 }
 
-// SetInternalTransferOutFixed gets a reference to the given float32 and assigns it to the InternalTransferOutFixed field.
-func (o *GetUser200ResponseServiceFee) SetInternalTransferOutFixed(v float32) {
+// SetInternalTransferOutFixed gets a reference to the given float64 and assigns it to the InternalTransferOutFixed field.
+func (o *GetUser200ResponseServiceFee) SetInternalTransferOutFixed(v float64) {
 	o.InternalTransferOutFixed = &v
 }
 
 // GetInternalTransferOutPercent returns the InternalTransferOutPercent field value if set, zero value otherwise.
-func (o *GetUser200ResponseServiceFee) GetInternalTransferOutPercent() float32 {
+func (o *GetUser200ResponseServiceFee) GetInternalTransferOutPercent() float64 {
 	if o == nil || IsNil(o.InternalTransferOutPercent) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.InternalTransferOutPercent
@@ -329,7 +329,7 @@ func (o *GetUser200ResponseServiceFee) GetInternalTransferOutPercent() float32 {
 
 // GetInternalTransferOutPercentOk returns a tuple with the InternalTransferOutPercent field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GetUser200ResponseServiceFee) GetInternalTransferOutPercentOk() (*float32, bool) {
+func (o *GetUser200ResponseServiceFee) GetInternalTransferOutPercentOk() (*float64, bool) {
 	if o == nil || IsNil(o.InternalTransferOutPercent) {
 		return nil, false
 	}
@@ -345,15 +345,15 @@ func (o *GetUser200ResponseServiceFee) HasInternalTransferOutPercent() bool {
 	return false
 }
 
-// SetInternalTransferOutPercent gets a reference to the given float32 and assigns it to the InternalTransferOutPercent field.
-func (o *GetUser200ResponseServiceFee) SetInternalTransferOutPercent(v float32) {
+// SetInternalTransferOutPercent gets a reference to the given float64 and assigns it to the InternalTransferOutPercent field.
+func (o *GetUser200ResponseServiceFee) SetInternalTransferOutPercent(v float64) {
 	o.InternalTransferOutPercent = &v
 }
 
 // GetInternalTransferInMinimum returns the InternalTransferInMinimum field value if set, zero value otherwise.
-func (o *GetUser200ResponseServiceFee) GetInternalTransferInMinimum() float32 {
+func (o *GetUser200ResponseServiceFee) GetInternalTransferInMinimum() float64 {
 	if o == nil || IsNil(o.InternalTransferInMinimum) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.InternalTransferInMinimum
@@ -361,7 +361,7 @@ func (o *GetUser200ResponseServiceFee) GetInternalTransferInMinimum() float32 {
 
 // GetInternalTransferInMinimumOk returns a tuple with the InternalTransferInMinimum field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GetUser200ResponseServiceFee) GetInternalTransferInMinimumOk() (*float32, bool) {
+func (o *GetUser200ResponseServiceFee) GetInternalTransferInMinimumOk() (*float64, bool) {
 	if o == nil || IsNil(o.InternalTransferInMinimum) {
 		return nil, false
 	}
@@ -377,15 +377,15 @@ func (o *GetUser200ResponseServiceFee) HasInternalTransferInMinimum() bool {
 	return false
 }
 
-// SetInternalTransferInMinimum gets a reference to the given float32 and assigns it to the InternalTransferInMinimum field.
-func (o *GetUser200ResponseServiceFee) SetInternalTransferInMinimum(v float32) {
+// SetInternalTransferInMinimum gets a reference to the given float64 and assigns it to the InternalTransferInMinimum field.
+func (o *GetUser200ResponseServiceFee) SetInternalTransferInMinimum(v float64) {
 	o.InternalTransferInMinimum = &v
 }
 
 // GetInternalTransferInFixed returns the InternalTransferInFixed field value if set, zero value otherwise.
-func (o *GetUser200ResponseServiceFee) GetInternalTransferInFixed() float32 {
+func (o *GetUser200ResponseServiceFee) GetInternalTransferInFixed() float64 {
 	if o == nil || IsNil(o.InternalTransferInFixed) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.InternalTransferInFixed
@@ -393,7 +393,7 @@ func (o *GetUser200ResponseServiceFee) GetInternalTransferInFixed() float32 {
 
 // GetInternalTransferInFixedOk returns a tuple with the InternalTransferInFixed field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GetUser200ResponseServiceFee) GetInternalTransferInFixedOk() (*float32, bool) {
+func (o *GetUser200ResponseServiceFee) GetInternalTransferInFixedOk() (*float64, bool) {
 	if o == nil || IsNil(o.InternalTransferInFixed) {
 		return nil, false
 	}
@@ -409,15 +409,15 @@ func (o *GetUser200ResponseServiceFee) HasInternalTransferInFixed() bool {
 	return false
 }
 
-// SetInternalTransferInFixed gets a reference to the given float32 and assigns it to the InternalTransferInFixed field.
-func (o *GetUser200ResponseServiceFee) SetInternalTransferInFixed(v float32) {
+// SetInternalTransferInFixed gets a reference to the given float64 and assigns it to the InternalTransferInFixed field.
+func (o *GetUser200ResponseServiceFee) SetInternalTransferInFixed(v float64) {
 	o.InternalTransferInFixed = &v
 }
 
 // GetInternalTransferInPercent returns the InternalTransferInPercent field value if set, zero value otherwise.
-func (o *GetUser200ResponseServiceFee) GetInternalTransferInPercent() float32 {
+func (o *GetUser200ResponseServiceFee) GetInternalTransferInPercent() float64 {
 	if o == nil || IsNil(o.InternalTransferInPercent) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.InternalTransferInPercent
@@ -425,7 +425,7 @@ func (o *GetUser200ResponseServiceFee) GetInternalTransferInPercent() float32 {
 
 // GetInternalTransferInPercentOk returns a tuple with the InternalTransferInPercent field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GetUser200ResponseServiceFee) GetInternalTransferInPercentOk() (*float32, bool) {
+func (o *GetUser200ResponseServiceFee) GetInternalTransferInPercentOk() (*float64, bool) {
 	if o == nil || IsNil(o.InternalTransferInPercent) {
 		return nil, false
 	}
@@ -441,8 +441,8 @@ func (o *GetUser200ResponseServiceFee) HasInternalTransferInPercent() bool {
 	return false
 }
 
-// SetInternalTransferInPercent gets a reference to the given float32 and assigns it to the InternalTransferInPercent field.
-func (o *GetUser200ResponseServiceFee) SetInternalTransferInPercent(v float32) {
+// SetInternalTransferInPercent gets a reference to the given float64 and assigns it to the InternalTransferInPercent field.
+func (o *GetUser200ResponseServiceFee) SetInternalTransferInPercent(v float64) {
 	o.InternalTransferInPercent = &v
 }
 

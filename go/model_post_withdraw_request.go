@@ -22,7 +22,7 @@ var _ MappedNullable = &PostWithdrawRequest{}
 // PostWithdrawRequest struct for PostWithdrawRequest
 type PostWithdrawRequest struct {
 	// Valor em BRL, com no máximo 2 casas decimais. Mínimo de 0,01.
-	Amount float32 `json:"amount"`
+	Amount float64 `json:"amount"`
 	// Chave Pix de destino no formato do pixType: CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas) com dígitos verificadores válidos e sem pontuação, celular como +55 seguido de DDD e número, e-mail ou chave aleatória (EVP).
 	PixKey string `json:"pixKey"`
 	// Tipo da chave Pix.
@@ -43,7 +43,7 @@ type _PostWithdrawRequest PostWithdrawRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewPostWithdrawRequest(amount float32, pixKey string, pixType string) *PostWithdrawRequest {
+func NewPostWithdrawRequest(amount float64, pixKey string, pixType string) *PostWithdrawRequest {
 	this := PostWithdrawRequest{}
 	this.Amount = amount
 	this.PixKey = pixKey
@@ -60,9 +60,9 @@ func NewPostWithdrawRequestWithDefaults() *PostWithdrawRequest {
 }
 
 // GetAmount returns the Amount field value
-func (o *PostWithdrawRequest) GetAmount() float32 {
+func (o *PostWithdrawRequest) GetAmount() float64 {
 	if o == nil {
-		var ret float32
+		var ret float64
 		return ret
 	}
 
@@ -71,7 +71,7 @@ func (o *PostWithdrawRequest) GetAmount() float32 {
 
 // GetAmountOk returns a tuple with the Amount field value
 // and a boolean to check if the value has been set.
-func (o *PostWithdrawRequest) GetAmountOk() (*float32, bool) {
+func (o *PostWithdrawRequest) GetAmountOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -79,7 +79,7 @@ func (o *PostWithdrawRequest) GetAmountOk() (*float32, bool) {
 }
 
 // SetAmount sets field value
-func (o *PostWithdrawRequest) SetAmount(v float32) {
+func (o *PostWithdrawRequest) SetAmount(v float64) {
 	o.Amount = v
 }
 

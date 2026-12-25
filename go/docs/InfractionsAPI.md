@@ -40,8 +40,8 @@ func main() {
 	type_ := "REFUND_REQUEST" // string | Tipo da infração, vários separados por vírgula.  `REFUND_REQUEST` `FRAUD` `REFUND_CANCELLED` (optional)
 	endToEndId := "E00000000202508172159kZ8dQ2mNb1x" // string | ID end-to-end do Pix. (optional)
 	transactionId := "PAYZU20260814T6NX1CV9MK000000" // string | ID da transação. (optional)
-	amountMin := float32(10.9) // float32 | Valor mínimo. (optional)
-	amountMax := float32(500) // float32 | Valor máximo. (optional)
+	amountMin := float64(10.9) // float64 | Valor mínimo. (optional)
+	amountMax := float64(500) // float64 | Valor máximo. (optional)
 	analysisResult := "AGREED" // string | AnalysisResult separados por vírgula: AGREED, DISAGREED. (optional)
 	reportedBy := "DEBITED_PARTICIPANT" // string | Quem abriu a infração, vários separados por vírgula.  `DEBITED_PARTICIPANT` `CREDITED_PARTICIPANT` (optional)
 	participantDocument := "12345678901" // string | CPF ou CNPJ do participante. (optional)
@@ -88,8 +88,8 @@ Name | Type | Description  | Notes
  **type_** | **string** | Tipo da infração, vários separados por vírgula.  &#x60;REFUND_REQUEST&#x60; &#x60;FRAUD&#x60; &#x60;REFUND_CANCELLED&#x60; | 
  **endToEndId** | **string** | ID end-to-end do Pix. | 
  **transactionId** | **string** | ID da transação. | 
- **amountMin** | **float32** | Valor mínimo. | 
- **amountMax** | **float32** | Valor máximo. | 
+ **amountMin** | **float64** | Valor mínimo. | 
+ **amountMax** | **float64** | Valor máximo. | 
  **analysisResult** | **string** | AnalysisResult separados por vírgula: AGREED, DISAGREED. | 
  **reportedBy** | **string** | Quem abriu a infração, vários separados por vírgula.  &#x60;DEBITED_PARTICIPANT&#x60; &#x60;CREDITED_PARTICIPANT&#x60; | 
  **participantDocument** | **string** | CPF ou CNPJ do participante. | 

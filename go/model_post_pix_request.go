@@ -22,7 +22,7 @@ var _ MappedNullable = &PostPixRequest{}
 // PostPixRequest struct for PostPixRequest
 type PostPixRequest struct {
 	// Valor da cobrança, em reais, com no máximo 2 casas decimais.
-	Amount float32 `json:"amount"`
+	Amount float64 `json:"amount"`
 	// URL para notificações da transação: http ou https, pública, sem usuário e senha e sem IPv6 literal.
 	CallbackUrl *string `json:"callbackUrl,omitempty" validate:"regexp=^https?:\\/\\/"`
 	// Nome usado para montar a cobrança.
@@ -45,7 +45,7 @@ type _PostPixRequest PostPixRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewPostPixRequest(amount float32) *PostPixRequest {
+func NewPostPixRequest(amount float64) *PostPixRequest {
 	this := PostPixRequest{}
 	this.Amount = amount
 	return &this
@@ -60,9 +60,9 @@ func NewPostPixRequestWithDefaults() *PostPixRequest {
 }
 
 // GetAmount returns the Amount field value
-func (o *PostPixRequest) GetAmount() float32 {
+func (o *PostPixRequest) GetAmount() float64 {
 	if o == nil {
-		var ret float32
+		var ret float64
 		return ret
 	}
 
@@ -71,7 +71,7 @@ func (o *PostPixRequest) GetAmount() float32 {
 
 // GetAmountOk returns a tuple with the Amount field value
 // and a boolean to check if the value has been set.
-func (o *PostPixRequest) GetAmountOk() (*float32, bool) {
+func (o *PostPixRequest) GetAmountOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -79,7 +79,7 @@ func (o *PostPixRequest) GetAmountOk() (*float32, bool) {
 }
 
 // SetAmount sets field value
-func (o *PostPixRequest) SetAmount(v float32) {
+func (o *PostPixRequest) SetAmount(v float64) {
 	o.Amount = v
 }
 

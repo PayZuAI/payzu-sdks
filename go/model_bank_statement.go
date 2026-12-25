@@ -23,7 +23,7 @@ type BankStatement struct {
 	// Identificador do lançamento de saldo.
 	Id *string `json:"id,omitempty"`
 	// Valor do lançamento.
-	Amount *float32 `json:"amount,omitempty"`
+	Amount *float64 `json:"amount,omitempty"`
 	// INCREMENT credita o saldo, DECREMENT debita.
 	Operation *string `json:"operation,omitempty"`
 	// Motivo do lançamento no extrato.
@@ -31,13 +31,13 @@ type BankStatement struct {
 	// Saldo movimentado: AVAILABLE ou BLOCKED.
 	BalanceType *string `json:"balanceType,omitempty"`
 	// Saldo livre para uso que a conta tinha, em reais, imediatamente antes deste lançamento.
-	PreviousBalanceAvailable *float32 `json:"previousBalanceAvailable,omitempty"`
+	PreviousBalanceAvailable *float64 `json:"previousBalanceAvailable,omitempty"`
 	// Saldo bloqueado antes do lançamento, em reais.
-	PreviousBalanceBlocked *float32 `json:"previousBalanceBlocked,omitempty"`
+	PreviousBalanceBlocked *float64 `json:"previousBalanceBlocked,omitempty"`
 	// Saldo disponível depois do lançamento, em reais.
-	NewBalanceAvailable *float32 `json:"newBalanceAvailable,omitempty"`
+	NewBalanceAvailable *float64 `json:"newBalanceAvailable,omitempty"`
 	// Saldo bloqueado depois do lançamento, em reais.
-	NewBalanceBlocked *float32 `json:"newBalanceBlocked,omitempty"`
+	NewBalanceBlocked *float64 `json:"newBalanceBlocked,omitempty"`
 	// Transação que originou o lançamento.
 	TransactionId NullableString `json:"transactionId,omitempty"`
 	// Infração relacionada ao lançamento.
@@ -98,9 +98,9 @@ func (o *BankStatement) SetId(v string) {
 }
 
 // GetAmount returns the Amount field value if set, zero value otherwise.
-func (o *BankStatement) GetAmount() float32 {
+func (o *BankStatement) GetAmount() float64 {
 	if o == nil || IsNil(o.Amount) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.Amount
@@ -108,7 +108,7 @@ func (o *BankStatement) GetAmount() float32 {
 
 // GetAmountOk returns a tuple with the Amount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BankStatement) GetAmountOk() (*float32, bool) {
+func (o *BankStatement) GetAmountOk() (*float64, bool) {
 	if o == nil || IsNil(o.Amount) {
 		return nil, false
 	}
@@ -124,8 +124,8 @@ func (o *BankStatement) HasAmount() bool {
 	return false
 }
 
-// SetAmount gets a reference to the given float32 and assigns it to the Amount field.
-func (o *BankStatement) SetAmount(v float32) {
+// SetAmount gets a reference to the given float64 and assigns it to the Amount field.
+func (o *BankStatement) SetAmount(v float64) {
 	o.Amount = &v
 }
 
@@ -226,9 +226,9 @@ func (o *BankStatement) SetBalanceType(v string) {
 }
 
 // GetPreviousBalanceAvailable returns the PreviousBalanceAvailable field value if set, zero value otherwise.
-func (o *BankStatement) GetPreviousBalanceAvailable() float32 {
+func (o *BankStatement) GetPreviousBalanceAvailable() float64 {
 	if o == nil || IsNil(o.PreviousBalanceAvailable) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.PreviousBalanceAvailable
@@ -236,7 +236,7 @@ func (o *BankStatement) GetPreviousBalanceAvailable() float32 {
 
 // GetPreviousBalanceAvailableOk returns a tuple with the PreviousBalanceAvailable field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BankStatement) GetPreviousBalanceAvailableOk() (*float32, bool) {
+func (o *BankStatement) GetPreviousBalanceAvailableOk() (*float64, bool) {
 	if o == nil || IsNil(o.PreviousBalanceAvailable) {
 		return nil, false
 	}
@@ -252,15 +252,15 @@ func (o *BankStatement) HasPreviousBalanceAvailable() bool {
 	return false
 }
 
-// SetPreviousBalanceAvailable gets a reference to the given float32 and assigns it to the PreviousBalanceAvailable field.
-func (o *BankStatement) SetPreviousBalanceAvailable(v float32) {
+// SetPreviousBalanceAvailable gets a reference to the given float64 and assigns it to the PreviousBalanceAvailable field.
+func (o *BankStatement) SetPreviousBalanceAvailable(v float64) {
 	o.PreviousBalanceAvailable = &v
 }
 
 // GetPreviousBalanceBlocked returns the PreviousBalanceBlocked field value if set, zero value otherwise.
-func (o *BankStatement) GetPreviousBalanceBlocked() float32 {
+func (o *BankStatement) GetPreviousBalanceBlocked() float64 {
 	if o == nil || IsNil(o.PreviousBalanceBlocked) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.PreviousBalanceBlocked
@@ -268,7 +268,7 @@ func (o *BankStatement) GetPreviousBalanceBlocked() float32 {
 
 // GetPreviousBalanceBlockedOk returns a tuple with the PreviousBalanceBlocked field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BankStatement) GetPreviousBalanceBlockedOk() (*float32, bool) {
+func (o *BankStatement) GetPreviousBalanceBlockedOk() (*float64, bool) {
 	if o == nil || IsNil(o.PreviousBalanceBlocked) {
 		return nil, false
 	}
@@ -284,15 +284,15 @@ func (o *BankStatement) HasPreviousBalanceBlocked() bool {
 	return false
 }
 
-// SetPreviousBalanceBlocked gets a reference to the given float32 and assigns it to the PreviousBalanceBlocked field.
-func (o *BankStatement) SetPreviousBalanceBlocked(v float32) {
+// SetPreviousBalanceBlocked gets a reference to the given float64 and assigns it to the PreviousBalanceBlocked field.
+func (o *BankStatement) SetPreviousBalanceBlocked(v float64) {
 	o.PreviousBalanceBlocked = &v
 }
 
 // GetNewBalanceAvailable returns the NewBalanceAvailable field value if set, zero value otherwise.
-func (o *BankStatement) GetNewBalanceAvailable() float32 {
+func (o *BankStatement) GetNewBalanceAvailable() float64 {
 	if o == nil || IsNil(o.NewBalanceAvailable) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.NewBalanceAvailable
@@ -300,7 +300,7 @@ func (o *BankStatement) GetNewBalanceAvailable() float32 {
 
 // GetNewBalanceAvailableOk returns a tuple with the NewBalanceAvailable field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BankStatement) GetNewBalanceAvailableOk() (*float32, bool) {
+func (o *BankStatement) GetNewBalanceAvailableOk() (*float64, bool) {
 	if o == nil || IsNil(o.NewBalanceAvailable) {
 		return nil, false
 	}
@@ -316,15 +316,15 @@ func (o *BankStatement) HasNewBalanceAvailable() bool {
 	return false
 }
 
-// SetNewBalanceAvailable gets a reference to the given float32 and assigns it to the NewBalanceAvailable field.
-func (o *BankStatement) SetNewBalanceAvailable(v float32) {
+// SetNewBalanceAvailable gets a reference to the given float64 and assigns it to the NewBalanceAvailable field.
+func (o *BankStatement) SetNewBalanceAvailable(v float64) {
 	o.NewBalanceAvailable = &v
 }
 
 // GetNewBalanceBlocked returns the NewBalanceBlocked field value if set, zero value otherwise.
-func (o *BankStatement) GetNewBalanceBlocked() float32 {
+func (o *BankStatement) GetNewBalanceBlocked() float64 {
 	if o == nil || IsNil(o.NewBalanceBlocked) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.NewBalanceBlocked
@@ -332,7 +332,7 @@ func (o *BankStatement) GetNewBalanceBlocked() float32 {
 
 // GetNewBalanceBlockedOk returns a tuple with the NewBalanceBlocked field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BankStatement) GetNewBalanceBlockedOk() (*float32, bool) {
+func (o *BankStatement) GetNewBalanceBlockedOk() (*float64, bool) {
 	if o == nil || IsNil(o.NewBalanceBlocked) {
 		return nil, false
 	}
@@ -348,8 +348,8 @@ func (o *BankStatement) HasNewBalanceBlocked() bool {
 	return false
 }
 
-// SetNewBalanceBlocked gets a reference to the given float32 and assigns it to the NewBalanceBlocked field.
-func (o *BankStatement) SetNewBalanceBlocked(v float32) {
+// SetNewBalanceBlocked gets a reference to the given float64 and assigns it to the NewBalanceBlocked field.
+func (o *BankStatement) SetNewBalanceBlocked(v float64) {
 	o.NewBalanceBlocked = &v
 }
 

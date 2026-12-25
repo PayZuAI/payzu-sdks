@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **Id** | Pointer to **string** | Identificador do registro de envio; há um registro por tentativa de callback da transação. | [optional] 
 **Url** | Pointer to **string** | Endereço que recebeu o callback: a callbackUrl da transação ou a URL do webhook cadastrado. | [optional] 
 **Status** | Pointer to **int32** | Código de status HTTP retornado pelo receptor | [optional] 
-**ResponseTime** | Pointer to **float32** | Tempo de ida e volta em ms | [optional] 
+**ResponseTime** | Pointer to **float64** | Tempo de ida e volta em ms | [optional] 
 **CreatedAt** | Pointer to **time.Time** | Data e hora em que a tentativa de envio do callback foi registrada. | [optional] 
 
 ## Methods
@@ -106,20 +106,20 @@ HasStatus returns a boolean if a field has been set.
 
 ### GetResponseTime
 
-`func (o *GetUserTransactionById200ResponseAllOfCallbackLogInner) GetResponseTime() float32`
+`func (o *GetUserTransactionById200ResponseAllOfCallbackLogInner) GetResponseTime() float64`
 
 GetResponseTime returns the ResponseTime field if non-nil, zero value otherwise.
 
 ### GetResponseTimeOk
 
-`func (o *GetUserTransactionById200ResponseAllOfCallbackLogInner) GetResponseTimeOk() (*float32, bool)`
+`func (o *GetUserTransactionById200ResponseAllOfCallbackLogInner) GetResponseTimeOk() (*float64, bool)`
 
 GetResponseTimeOk returns a tuple with the ResponseTime field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetResponseTime
 
-`func (o *GetUserTransactionById200ResponseAllOfCallbackLogInner) SetResponseTime(v float32)`
+`func (o *GetUserTransactionById200ResponseAllOfCallbackLogInner) SetResponseTime(v float64)`
 
 SetResponseTime sets ResponseTime field to given value.
 

@@ -25,7 +25,7 @@ type CallbackDetail struct {
 	// URL do webhook que recebeu o callback
 	Url *string `json:"url,omitempty"`
 	// Código de status HTTP da resposta
-	Status *float32 `json:"status,omitempty"`
+	Status *float64 `json:"status,omitempty"`
 	// ID da transação relacionada
 	TransactionId *string `json:"transactionId,omitempty"`
 	// Data e hora em que o log do callback foi criado
@@ -37,7 +37,7 @@ type CallbackDetail struct {
 	// Cabeçalhos da resposta (JSON interpretado). Quando o conteúdo não é JSON válido, vem como `{ \"raw\": \"<texto>\" }`.
 	ResponseHeaders map[string]interface{} `json:"responseHeaders,omitempty"`
 	// Tempo de ida e volta do webhook em milissegundos
-	ResponseTime *float32 `json:"responseTime,omitempty"`
+	ResponseTime *float64 `json:"responseTime,omitempty"`
 }
 
 // NewCallbackDetail instantiates a new CallbackDetail object
@@ -122,9 +122,9 @@ func (o *CallbackDetail) SetUrl(v string) {
 }
 
 // GetStatus returns the Status field value if set, zero value otherwise.
-func (o *CallbackDetail) GetStatus() float32 {
+func (o *CallbackDetail) GetStatus() float64 {
 	if o == nil || IsNil(o.Status) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.Status
@@ -132,7 +132,7 @@ func (o *CallbackDetail) GetStatus() float32 {
 
 // GetStatusOk returns a tuple with the Status field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *CallbackDetail) GetStatusOk() (*float32, bool) {
+func (o *CallbackDetail) GetStatusOk() (*float64, bool) {
 	if o == nil || IsNil(o.Status) {
 		return nil, false
 	}
@@ -148,8 +148,8 @@ func (o *CallbackDetail) HasStatus() bool {
 	return false
 }
 
-// SetStatus gets a reference to the given float32 and assigns it to the Status field.
-func (o *CallbackDetail) SetStatus(v float32) {
+// SetStatus gets a reference to the given float64 and assigns it to the Status field.
+func (o *CallbackDetail) SetStatus(v float64) {
 	o.Status = &v
 }
 
@@ -314,9 +314,9 @@ func (o *CallbackDetail) SetResponseHeaders(v map[string]interface{}) {
 }
 
 // GetResponseTime returns the ResponseTime field value if set, zero value otherwise.
-func (o *CallbackDetail) GetResponseTime() float32 {
+func (o *CallbackDetail) GetResponseTime() float64 {
 	if o == nil || IsNil(o.ResponseTime) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.ResponseTime
@@ -324,7 +324,7 @@ func (o *CallbackDetail) GetResponseTime() float32 {
 
 // GetResponseTimeOk returns a tuple with the ResponseTime field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *CallbackDetail) GetResponseTimeOk() (*float32, bool) {
+func (o *CallbackDetail) GetResponseTimeOk() (*float64, bool) {
 	if o == nil || IsNil(o.ResponseTime) {
 		return nil, false
 	}
@@ -340,8 +340,8 @@ func (o *CallbackDetail) HasResponseTime() bool {
 	return false
 }
 
-// SetResponseTime gets a reference to the given float32 and assigns it to the ResponseTime field.
-func (o *CallbackDetail) SetResponseTime(v float32) {
+// SetResponseTime gets a reference to the given float64 and assigns it to the ResponseTime field.
+func (o *CallbackDetail) SetResponseTime(v float64) {
 	o.ResponseTime = &v
 }
 

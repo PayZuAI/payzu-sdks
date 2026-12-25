@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**BalanceAvailable** | Pointer to **float32** | Saldo livre para saques e transferências, em reais, da conta dona do token. | [optional] 
-**BalanceBlocked** | Pointer to **float32** | Saldo retido e indisponível, em reais. | [optional] 
+**BalanceAvailable** | Pointer to **float64** | Saldo livre para saques e transferências, em reais, da conta dona do token. | [optional] 
+**BalanceBlocked** | Pointer to **float64** | Saldo retido e indisponível, em reais. | [optional] 
 
 ## Methods
 
@@ -28,20 +28,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetBalanceAvailable
 
-`func (o *GetUserBalance200Response) GetBalanceAvailable() float32`
+`func (o *GetUserBalance200Response) GetBalanceAvailable() float64`
 
 GetBalanceAvailable returns the BalanceAvailable field if non-nil, zero value otherwise.
 
 ### GetBalanceAvailableOk
 
-`func (o *GetUserBalance200Response) GetBalanceAvailableOk() (*float32, bool)`
+`func (o *GetUserBalance200Response) GetBalanceAvailableOk() (*float64, bool)`
 
 GetBalanceAvailableOk returns a tuple with the BalanceAvailable field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetBalanceAvailable
 
-`func (o *GetUserBalance200Response) SetBalanceAvailable(v float32)`
+`func (o *GetUserBalance200Response) SetBalanceAvailable(v float64)`
 
 SetBalanceAvailable sets BalanceAvailable field to given value.
 
@@ -53,20 +53,20 @@ HasBalanceAvailable returns a boolean if a field has been set.
 
 ### GetBalanceBlocked
 
-`func (o *GetUserBalance200Response) GetBalanceBlocked() float32`
+`func (o *GetUserBalance200Response) GetBalanceBlocked() float64`
 
 GetBalanceBlocked returns the BalanceBlocked field if non-nil, zero value otherwise.
 
 ### GetBalanceBlockedOk
 
-`func (o *GetUserBalance200Response) GetBalanceBlockedOk() (*float32, bool)`
+`func (o *GetUserBalance200Response) GetBalanceBlockedOk() (*float64, bool)`
 
 GetBalanceBlockedOk returns a tuple with the BalanceBlocked field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetBalanceBlocked
 
-`func (o *GetUserBalance200Response) SetBalanceBlocked(v float32)`
+`func (o *GetUserBalance200Response) SetBalanceBlocked(v float64)`
 
 SetBalanceBlocked sets BalanceBlocked field to given value.
 

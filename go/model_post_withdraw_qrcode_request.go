@@ -24,7 +24,7 @@ type PostWithdrawQrcodeRequest struct {
 	// Payload do Pix QR Code (formato EMV).
 	QrCode string `json:"qrCode"`
 	// Valor em BRL, com no máximo 2 casas decimais. Opcional: sem ele, vale o valor do QR Code.
-	Amount *float32 `json:"amount,omitempty"`
+	Amount *float64 `json:"amount,omitempty"`
 	// URL para notificações da transação: http ou https, pública, sem usuário e senha e sem IPv6 literal.
 	CallbackUrl *string `json:"callbackUrl,omitempty" validate:"regexp=^https?:\\/\\/"`
 	// Descrição opcional para o pagamento.
@@ -80,9 +80,9 @@ func (o *PostWithdrawQrcodeRequest) SetQrCode(v string) {
 }
 
 // GetAmount returns the Amount field value if set, zero value otherwise.
-func (o *PostWithdrawQrcodeRequest) GetAmount() float32 {
+func (o *PostWithdrawQrcodeRequest) GetAmount() float64 {
 	if o == nil || IsNil(o.Amount) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.Amount
@@ -90,7 +90,7 @@ func (o *PostWithdrawQrcodeRequest) GetAmount() float32 {
 
 // GetAmountOk returns a tuple with the Amount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PostWithdrawQrcodeRequest) GetAmountOk() (*float32, bool) {
+func (o *PostWithdrawQrcodeRequest) GetAmountOk() (*float64, bool) {
 	if o == nil || IsNil(o.Amount) {
 		return nil, false
 	}
@@ -106,8 +106,8 @@ func (o *PostWithdrawQrcodeRequest) HasAmount() bool {
 	return false
 }
 
-// SetAmount gets a reference to the given float32 and assigns it to the Amount field.
-func (o *PostWithdrawQrcodeRequest) SetAmount(v float32) {
+// SetAmount gets a reference to the given float64 and assigns it to the Amount field.
+func (o *PostWithdrawQrcodeRequest) SetAmount(v float64) {
 	o.Amount = &v
 }
 

@@ -59,6 +59,7 @@ jobs:
       - run: go build ./...
       - run: go test ../tests/go/debug_test.go
       - run: go test ../tests/go/unknown_fields_test.go
+      - run: go test ../tests/go/amount_test.go
 
   php:
     runs-on: payzu-linux-repository

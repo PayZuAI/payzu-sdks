@@ -32,11 +32,15 @@ All URIs are relative to *{{basePath}}*
 // Import classes:
 import {{{invokerPackage}}}.ApiClient;
 import {{{invokerPackage}}}.ApiException;
-import {{{invokerPackage}}}.Configuration;{{#hasAuthMethods}}
-import {{{invokerPackage}}}.auth.*;{{/hasAuthMethods}}
-import {{{invokerPackage}}}.models.*;
+import {{{invokerPackage}}}.Configuration;
+import {{{modelPackage}}}.*;
 import {{{package}}}.{{{classname}}};{{#vendorExtensions.x-group-parameters}}
 import {{{package}}}.{{{classname}}}.*;{{/vendorExtensions.x-group-parameters}}
+import java.io.File;
+import java.math.BigDecimal;
+import java.net.URI;
+import java.time.*;
+import java.util.*;
 {{#asyncNative}}
 import java.util.concurrent.CompletableFuture;
 {{/asyncNative}}
@@ -46,22 +50,17 @@ public class Example {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.updateBaseUri("{{{basePath}}}");
         {{#hasAuthMethods}}
-        {{#authMethods}}{{#isBasic}}{{#isBasicBasic}}
-        // Configure HTTP basic authorization: {{{name}}}
-        HttpBasicAuth {{{name}}} = (HttpBasicAuth) defaultClient.getAuthentication("{{{name}}}");
-        {{{name}}}.setUsername("YOUR USERNAME");
-        {{{name}}}.setPassword("YOUR PASSWORD");{{/isBasicBasic}}{{#isBasicBearer}}
-        // Configure HTTP bearer authorization: {{{name}}}
-        HttpBearerAuth {{{name}}} = (HttpBearerAuth) defaultClient.getAuthentication("{{{name}}}");
-        {{{name}}}.setBearerToken("BEARER TOKEN");{{/isBasicBearer}}{{/isBasic}}{{#isApiKey}}
-        // Configure API key authorization: {{{name}}}
-        ApiKeyAuth {{{name}}} = (ApiKeyAuth) defaultClient.getAuthentication("{{{name}}}");
-        {{{name}}}.setApiKey("YOUR API KEY");
-        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
-        //{{{name}}}.setApiKeyPrefix("Token");{{/isApiKey}}{{#isOAuth}}
-        // Configure OAuth2 access token for authorization: {{{name}}}
-        OAuth {{{name}}} = (OAuth) defaultClient.getAuthentication("{{{name}}}");
-        {{{name}}}.setAccessToken("YOUR ACCESS TOKEN");{{/isOAuth}}
+        // Credential of the call. With more than one below, keep only the one you use.
+        {{#authMethods}}
+        {{#isBasicBearer}}
+        defaultClient.setRequestInterceptor(request -> request.header("Authorization", "Bearer YOUR KEY")); // {{{name}}}
+        {{/isBasicBearer}}
+        {{#isBasicBasic}}
+        defaultClient.setRequestInterceptor(request -> request.header("Authorization", "Basic " + Base64.getEncoder().encodeToString("USER:PASSWORD".getBytes()))); // {{{name}}}
+        {{/isBasicBasic}}
+        {{#isApiKey}}
+        defaultClient.setRequestInterceptor(request -> request.header("{{{keyParamName}}}", "YOUR KEY")); // {{{name}}}
+        {{/isApiKey}}
         {{/authMethods}}
         {{/hasAuthMethods}}
 
@@ -75,7 +74,7 @@ public class Example {
             {{/vendorExtensions.x-group-parameters}}
             {{#vendorExtensions.x-group-parameters}}
             {{#hasParams}}
-            API{{operationId}}Request request = API{{operationId}}Request.newBuilder(){{#allParams}}
+            API{{#lambda.titlecase}}{{operationId}}{{/lambda.titlecase}}Request request = API{{#lambda.titlecase}}{{operationId}}{{/lambda.titlecase}}Request.newBuilder(){{#allParams}}
                 .{{paramName}}({{paramName}}){{/allParams}}
                 .build();
             {{/hasParams}}
@@ -107,7 +106,7 @@ public class Example {
 {{#hasParams}}
 |    Name      |    Type       | Description   |     Notes    |
 |------------- | ------------- | ------------- | -------------|
-| {{operationId}}Request | [**API{{operationId}}Request**]({{classname}}.md#API{{operationId}}Request)|-|-|{{/hasParams}}
+| {{operationId}}Request | [**API{{#lambda.titlecase}}{{operationId}}{{/lambda.titlecase}}Request**]({{classname}}.md#API{{#lambda.titlecase}}{{operationId}}{{/lambda.titlecase}}Request)|-|-|{{/hasParams}}
 {{/vendorExtensions.x-group-parameters}}
 
 ### Return type
@@ -153,11 +152,15 @@ public class Example {
 import {{{invokerPackage}}}.ApiClient;
 import {{{invokerPackage}}}.ApiException;
 import {{{invokerPackage}}}.ApiResponse;
-import {{{invokerPackage}}}.Configuration;{{#hasAuthMethods}}
-import {{{invokerPackage}}}.auth.*;{{/hasAuthMethods}}
-import {{{invokerPackage}}}.models.*;
+import {{{invokerPackage}}}.Configuration;
+import {{{modelPackage}}}.*;
 import {{{package}}}.{{{classname}}};{{#vendorExtensions.x-group-parameters}}
 import {{{package}}}.{{{classname}}}.*;{{/vendorExtensions.x-group-parameters}}
+import java.io.File;
+import java.math.BigDecimal;
+import java.net.URI;
+import java.time.*;
+import java.util.*;
 {{#asyncNative}}
 import java.util.concurrent.CompletableFuture;
 {{/asyncNative}}
@@ -167,22 +170,17 @@ public class Example {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.updateBaseUri("{{{basePath}}}");
         {{#hasAuthMethods}}
-        {{#authMethods}}{{#isBasic}}{{#isBasicBasic}}
-        // Configure HTTP basic authorization: {{{name}}}
-        HttpBasicAuth {{{name}}} = (HttpBasicAuth) defaultClient.getAuthentication("{{{name}}}");
-        {{{name}}}.setUsername("YOUR USERNAME");
-        {{{name}}}.setPassword("YOUR PASSWORD");{{/isBasicBasic}}{{#isBasicBearer}}
-        // Configure HTTP bearer authorization: {{{name}}}
-        HttpBearerAuth {{{name}}} = (HttpBearerAuth) defaultClient.getAuthentication("{{{name}}}");
-        {{{name}}}.setBearerToken("BEARER TOKEN");{{/isBasicBearer}}{{/isBasic}}{{#isApiKey}}
-        // Configure API key authorization: {{{name}}}
-        ApiKeyAuth {{{name}}} = (ApiKeyAuth) defaultClient.getAuthentication("{{{name}}}");
-        {{{name}}}.setApiKey("YOUR API KEY");
-        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
-        //{{{name}}}.setApiKeyPrefix("Token");{{/isApiKey}}{{#isOAuth}}
-        // Configure OAuth2 access token for authorization: {{{name}}}
-        OAuth {{{name}}} = (OAuth) defaultClient.getAuthentication("{{{name}}}");
-        {{{name}}}.setAccessToken("YOUR ACCESS TOKEN");{{/isOAuth}}
+        // Credential of the call. With more than one below, keep only the one you use.
+        {{#authMethods}}
+        {{#isBasicBearer}}
+        defaultClient.setRequestInterceptor(request -> request.header("Authorization", "Bearer YOUR KEY")); // {{{name}}}
+        {{/isBasicBearer}}
+        {{#isBasicBasic}}
+        defaultClient.setRequestInterceptor(request -> request.header("Authorization", "Basic " + Base64.getEncoder().encodeToString("USER:PASSWORD".getBytes()))); // {{{name}}}
+        {{/isBasicBasic}}
+        {{#isApiKey}}
+        defaultClient.setRequestInterceptor(request -> request.header("{{{keyParamName}}}", "YOUR KEY")); // {{{name}}}
+        {{/isApiKey}}
         {{/authMethods}}
         {{/hasAuthMethods}}
 
@@ -196,7 +194,7 @@ public class Example {
             {{/vendorExtensions.x-group-parameters}}
             {{#vendorExtensions.x-group-parameters}}
             {{#hasParams}}
-            API{{operationId}}Request request = API{{operationId}}Request.newBuilder(){{#allParams}}
+            API{{#lambda.titlecase}}{{operationId}}{{/lambda.titlecase}}Request request = API{{#lambda.titlecase}}{{operationId}}{{/lambda.titlecase}}Request.newBuilder(){{#allParams}}
                 .{{paramName}}({{paramName}}){{/allParams}}
                 .build();
             {{/hasParams}}
@@ -239,7 +237,7 @@ public class Example {
 {{#hasParams}}
 |    Name      |    Type       | Description   |     Notes    |
 |------------- | ------------- | ------------- | -------------|
-| {{operationId}}Request | [**API{{operationId}}Request**]({{classname}}.md#API{{operationId}}Request)|-|-|{{/hasParams}}
+| {{operationId}}Request | [**API{{#lambda.titlecase}}{{operationId}}{{/lambda.titlecase}}Request**]({{classname}}.md#API{{#lambda.titlecase}}{{operationId}}{{/lambda.titlecase}}Request)|-|-|{{/hasParams}}
 {{/vendorExtensions.x-group-parameters}}
 
 ### Return type
@@ -266,8 +264,8 @@ public class Example {
 {{/responses.0}}
 {{#vendorExtensions.x-group-parameters}}{{#hasParams}}
 
-<a id="API{{operationId}}Request"></a>
-## API{{operationId}}Request
+<a id="API{{#lambda.titlecase}}{{operationId}}{{/lambda.titlecase}}Request"></a>
+## API{{#lambda.titlecase}}{{operationId}}{{/lambda.titlecase}}Request
 ### Properties
 {{#allParams}}{{#-last}}
 |     Name      |    Type       | Description   |     Notes    |

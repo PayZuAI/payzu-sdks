@@ -46,6 +46,9 @@ fs.writeFileSync(path, JSON.stringify(composer, null, 4) + '\n');
 # Por padrão, o modelo em Go recusa a resposta inteira quando a API acrescenta um campo.
 perl -ni -e 'print unless /decoder\.DisallowUnknownFields\(\)/' go/model_*.go
 
+# Por padrão, o texto do formulário com arquivo sai do Java em ISO-8859-1, e o envio sem arquivo quebra.
+perl -pi -e 's/i < (\w+)\.size\(\)/$1 != null && i < $1.size()/; s/(addTextBody\(.*\.toString\(\))\)/$1, org.apache.http.entity.ContentType.TEXT_PLAIN.withCharset(java.nio.charset.StandardCharsets.UTF_8))/' java/src/main/java/br/com/payzu/pix/api/*.java
+
 # Por padrão, o PHP envia 1 e 0 nos filtros de sim ou não, e a API só aceita true e false.
 perl -pi -e 's/(booleanFormatForQueryString = self::)BOOLEAN_FORMAT_INT/$1BOOLEAN_FORMAT_STRING/' php/lib/Configuration.php
 

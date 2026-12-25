@@ -10,6 +10,7 @@
 
 ### Outras mudanças
 
+- Go: um campo que o SDK ainda não conhece deixa de causar erro na leitura da resposta ou do aviso. Antes, o modelo inteiro era recusado com `json: unknown field`.
 - Go: atualize com `go get github.com/PayZuAI/payzu-sdks/go/v4@v4.4.0`.
 
 ## 4.3.0

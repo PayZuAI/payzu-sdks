@@ -137,7 +137,6 @@ func (o *WithdrawBatchFinishedEventSummaryRefused) UnmarshalJSON(data []byte) (e
 	varWithdrawBatchFinishedEventSummaryRefused := _WithdrawBatchFinishedEventSummaryRefused{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varWithdrawBatchFinishedEventSummaryRefused)
 
 	if err != nil {

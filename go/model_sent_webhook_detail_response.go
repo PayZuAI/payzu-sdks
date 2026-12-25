@@ -107,7 +107,6 @@ func (o *SentWebhookDetailResponse) UnmarshalJSON(data []byte) (err error) {
 	varSentWebhookDetailResponse := _SentWebhookDetailResponse{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varSentWebhookDetailResponse)
 
 	if err != nil {

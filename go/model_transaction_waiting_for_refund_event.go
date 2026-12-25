@@ -1297,7 +1297,6 @@ func (o *TransactionWaitingForRefundEvent) UnmarshalJSON(data []byte) (err error
 	varTransactionWaitingForRefundEvent := _TransactionWaitingForRefundEvent{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varTransactionWaitingForRefundEvent)
 
 	if err != nil {

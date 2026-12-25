@@ -144,7 +144,6 @@ func (o *GetUserWhitelistCnpj200ResponsePageInfo) UnmarshalJSON(data []byte) (er
 	varGetUserWhitelistCnpj200ResponsePageInfo := _GetUserWhitelistCnpj200ResponsePageInfo{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varGetUserWhitelistCnpj200ResponsePageInfo)
 
 	if err != nil {

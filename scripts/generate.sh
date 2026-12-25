@@ -42,3 +42,6 @@ composer.description = 'SDK oficial PHP da API PayZu Pix: depósitos, saques, tr
 composer.keywords = ['payzu', 'pix', 'pagamentos', 'payments', 'brasil', 'sdk', 'api'];
 fs.writeFileSync(path, JSON.stringify(composer, null, 4) + '\n');
 "
+
+# Por padrão, o modelo em Go recusa a resposta inteira quando a API acrescenta um campo.
+perl -ni -e 'print unless /decoder\.DisallowUnknownFields\(\)/' go/model_*.go

@@ -1334,7 +1334,6 @@ func (o *InfractionChangedEvent) UnmarshalJSON(data []byte) (err error) {
 	varInfractionChangedEvent := _InfractionChangedEvent{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varInfractionChangedEvent)
 
 	if err != nil {

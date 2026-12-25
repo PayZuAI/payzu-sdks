@@ -227,7 +227,6 @@ func (o *WebhookCreateRequest) UnmarshalJSON(data []byte) (err error) {
 	varWebhookCreateRequest := _WebhookCreateRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varWebhookCreateRequest)
 
 	if err != nil {

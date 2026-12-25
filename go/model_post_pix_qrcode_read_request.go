@@ -108,7 +108,6 @@ func (o *PostPixQrcodeReadRequest) UnmarshalJSON(data []byte) (err error) {
 	varPostPixQrcodeReadRequest := _PostPixQrcodeReadRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varPostPixQrcodeReadRequest)
 
 	if err != nil {

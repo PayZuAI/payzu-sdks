@@ -323,7 +323,6 @@ func (o *ResendWebhookCallbacksRequest) UnmarshalJSON(data []byte) (err error) {
 	varResendWebhookCallbacksRequest := _ResendWebhookCallbacksRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varResendWebhookCallbacksRequest)
 
 	if err != nil {

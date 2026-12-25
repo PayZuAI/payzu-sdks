@@ -212,7 +212,6 @@ func (o *PostUserReportRequest) UnmarshalJSON(data []byte) (err error) {
 	varPostUserReportRequest := _PostUserReportRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varPostUserReportRequest)
 
 	if err != nil {

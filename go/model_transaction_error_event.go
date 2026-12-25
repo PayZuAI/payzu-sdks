@@ -1297,7 +1297,6 @@ func (o *TransactionErrorEvent) UnmarshalJSON(data []byte) (err error) {
 	varTransactionErrorEvent := _TransactionErrorEvent{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varTransactionErrorEvent)
 
 	if err != nil {

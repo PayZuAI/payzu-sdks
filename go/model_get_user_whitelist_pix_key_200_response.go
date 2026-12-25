@@ -135,7 +135,6 @@ func (o *GetUserWhitelistPixKey200Response) UnmarshalJSON(data []byte) (err erro
 	varGetUserWhitelistPixKey200Response := _GetUserWhitelistPixKey200Response{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varGetUserWhitelistPixKey200Response)
 
 	if err != nil {

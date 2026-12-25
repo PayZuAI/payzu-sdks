@@ -1,7 +1,11 @@
 package amount_test
 
 import (
+	"context"
 	"encoding/json"
+	"net/http"
+	"net/http/httptest"
+	"net/url"
 	"testing"
 
 	pix "github.com/PayZuAI/payzu-sdks/go/v4"
@@ -44,5 +48,26 @@ func TestBatchNoticeKeepsItsCents(t *testing.T) {
 	}
 	if got := float64(notice.Summary.Processed.Amount); got != 150000.01 {
 		t.Errorf("summary amount = %v", got)
+	}
+}
+
+func TestAmountFilterKeepsItsCents(t *testing.T) {
+	var query url.Values
+	server := httptest.NewServer(http.HandlerFunc(func(_ http.ResponseWriter, r *http.Request) {
+		query = r.URL.Query()
+	}))
+	defer server.Close()
+
+	config := pix.NewConfiguration()
+	config.Servers = pix.ServerConfigurations{{URL: server.URL}}
+	client := pix.NewAPIClient(config)
+
+	for amount, want := range map[float64]string{
+		0.01: "0.01", 150000.01: "150000.01", 1000000: "1000000", 4999999.99: "4999999.99",
+	} {
+		_, _, _ = client.ReportsAPI.GetUserTransactions(context.Background()).Amount(amount).Execute()
+		if got := query.Get("amount"); got != want {
+			t.Errorf("amount = %s, want %s", got, want)
+		}
 	}
 }

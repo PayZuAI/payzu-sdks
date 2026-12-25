@@ -45,3 +45,10 @@ fs.writeFileSync(path, JSON.stringify(composer, null, 4) + '\n');
 
 # Por padrão, o modelo em Go recusa a resposta inteira quando a API acrescenta um campo.
 perl -ni -e 'print unless /decoder\.DisallowUnknownFields\(\)/' go/model_*.go
+
+# Por padrão, o PHP envia 1 e 0 nos filtros de sim ou não, e a API só aceita true e false.
+perl -pi -e 's/(booleanFormatForQueryString = self::)BOOLEAN_FORMAT_INT/$1BOOLEAN_FORMAT_STRING/' php/lib/Configuration.php
+
+# Por padrão, o Ruby e o Python enviam datas fora do ISO 8601: "2026-12-01 03:00:00 UTC" e "+0000", sem os dois-pontos.
+perl -pi -e 's/local_body\.to_json/format_times(local_body).to_json/' ruby/lib/payzu-pix/api_client.rb
+perl -0pi -e 's/\.strftime\(\s*self\.api_client\.configuration\.datetime_format\s*\)/.isoformat()/g' python/payzu_pix/api/*.py

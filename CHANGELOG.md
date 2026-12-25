@@ -1,5 +1,17 @@
 # Changelog
 
+## 4.4.2
+
+### Correção
+
+- Go: os filtros por valor nas consultas (`Amount`, `AmountMin`, `AmountMax`, `AmountFrom` e `AmountTo`) perdiam centavos a partir de R$ 131.072,00. Filtrar por `150000.01` buscava `150000.02`. O valor enviado e o valor lido já estavam certos na 4.4.1.
+- PHP: os filtros de data aceitam `\DateTime`, como a documentação indica. Antes, a chamada falhava com `Object of class DateTime could not be converted to string`. Data em texto continua funcionando.
+- PHP: os filtros e o corpo do pedido também aceitam `\DateTimeImmutable`. Antes, a data no corpo ia vazia.
+- PHP: os filtros de sim ou não vão como `true` e `false`. Antes, iam como `1` e `0`, e a API recusava `$has_qr_code`, `$has_error` e `$grouped`.
+- Python e Ruby: as datas vão no formato ISO 8601, como `2026-12-01T00:00:00-03:00`. Antes, os filtros de data em Python e em Ruby, e as datas no corpo do pedido em Ruby, saíam em outro formato, que o sandbox recusava.
+- Python: a opção `datetime_format` da configuração deixa de valer nos filtros de data.
+- Go: atualize com `go get github.com/PayZuAI/payzu-sdks/go/v4@v4.4.2`.
+
 ## 4.4.1
 
 ### Correção

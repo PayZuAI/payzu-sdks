@@ -43,6 +43,7 @@ jobs:
           python-version: '3.12'
       - run: pip install ./python
       - run: python -c "import payzu_pix; print(payzu_pix.__version__)"
+      - run: python -m unittest tests/python/test_dates.py
 
   go:
     runs-on: payzu-linux-repository
@@ -77,7 +78,7 @@ jobs:
       - run: composer validate --strict
       - run: composer install --no-interaction --no-progress
       - run: find lib -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
-      - run: php vendor/bin/phpunit ../tests/php/HttpDiagnosticsTest.php
+      - run: php vendor/bin/phpunit ../tests/php
 
   ruby:
     runs-on: payzu-linux-repository
@@ -100,6 +101,7 @@ jobs:
       - run: gem install payzu-pix-*.gem
       - run: ruby -e 'require "payzu-pix"; puts PayZuPix::VERSION'
       - run: ruby -I lib ../tests/ruby/debug_test.rb
+      - run: ruby -I lib ../tests/ruby/dates_test.rb
 
   java:
     runs-on: payzu-linux-repository

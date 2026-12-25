@@ -8,7 +8,7 @@ modelNameMappings:
 additionalProperties:
   gemName: payzu-pix
   moduleName: PayZuPix
-  gemVersion: 4.4.1
+  gemVersion: 4.4.2
   gemLicense: MIT
   gemAuthor: PayZu
   gemAuthorEmail: suporte@payzu.com.br

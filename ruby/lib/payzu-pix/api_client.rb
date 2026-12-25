@@ -183,8 +183,18 @@ module PayZuPix
       request.options.timeout        = config.timeout        if config.timeout
 
       request.url url
-      request.params = query_params
+      request.params = format_times(query_params)
       request
+    end
+
+    # Time#to_s is not a date-time of the API contract, which is ISO 8601.
+    def format_times(value)
+      case value
+      when Time, DateTime then value.iso8601(3)
+      when Array then value.map { |item| format_times(item) }
+      when Hash then value.transform_values { |item| format_times(item) }
+      else value
+      end
     end
 
     # Builds the HTTP request body
@@ -461,7 +471,7 @@ module PayZuPix
       else
         local_body = object_to_hash(model)
       end
-      local_body.to_json
+      format_times(local_body).to_json
     end
 
     # Convert object(non-array) to hash.

@@ -14,7 +14,7 @@ nameMappings:
 additionalProperties:
   enumUnknownDefaultCase: true
   packageName: payzupix
-  packageVersion: 4.4.1
+  packageVersion: 4.4.2
 globalProperties:
   apis: ""
   models: ""

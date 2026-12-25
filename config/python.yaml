@@ -4,7 +4,7 @@ templateDir: templates/python
 additionalProperties:
   packageName: payzu_pix
   projectName: payzu-pix
-  packageVersion: 4.4.1
+  packageVersion: 4.4.2
 globalProperties:
   apis: ""
   models: ""

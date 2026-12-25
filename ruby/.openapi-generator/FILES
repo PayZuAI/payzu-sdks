@@ -105,8 +105,8 @@ docs/WebhookWithSecret.md
 docs/WebhooksApi.md
 docs/WithdrawBatchFinishedEvent.md
 docs/WithdrawBatchFinishedEventSummary.md
-docs/WithdrawBatchFinishedEventSummaryPROCESSED.md
-docs/WithdrawBatchFinishedEventSummaryREFUSED.md
+docs/WithdrawBatchFinishedEventSummaryProcessed.md
+docs/WithdrawBatchFinishedEventSummaryRefused.md
 docs/WithdrawBatchItemRefusedEvent.md
 docs/WithdrawBatchItemRefusedEventRefusal.md
 docs/WithdrawalsApi.md

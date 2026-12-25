@@ -5,10 +5,12 @@ gitUserId: PayZuAI
 gitRepoId: payzu-sdks/go/v4
 nameMappings:
   hasSecret: HasSecretConfigured
+  PROCESSED: Processed
+  REFUSED: Refused
 additionalProperties:
   enumUnknownDefaultCase: true
   packageName: payzupix
-  packageVersion: 4.3.0
+  packageVersion: 4.4.0
 globalProperties:
   apis: ""
   models: ""

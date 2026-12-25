@@ -1,5 +1,18 @@
 # Changelog
 
+## 4.4.0
+
+### Novo
+
+- Avisos de lote de saques: `WebhookEventType` ganha `WITHDRAW_BATCH_ITEM_REFUSED`, enviado quando um item do lote é recusado e não vira saque, e `WITHDRAW_BATCH_FINISHED`, enviado quando todos os itens foram processados ou recusados.
+- Modelos `WithdrawBatchItemRefusedEvent`, com o motivo da recusa em `refusal`, e `WithdrawBatchFinishedEvent`, com a quantidade e o valor de cada situação em `summary`. São só modelos, para tipar o corpo que a PayZu envia ao seu endpoint: o SDK não chama essas rotas.
+- `transactionId`, `transaction` e `processedAt` não entram em `WithdrawBatchItemRefusedEvent`, porque são sempre nulos nesse aviso.
+
+### Outras mudanças
+
+- Go: um campo que o SDK ainda não conhece deixa de causar erro na leitura da resposta ou do aviso. Antes, o modelo inteiro era recusado com `json: unknown field`.
+- Go: atualize com `go get github.com/PayZuAI/payzu-sdks/go/v4@v4.4.0`.
+
 ## 4.3.0
 
 ### Sandbox

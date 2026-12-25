@@ -314,7 +314,6 @@ func (o *PostInternalTransferRequest) UnmarshalJSON(data []byte) (err error) {
 	varPostInternalTransferRequest := _PostInternalTransferRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varPostInternalTransferRequest)
 
 	if err != nil {

@@ -1,7 +1,7 @@
 
-# WithdrawBatchFinishedEventSummaryREFUSED
+# WithdrawBatchFinishedEventSummaryProcessed
 
-Itens recusados.
+Itens que viraram saque.
 
 ## Properties
 
@@ -13,13 +13,13 @@ Name | Type
 ## Example
 
 ```typescript
-import type { WithdrawBatchFinishedEventSummaryREFUSED } from 'payzu-pix'
+import type { WithdrawBatchFinishedEventSummaryProcessed } from 'payzu-pix'
 
 // TODO: Update the object below with actual values
 const example = {
   "count": null,
   "amount": null,
-} satisfies WithdrawBatchFinishedEventSummaryREFUSED
+} satisfies WithdrawBatchFinishedEventSummaryProcessed
 
 console.log(example)
 
@@ -28,7 +28,7 @@ const exampleJSON: string = JSON.stringify(example)
 console.log(exampleJSON)
 
 // Parse the JSON string back to an object
-const exampleParsed = JSON.parse(exampleJSON) as WithdrawBatchFinishedEventSummaryREFUSED
+const exampleParsed = JSON.parse(exampleJSON) as WithdrawBatchFinishedEventSummaryProcessed
 console.log(exampleParsed)
 ```
 

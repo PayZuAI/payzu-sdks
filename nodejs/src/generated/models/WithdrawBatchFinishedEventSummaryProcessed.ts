@@ -16,37 +16,37 @@ import { mapValues } from '../runtime.js';
 /**
  * Itens que viraram saque.
  * @export
- * @interface WithdrawBatchFinishedEventSummaryPROCESSED
+ * @interface WithdrawBatchFinishedEventSummaryProcessed
  */
-export interface WithdrawBatchFinishedEventSummaryPROCESSED {
+export interface WithdrawBatchFinishedEventSummaryProcessed {
     /**
      * Quantidade de itens.
      * @type {number}
-     * @memberof WithdrawBatchFinishedEventSummaryPROCESSED
+     * @memberof WithdrawBatchFinishedEventSummaryProcessed
      */
     count: number;
     /**
      * Soma dos itens, em reais.
      * @type {number}
-     * @memberof WithdrawBatchFinishedEventSummaryPROCESSED
+     * @memberof WithdrawBatchFinishedEventSummaryProcessed
      */
     amount: number;
 }
 
 /**
- * Check if a given object implements the WithdrawBatchFinishedEventSummaryPROCESSED interface.
+ * Check if a given object implements the WithdrawBatchFinishedEventSummaryProcessed interface.
  */
-export function instanceOfWithdrawBatchFinishedEventSummaryPROCESSED(value: object): value is WithdrawBatchFinishedEventSummaryPROCESSED {
+export function instanceOfWithdrawBatchFinishedEventSummaryProcessed(value: object): value is WithdrawBatchFinishedEventSummaryProcessed {
     if (!('count' in value) || value['count'] === undefined) return false;
     if (!('amount' in value) || value['amount'] === undefined) return false;
     return true;
 }
 
-export function WithdrawBatchFinishedEventSummaryPROCESSEDFromJSON(json: any): WithdrawBatchFinishedEventSummaryPROCESSED {
-    return WithdrawBatchFinishedEventSummaryPROCESSEDFromJSONTyped(json, false);
+export function WithdrawBatchFinishedEventSummaryProcessedFromJSON(json: any): WithdrawBatchFinishedEventSummaryProcessed {
+    return WithdrawBatchFinishedEventSummaryProcessedFromJSONTyped(json, false);
 }
 
-export function WithdrawBatchFinishedEventSummaryPROCESSEDFromJSONTyped(json: any, ignoreDiscriminator: boolean): WithdrawBatchFinishedEventSummaryPROCESSED {
+export function WithdrawBatchFinishedEventSummaryProcessedFromJSONTyped(json: any, ignoreDiscriminator: boolean): WithdrawBatchFinishedEventSummaryProcessed {
     if (json == null) {
         return json;
     }
@@ -57,11 +57,11 @@ export function WithdrawBatchFinishedEventSummaryPROCESSEDFromJSONTyped(json: an
     };
 }
 
-export function WithdrawBatchFinishedEventSummaryPROCESSEDToJSON(json: any): WithdrawBatchFinishedEventSummaryPROCESSED {
-    return WithdrawBatchFinishedEventSummaryPROCESSEDToJSONTyped(json, false);
+export function WithdrawBatchFinishedEventSummaryProcessedToJSON(json: any): WithdrawBatchFinishedEventSummaryProcessed {
+    return WithdrawBatchFinishedEventSummaryProcessedToJSONTyped(json, false);
 }
 
-export function WithdrawBatchFinishedEventSummaryPROCESSEDToJSONTyped(value?: WithdrawBatchFinishedEventSummaryPROCESSED | null, ignoreDiscriminator: boolean = false): any {
+export function WithdrawBatchFinishedEventSummaryProcessedToJSONTyped(value?: WithdrawBatchFinishedEventSummaryProcessed | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

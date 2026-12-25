@@ -1297,7 +1297,6 @@ func (o *TransactionExpiredEvent) UnmarshalJSON(data []byte) (err error) {
 	varTransactionExpiredEvent := _TransactionExpiredEvent{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varTransactionExpiredEvent)
 
 	if err != nil {

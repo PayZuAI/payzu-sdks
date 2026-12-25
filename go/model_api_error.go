@@ -327,7 +327,6 @@ func (o *ApiError) UnmarshalJSON(data []byte) (err error) {
 	varApiError := _ApiError{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varApiError)
 
 	if err != nil {

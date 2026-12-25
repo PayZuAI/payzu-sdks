@@ -314,7 +314,6 @@ func (o *PostWithdrawRequest) UnmarshalJSON(data []byte) (err error) {
 	varPostWithdrawRequest := _PostWithdrawRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varPostWithdrawRequest)
 
 	if err != nil {

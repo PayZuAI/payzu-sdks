@@ -1,6 +1,6 @@
 <?php
 /**
- * WithdrawBatchFinishedEventSummaryPROCESSED
+ * WithdrawBatchFinishedEventSummaryRefused
  *
  * PHP version 8.1
  *
@@ -32,16 +32,16 @@ use \ArrayAccess;
 use \PayZu\Pix\ObjectSerializer;
 
 /**
- * WithdrawBatchFinishedEventSummaryPROCESSED Class Doc Comment
+ * WithdrawBatchFinishedEventSummaryRefused Class Doc Comment
  *
  * @category Class
- * @description Itens que viraram saque.
+ * @description Itens recusados.
  * @package  PayZu\Pix
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
  */
-class WithdrawBatchFinishedEventSummaryPROCESSED implements ModelInterface, ArrayAccess, \JsonSerializable
+class WithdrawBatchFinishedEventSummaryRefused implements ModelInterface, ArrayAccess, \JsonSerializable
 {
     public const DISCRIMINATOR = null;
 
@@ -50,7 +50,7 @@ class WithdrawBatchFinishedEventSummaryPROCESSED implements ModelInterface, Arra
      *
      * @var string
      */
-    protected static $openAPIModelName = 'WithdrawBatchFinishedEvent_summary_PROCESSED';
+    protected static $openAPIModelName = 'WithdrawBatchFinishedEventSummaryRefused';
 
     /**
      * Array of property to type mappings. Used for (de)serialization

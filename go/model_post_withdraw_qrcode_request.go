@@ -293,7 +293,6 @@ func (o *PostWithdrawQrcodeRequest) UnmarshalJSON(data []byte) (err error) {
 	varPostWithdrawQrcodeRequest := _PostWithdrawQrcodeRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varPostWithdrawQrcodeRequest)
 
 	if err != nil {

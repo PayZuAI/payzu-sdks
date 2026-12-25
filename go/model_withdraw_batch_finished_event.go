@@ -404,7 +404,6 @@ func (o *WithdrawBatchFinishedEvent) UnmarshalJSON(data []byte) (err error) {
 	varWithdrawBatchFinishedEvent := _WithdrawBatchFinishedEvent{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varWithdrawBatchFinishedEvent)
 
 	if err != nil {

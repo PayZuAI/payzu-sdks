@@ -2,6 +2,9 @@ generatorName: typescript-fetch
 outputDir: nodejs-gen
 gitUserId: PayZuAI
 gitRepoId: payzu-sdks
+nameMappings:
+  PROCESSED: processed
+  REFUSED: refused
 additionalProperties:
   npmName: payzu-pix
   supportsES6: true

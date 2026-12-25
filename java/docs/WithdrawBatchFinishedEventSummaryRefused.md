@@ -1,6 +1,6 @@
 
 
-# WithdrawBatchFinishedEventSummaryREFUSED
+# WithdrawBatchFinishedEventSummaryRefused
 
 Itens recusados.
 

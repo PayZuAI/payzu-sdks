@@ -286,7 +286,6 @@ func (o *ResendUserCallbacksRequest) UnmarshalJSON(data []byte) (err error) {
 	varResendUserCallbacksRequest := _ResendUserCallbacksRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varResendUserCallbacksRequest)
 
 	if err != nil {

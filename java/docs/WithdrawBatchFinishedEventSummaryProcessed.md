@@ -1,6 +1,6 @@
 
 
-# WithdrawBatchFinishedEventSummaryPROCESSED
+# WithdrawBatchFinishedEventSummaryProcessed
 
 Itens que viraram saque.
 

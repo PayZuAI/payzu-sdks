@@ -367,7 +367,6 @@ func (o *PostPixRequest) UnmarshalJSON(data []byte) (err error) {
 	varPostPixRequest := _PostPixRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varPostPixRequest)
 
 	if err != nil {

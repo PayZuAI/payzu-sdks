@@ -13,20 +13,20 @@
  */
 
 import { mapValues } from '../runtime.js';
-import type { WithdrawBatchFinishedEventSummaryREFUSED } from './WithdrawBatchFinishedEventSummaryREFUSED.js';
+import type { WithdrawBatchFinishedEventSummaryProcessed } from './WithdrawBatchFinishedEventSummaryProcessed.js';
 import {
-    WithdrawBatchFinishedEventSummaryREFUSEDFromJSON,
-    WithdrawBatchFinishedEventSummaryREFUSEDFromJSONTyped,
-    WithdrawBatchFinishedEventSummaryREFUSEDToJSON,
-    WithdrawBatchFinishedEventSummaryREFUSEDToJSONTyped,
-} from './WithdrawBatchFinishedEventSummaryREFUSED.js';
-import type { WithdrawBatchFinishedEventSummaryPROCESSED } from './WithdrawBatchFinishedEventSummaryPROCESSED.js';
+    WithdrawBatchFinishedEventSummaryProcessedFromJSON,
+    WithdrawBatchFinishedEventSummaryProcessedFromJSONTyped,
+    WithdrawBatchFinishedEventSummaryProcessedToJSON,
+    WithdrawBatchFinishedEventSummaryProcessedToJSONTyped,
+} from './WithdrawBatchFinishedEventSummaryProcessed.js';
+import type { WithdrawBatchFinishedEventSummaryRefused } from './WithdrawBatchFinishedEventSummaryRefused.js';
 import {
-    WithdrawBatchFinishedEventSummaryPROCESSEDFromJSON,
-    WithdrawBatchFinishedEventSummaryPROCESSEDFromJSONTyped,
-    WithdrawBatchFinishedEventSummaryPROCESSEDToJSON,
-    WithdrawBatchFinishedEventSummaryPROCESSEDToJSONTyped,
-} from './WithdrawBatchFinishedEventSummaryPROCESSED.js';
+    WithdrawBatchFinishedEventSummaryRefusedFromJSON,
+    WithdrawBatchFinishedEventSummaryRefusedFromJSONTyped,
+    WithdrawBatchFinishedEventSummaryRefusedToJSON,
+    WithdrawBatchFinishedEventSummaryRefusedToJSONTyped,
+} from './WithdrawBatchFinishedEventSummaryRefused.js';
 
 /**
  * Quantidade e valor dos itens por situação. Só vêm as situações com algum item.
@@ -36,16 +36,16 @@ import {
 export interface WithdrawBatchFinishedEventSummary {
     /**
      * 
-     * @type {WithdrawBatchFinishedEventSummaryPROCESSED}
+     * @type {WithdrawBatchFinishedEventSummaryProcessed}
      * @memberof WithdrawBatchFinishedEventSummary
      */
-    pROCESSED?: WithdrawBatchFinishedEventSummaryPROCESSED;
+    processed?: WithdrawBatchFinishedEventSummaryProcessed;
     /**
      * 
-     * @type {WithdrawBatchFinishedEventSummaryREFUSED}
+     * @type {WithdrawBatchFinishedEventSummaryRefused}
      * @memberof WithdrawBatchFinishedEventSummary
      */
-    rEFUSED?: WithdrawBatchFinishedEventSummaryREFUSED;
+    refused?: WithdrawBatchFinishedEventSummaryRefused;
 }
 
 /**
@@ -65,8 +65,8 @@ export function WithdrawBatchFinishedEventSummaryFromJSONTyped(json: any, ignore
     }
     return {
         
-        'pROCESSED': json['PROCESSED'] == null ? undefined : WithdrawBatchFinishedEventSummaryPROCESSEDFromJSON(json['PROCESSED']),
-        'rEFUSED': json['REFUSED'] == null ? undefined : WithdrawBatchFinishedEventSummaryREFUSEDFromJSON(json['REFUSED']),
+        'processed': json['PROCESSED'] == null ? undefined : WithdrawBatchFinishedEventSummaryProcessedFromJSON(json['PROCESSED']),
+        'refused': json['REFUSED'] == null ? undefined : WithdrawBatchFinishedEventSummaryRefusedFromJSON(json['REFUSED']),
     };
 }
 
@@ -81,8 +81,8 @@ export function WithdrawBatchFinishedEventSummaryToJSONTyped(value?: WithdrawBat
 
     return {
         
-        'PROCESSED': WithdrawBatchFinishedEventSummaryPROCESSEDToJSON(value['pROCESSED']),
-        'REFUSED': WithdrawBatchFinishedEventSummaryREFUSEDToJSON(value['rEFUSED']),
+        'PROCESSED': WithdrawBatchFinishedEventSummaryProcessedToJSON(value['processed']),
+        'REFUSED': WithdrawBatchFinishedEventSummaryRefusedToJSON(value['refused']),
     };
 }
 

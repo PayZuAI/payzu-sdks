@@ -16126,7 +16126,7 @@ components:
       required:
       - errorCode
       - message
-    WithdrawBatchFinishedEvent_summary_PROCESSED:
+    WithdrawBatchFinishedEventSummaryProcessed:
       description: Itens que viraram saque.
       properties:
         count:
@@ -16138,7 +16138,7 @@ components:
       required:
       - amount
       - count
-    WithdrawBatchFinishedEvent_summary_REFUSED:
+    WithdrawBatchFinishedEventSummaryRefused:
       description: Itens recusados.
       properties:
         count:
@@ -16155,9 +16155,9 @@ components:
         com algum item.
       properties:
         PROCESSED:
-          $ref: "#/components/schemas/WithdrawBatchFinishedEvent_summary_PROCESSED"
+          $ref: "#/components/schemas/WithdrawBatchFinishedEventSummaryProcessed"
         REFUSED:
-          $ref: "#/components/schemas/WithdrawBatchFinishedEvent_summary_REFUSED"
+          $ref: "#/components/schemas/WithdrawBatchFinishedEventSummaryRefused"
   securitySchemes:
     BearerAuth:
       scheme: bearer

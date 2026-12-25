@@ -16,37 +16,37 @@ import { mapValues } from '../runtime.js';
 /**
  * Itens recusados.
  * @export
- * @interface WithdrawBatchFinishedEventSummaryREFUSED
+ * @interface WithdrawBatchFinishedEventSummaryRefused
  */
-export interface WithdrawBatchFinishedEventSummaryREFUSED {
+export interface WithdrawBatchFinishedEventSummaryRefused {
     /**
      * Quantidade de itens.
      * @type {number}
-     * @memberof WithdrawBatchFinishedEventSummaryREFUSED
+     * @memberof WithdrawBatchFinishedEventSummaryRefused
      */
     count: number;
     /**
      * Soma dos itens, em reais.
      * @type {number}
-     * @memberof WithdrawBatchFinishedEventSummaryREFUSED
+     * @memberof WithdrawBatchFinishedEventSummaryRefused
      */
     amount: number;
 }
 
 /**
- * Check if a given object implements the WithdrawBatchFinishedEventSummaryREFUSED interface.
+ * Check if a given object implements the WithdrawBatchFinishedEventSummaryRefused interface.
  */
-export function instanceOfWithdrawBatchFinishedEventSummaryREFUSED(value: object): value is WithdrawBatchFinishedEventSummaryREFUSED {
+export function instanceOfWithdrawBatchFinishedEventSummaryRefused(value: object): value is WithdrawBatchFinishedEventSummaryRefused {
     if (!('count' in value) || value['count'] === undefined) return false;
     if (!('amount' in value) || value['amount'] === undefined) return false;
     return true;
 }
 
-export function WithdrawBatchFinishedEventSummaryREFUSEDFromJSON(json: any): WithdrawBatchFinishedEventSummaryREFUSED {
-    return WithdrawBatchFinishedEventSummaryREFUSEDFromJSONTyped(json, false);
+export function WithdrawBatchFinishedEventSummaryRefusedFromJSON(json: any): WithdrawBatchFinishedEventSummaryRefused {
+    return WithdrawBatchFinishedEventSummaryRefusedFromJSONTyped(json, false);
 }
 
-export function WithdrawBatchFinishedEventSummaryREFUSEDFromJSONTyped(json: any, ignoreDiscriminator: boolean): WithdrawBatchFinishedEventSummaryREFUSED {
+export function WithdrawBatchFinishedEventSummaryRefusedFromJSONTyped(json: any, ignoreDiscriminator: boolean): WithdrawBatchFinishedEventSummaryRefused {
     if (json == null) {
         return json;
     }
@@ -57,11 +57,11 @@ export function WithdrawBatchFinishedEventSummaryREFUSEDFromJSONTyped(json: any,
     };
 }
 
-export function WithdrawBatchFinishedEventSummaryREFUSEDToJSON(json: any): WithdrawBatchFinishedEventSummaryREFUSED {
-    return WithdrawBatchFinishedEventSummaryREFUSEDToJSONTyped(json, false);
+export function WithdrawBatchFinishedEventSummaryRefusedToJSON(json: any): WithdrawBatchFinishedEventSummaryRefused {
+    return WithdrawBatchFinishedEventSummaryRefusedToJSONTyped(json, false);
 }
 
-export function WithdrawBatchFinishedEventSummaryREFUSEDToJSONTyped(value?: WithdrawBatchFinishedEventSummaryREFUSED | null, ignoreDiscriminator: boolean = false): any {
+export function WithdrawBatchFinishedEventSummaryRefusedToJSONTyped(value?: WithdrawBatchFinishedEventSummaryRefused | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

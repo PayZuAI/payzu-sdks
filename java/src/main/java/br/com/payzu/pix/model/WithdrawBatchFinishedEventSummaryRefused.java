@@ -31,14 +31,14 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 import br.com.payzu.pix.ApiClient;
 /**
- * Itens que viraram saque.
+ * Itens recusados.
  */
 @JsonPropertyOrder({
-  WithdrawBatchFinishedEventSummaryPROCESSED.JSON_PROPERTY_COUNT,
-  WithdrawBatchFinishedEventSummaryPROCESSED.JSON_PROPERTY_AMOUNT
+  WithdrawBatchFinishedEventSummaryRefused.JSON_PROPERTY_COUNT,
+  WithdrawBatchFinishedEventSummaryRefused.JSON_PROPERTY_AMOUNT
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.22.0")
-public class WithdrawBatchFinishedEventSummaryPROCESSED {
+public class WithdrawBatchFinishedEventSummaryRefused {
   public static final String JSON_PROPERTY_COUNT = "count";
   @javax.annotation.Nonnull
   private Integer count;
@@ -47,10 +47,10 @@ public class WithdrawBatchFinishedEventSummaryPROCESSED {
   @javax.annotation.Nonnull
   private BigDecimal amount;
 
-  public WithdrawBatchFinishedEventSummaryPROCESSED() { 
+  public WithdrawBatchFinishedEventSummaryRefused() { 
   }
 
-  public WithdrawBatchFinishedEventSummaryPROCESSED count(@javax.annotation.Nonnull Integer count) {
+  public WithdrawBatchFinishedEventSummaryRefused count(@javax.annotation.Nonnull Integer count) {
     this.count = count;
     return this;
   }
@@ -74,7 +74,7 @@ public class WithdrawBatchFinishedEventSummaryPROCESSED {
   }
 
 
-  public WithdrawBatchFinishedEventSummaryPROCESSED amount(@javax.annotation.Nonnull BigDecimal amount) {
+  public WithdrawBatchFinishedEventSummaryRefused amount(@javax.annotation.Nonnull BigDecimal amount) {
     this.amount = amount;
     return this;
   }
@@ -99,7 +99,7 @@ public class WithdrawBatchFinishedEventSummaryPROCESSED {
 
 
   /**
-   * Return true if this WithdrawBatchFinishedEvent_summary_PROCESSED object is equal to o.
+   * Return true if this WithdrawBatchFinishedEventSummaryRefused object is equal to o.
    */
   @Override
   public boolean equals(Object o) {
@@ -109,9 +109,9 @@ public class WithdrawBatchFinishedEventSummaryPROCESSED {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    WithdrawBatchFinishedEventSummaryPROCESSED withdrawBatchFinishedEventSummaryPROCESSED = (WithdrawBatchFinishedEventSummaryPROCESSED) o;
-    return Objects.equals(this.count, withdrawBatchFinishedEventSummaryPROCESSED.count) &&
-        Objects.equals(this.amount, withdrawBatchFinishedEventSummaryPROCESSED.amount);
+    WithdrawBatchFinishedEventSummaryRefused withdrawBatchFinishedEventSummaryRefused = (WithdrawBatchFinishedEventSummaryRefused) o;
+    return Objects.equals(this.count, withdrawBatchFinishedEventSummaryRefused.count) &&
+        Objects.equals(this.amount, withdrawBatchFinishedEventSummaryRefused.amount);
   }
 
   @Override
@@ -122,7 +122,7 @@ public class WithdrawBatchFinishedEventSummaryPROCESSED {
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class WithdrawBatchFinishedEventSummaryPROCESSED {\n");
+    sb.append("class WithdrawBatchFinishedEventSummaryRefused {\n");
     sb.append("    count: ").append(toIndentedString(count)).append("\n");
     sb.append("    amount: ").append(toIndentedString(amount)).append("\n");
     sb.append("}");

@@ -1,0 +1,79 @@
+{
+  "version": "0.1.0",
+  "title": "PayZu Câmbio",
+  "description": "compra de USDT, carteiras, retiradas, saldos e webhooks",
+  "docs": "https://docs.payzu.com.br",
+  "contract": "https://docs.payzu.com.br/openapi/cambio.json",
+  "npm": "@payzu/exchange",
+  "pypi": "payzu-exchange",
+  "python": "payzu_exchange",
+  "composer": "payzu/exchange",
+  "phpNamespace": "PayZu\\Exchange",
+  "module": "PayZuExchange",
+  "gem": "payzu-exchange",
+  "maven": "payzu-exchange",
+  "javaPackage": "br.com.payzu.exchange",
+  "goPackage": "payzuexchange",
+  "repository": "payzu-exchange",
+  "groups": {
+    "api-key": "Account",
+    "balances": "Account",
+    "deposit-instructions": "Account",
+    "buy-quotes": "Buys",
+    "withdrawal-quotes": "Withdrawals"
+  },
+  "models": {
+    "Error": "ErrorResponse",
+    "ApiKeySelf": "ApiKey"
+  },
+  "keywords": [
+    "payzu",
+    "cambio",
+    "exchange",
+    "usdt",
+    "brasil",
+    "sdk",
+    "api"
+  ],
+  "guide": {
+    "sandbox": "https://api.exchange.sandbox.payzu.dev",
+    "production": "https://api.exchange.payzu.com.br",
+    "tokenEnv": "PAYZU_TOKEN",
+    "errorCode": "error.code",
+    "about": "the PayZu Câmbio API: deposit BRL, quote and buy USDT, manage wallets, withdraw and receive webhooks",
+    "rules": [
+      "**Amounts are text with an integer.** BRL goes in cents: `\"9990\"` is R$ 99,90. USDT goes in units of 0.00000001: `\"10000000000\"` is 100 USDT.",
+      "**Send one `Idempotency-Key` per request.** To repeat it, send the same key and the same body within 24 hours: nothing is done twice.",
+      "**A quote expires.** Buy before `expiresAt`, or ask for another one.",
+      "**No answer is not a failure.** After a timeout or a 5xx, repeat with the same key and the same body. Without a result after 24 hours, do not send another request: talk to the support.",
+      "**Check the signature of every webhook** before trusting it, on the raw body: https://docs.payzu.com.br/docs/cambio/assinatura-dos-webhooks.md",
+      "**Webhook bodies** are read with the model `WebhookEvent`: decide by `type` and use `id` to not process the same event twice."
+    ],
+    "errors": [
+      [
+        "over_available",
+        "There is not enough balance."
+      ],
+      [
+        "quote_expired`, `stated_net_stale",
+        "Ask for another quote."
+      ],
+      [
+        "ip_not_allowed",
+        "Add the IP of the server to the key."
+      ]
+    ],
+    "read": [
+      "Documentation: https://docs.payzu.com.br/docs/cambio/sobre.md",
+      "Any page of the documentation as Markdown: add `.md` to its address"
+    ],
+    "amounts": "Valores são textos com um inteiro. Reais vão em centavos: `\"9990\"` é R$ 99,90. USDT vai em unidades de 0,00000001: `\"10000000000\"` são 100 USDT."
+  },
+  "support": "https://suporte.payzu.com.br",
+  "organization": {
+    "name": "PayZu",
+    "url": "https://payzu.com.br",
+    "email": "suporte@payzu.com.br",
+    "legalName": "PayZu"
+  }
+}

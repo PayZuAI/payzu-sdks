@@ -19,8 +19,8 @@ var _ MappedNullable = &WithdrawBatchFinishedEventSummary{}
 
 // WithdrawBatchFinishedEventSummary Quantidade e valor dos itens por situação. Só vêm as situações com algum item.
 type WithdrawBatchFinishedEventSummary struct {
-	PROCESSED *WithdrawBatchFinishedEventSummaryPROCESSED `json:"PROCESSED,omitempty"`
-	REFUSED *WithdrawBatchFinishedEventSummaryREFUSED `json:"REFUSED,omitempty"`
+	Processed *WithdrawBatchFinishedEventSummaryProcessed `json:"PROCESSED,omitempty"`
+	Refused *WithdrawBatchFinishedEventSummaryRefused `json:"REFUSED,omitempty"`
 }
 
 // NewWithdrawBatchFinishedEventSummary instantiates a new WithdrawBatchFinishedEventSummary object
@@ -40,68 +40,68 @@ func NewWithdrawBatchFinishedEventSummaryWithDefaults() *WithdrawBatchFinishedEv
 	return &this
 }
 
-// GetPROCESSED returns the PROCESSED field value if set, zero value otherwise.
-func (o *WithdrawBatchFinishedEventSummary) GetPROCESSED() WithdrawBatchFinishedEventSummaryPROCESSED {
-	if o == nil || IsNil(o.PROCESSED) {
-		var ret WithdrawBatchFinishedEventSummaryPROCESSED
+// GetProcessed returns the Processed field value if set, zero value otherwise.
+func (o *WithdrawBatchFinishedEventSummary) GetProcessed() WithdrawBatchFinishedEventSummaryProcessed {
+	if o == nil || IsNil(o.Processed) {
+		var ret WithdrawBatchFinishedEventSummaryProcessed
 		return ret
 	}
-	return *o.PROCESSED
+	return *o.Processed
 }
 
-// GetPROCESSEDOk returns a tuple with the PROCESSED field value if set, nil otherwise
+// GetProcessedOk returns a tuple with the Processed field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *WithdrawBatchFinishedEventSummary) GetPROCESSEDOk() (*WithdrawBatchFinishedEventSummaryPROCESSED, bool) {
-	if o == nil || IsNil(o.PROCESSED) {
+func (o *WithdrawBatchFinishedEventSummary) GetProcessedOk() (*WithdrawBatchFinishedEventSummaryProcessed, bool) {
+	if o == nil || IsNil(o.Processed) {
 		return nil, false
 	}
-	return o.PROCESSED, true
+	return o.Processed, true
 }
 
-// HasPROCESSED returns a boolean if a field has been set.
-func (o *WithdrawBatchFinishedEventSummary) HasPROCESSED() bool {
-	if o != nil && !IsNil(o.PROCESSED) {
+// HasProcessed returns a boolean if a field has been set.
+func (o *WithdrawBatchFinishedEventSummary) HasProcessed() bool {
+	if o != nil && !IsNil(o.Processed) {
 		return true
 	}
 
 	return false
 }
 
-// SetPROCESSED gets a reference to the given WithdrawBatchFinishedEventSummaryPROCESSED and assigns it to the PROCESSED field.
-func (o *WithdrawBatchFinishedEventSummary) SetPROCESSED(v WithdrawBatchFinishedEventSummaryPROCESSED) {
-	o.PROCESSED = &v
+// SetProcessed gets a reference to the given WithdrawBatchFinishedEventSummaryProcessed and assigns it to the Processed field.
+func (o *WithdrawBatchFinishedEventSummary) SetProcessed(v WithdrawBatchFinishedEventSummaryProcessed) {
+	o.Processed = &v
 }
 
-// GetREFUSED returns the REFUSED field value if set, zero value otherwise.
-func (o *WithdrawBatchFinishedEventSummary) GetREFUSED() WithdrawBatchFinishedEventSummaryREFUSED {
-	if o == nil || IsNil(o.REFUSED) {
-		var ret WithdrawBatchFinishedEventSummaryREFUSED
+// GetRefused returns the Refused field value if set, zero value otherwise.
+func (o *WithdrawBatchFinishedEventSummary) GetRefused() WithdrawBatchFinishedEventSummaryRefused {
+	if o == nil || IsNil(o.Refused) {
+		var ret WithdrawBatchFinishedEventSummaryRefused
 		return ret
 	}
-	return *o.REFUSED
+	return *o.Refused
 }
 
-// GetREFUSEDOk returns a tuple with the REFUSED field value if set, nil otherwise
+// GetRefusedOk returns a tuple with the Refused field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *WithdrawBatchFinishedEventSummary) GetREFUSEDOk() (*WithdrawBatchFinishedEventSummaryREFUSED, bool) {
-	if o == nil || IsNil(o.REFUSED) {
+func (o *WithdrawBatchFinishedEventSummary) GetRefusedOk() (*WithdrawBatchFinishedEventSummaryRefused, bool) {
+	if o == nil || IsNil(o.Refused) {
 		return nil, false
 	}
-	return o.REFUSED, true
+	return o.Refused, true
 }
 
-// HasREFUSED returns a boolean if a field has been set.
-func (o *WithdrawBatchFinishedEventSummary) HasREFUSED() bool {
-	if o != nil && !IsNil(o.REFUSED) {
+// HasRefused returns a boolean if a field has been set.
+func (o *WithdrawBatchFinishedEventSummary) HasRefused() bool {
+	if o != nil && !IsNil(o.Refused) {
 		return true
 	}
 
 	return false
 }
 
-// SetREFUSED gets a reference to the given WithdrawBatchFinishedEventSummaryREFUSED and assigns it to the REFUSED field.
-func (o *WithdrawBatchFinishedEventSummary) SetREFUSED(v WithdrawBatchFinishedEventSummaryREFUSED) {
-	o.REFUSED = &v
+// SetRefused gets a reference to the given WithdrawBatchFinishedEventSummaryRefused and assigns it to the Refused field.
+func (o *WithdrawBatchFinishedEventSummary) SetRefused(v WithdrawBatchFinishedEventSummaryRefused) {
+	o.Refused = &v
 }
 
 func (o WithdrawBatchFinishedEventSummary) MarshalJSON() ([]byte, error) {
@@ -114,11 +114,11 @@ func (o WithdrawBatchFinishedEventSummary) MarshalJSON() ([]byte, error) {
 
 func (o WithdrawBatchFinishedEventSummary) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.PROCESSED) {
-		toSerialize["PROCESSED"] = o.PROCESSED
+	if !IsNil(o.Processed) {
+		toSerialize["PROCESSED"] = o.Processed
 	}
-	if !IsNil(o.REFUSED) {
-		toSerialize["REFUSED"] = o.REFUSED
+	if !IsNil(o.Refused) {
+		toSerialize["REFUSED"] = o.Refused
 	}
 	return toSerialize, nil
 }

@@ -58,8 +58,8 @@ class WithdrawBatchFinishedEventSummary implements ModelInterface, ArrayAccess, 
      * @var string[]
      */
     protected static $openAPITypes = [
-        'processed' => '\PayZu\Pix\Model\WithdrawBatchFinishedEventSummaryPROCESSED',
-        'refused' => '\PayZu\Pix\Model\WithdrawBatchFinishedEventSummaryREFUSED'
+        'processed' => '\PayZu\Pix\Model\WithdrawBatchFinishedEventSummaryProcessed',
+        'refused' => '\PayZu\Pix\Model\WithdrawBatchFinishedEventSummaryRefused'
     ];
 
     /**
@@ -300,7 +300,7 @@ class WithdrawBatchFinishedEventSummary implements ModelInterface, ArrayAccess, 
     /**
      * Gets processed
      *
-     * @return \PayZu\Pix\Model\WithdrawBatchFinishedEventSummaryPROCESSED|null
+     * @return \PayZu\Pix\Model\WithdrawBatchFinishedEventSummaryProcessed|null
      */
     public function getProcessed()
     {
@@ -310,7 +310,7 @@ class WithdrawBatchFinishedEventSummary implements ModelInterface, ArrayAccess, 
     /**
      * Sets processed
      *
-     * @param \PayZu\Pix\Model\WithdrawBatchFinishedEventSummaryPROCESSED|null $processed processed
+     * @param \PayZu\Pix\Model\WithdrawBatchFinishedEventSummaryProcessed|null $processed processed
      *
      * @return self
      */
@@ -327,7 +327,7 @@ class WithdrawBatchFinishedEventSummary implements ModelInterface, ArrayAccess, 
     /**
      * Gets refused
      *
-     * @return \PayZu\Pix\Model\WithdrawBatchFinishedEventSummaryREFUSED|null
+     * @return \PayZu\Pix\Model\WithdrawBatchFinishedEventSummaryRefused|null
      */
     public function getRefused()
     {
@@ -337,7 +337,7 @@ class WithdrawBatchFinishedEventSummary implements ModelInterface, ArrayAccess, 
     /**
      * Sets refused
      *
-     * @param \PayZu\Pix\Model\WithdrawBatchFinishedEventSummaryREFUSED|null $refused refused
+     * @param \PayZu\Pix\Model\WithdrawBatchFinishedEventSummaryRefused|null $refused refused
      *
      * @return self
      */

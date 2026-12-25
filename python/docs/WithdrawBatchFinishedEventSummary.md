@@ -6,8 +6,8 @@ Quantidade e valor dos itens por situação. Só vêm as situações com algum i
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**processed** | [**WithdrawBatchFinishedEventSummaryPROCESSED**](WithdrawBatchFinishedEventSummaryPROCESSED.md) |  | [optional] 
-**refused** | [**WithdrawBatchFinishedEventSummaryREFUSED**](WithdrawBatchFinishedEventSummaryREFUSED.md) |  | [optional] 
+**processed** | [**WithdrawBatchFinishedEventSummaryProcessed**](WithdrawBatchFinishedEventSummaryProcessed.md) |  | [optional] 
+**refused** | [**WithdrawBatchFinishedEventSummaryRefused**](WithdrawBatchFinishedEventSummaryRefused.md) |  | [optional] 
 
 ## Example
 

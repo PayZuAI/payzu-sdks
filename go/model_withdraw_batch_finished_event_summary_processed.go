@@ -16,40 +16,40 @@ import (
 	"fmt"
 )
 
-// checks if the WithdrawBatchFinishedEventSummaryPROCESSED type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &WithdrawBatchFinishedEventSummaryPROCESSED{}
+// checks if the WithdrawBatchFinishedEventSummaryProcessed type satisfies the MappedNullable interface at compile time
+var _ MappedNullable = &WithdrawBatchFinishedEventSummaryProcessed{}
 
-// WithdrawBatchFinishedEventSummaryPROCESSED Itens que viraram saque.
-type WithdrawBatchFinishedEventSummaryPROCESSED struct {
+// WithdrawBatchFinishedEventSummaryProcessed Itens que viraram saque.
+type WithdrawBatchFinishedEventSummaryProcessed struct {
 	// Quantidade de itens.
 	Count int32 `json:"count"`
 	// Soma dos itens, em reais.
 	Amount float32 `json:"amount"`
 }
 
-type _WithdrawBatchFinishedEventSummaryPROCESSED WithdrawBatchFinishedEventSummaryPROCESSED
+type _WithdrawBatchFinishedEventSummaryProcessed WithdrawBatchFinishedEventSummaryProcessed
 
-// NewWithdrawBatchFinishedEventSummaryPROCESSED instantiates a new WithdrawBatchFinishedEventSummaryPROCESSED object
+// NewWithdrawBatchFinishedEventSummaryProcessed instantiates a new WithdrawBatchFinishedEventSummaryProcessed object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewWithdrawBatchFinishedEventSummaryPROCESSED(count int32, amount float32) *WithdrawBatchFinishedEventSummaryPROCESSED {
-	this := WithdrawBatchFinishedEventSummaryPROCESSED{}
+func NewWithdrawBatchFinishedEventSummaryProcessed(count int32, amount float32) *WithdrawBatchFinishedEventSummaryProcessed {
+	this := WithdrawBatchFinishedEventSummaryProcessed{}
 	this.Count = count
 	this.Amount = amount
 	return &this
 }
 
-// NewWithdrawBatchFinishedEventSummaryPROCESSEDWithDefaults instantiates a new WithdrawBatchFinishedEventSummaryPROCESSED object
+// NewWithdrawBatchFinishedEventSummaryProcessedWithDefaults instantiates a new WithdrawBatchFinishedEventSummaryProcessed object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewWithdrawBatchFinishedEventSummaryPROCESSEDWithDefaults() *WithdrawBatchFinishedEventSummaryPROCESSED {
-	this := WithdrawBatchFinishedEventSummaryPROCESSED{}
+func NewWithdrawBatchFinishedEventSummaryProcessedWithDefaults() *WithdrawBatchFinishedEventSummaryProcessed {
+	this := WithdrawBatchFinishedEventSummaryProcessed{}
 	return &this
 }
 
 // GetCount returns the Count field value
-func (o *WithdrawBatchFinishedEventSummaryPROCESSED) GetCount() int32 {
+func (o *WithdrawBatchFinishedEventSummaryProcessed) GetCount() int32 {
 	if o == nil {
 		var ret int32
 		return ret
@@ -60,7 +60,7 @@ func (o *WithdrawBatchFinishedEventSummaryPROCESSED) GetCount() int32 {
 
 // GetCountOk returns a tuple with the Count field value
 // and a boolean to check if the value has been set.
-func (o *WithdrawBatchFinishedEventSummaryPROCESSED) GetCountOk() (*int32, bool) {
+func (o *WithdrawBatchFinishedEventSummaryProcessed) GetCountOk() (*int32, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -68,12 +68,12 @@ func (o *WithdrawBatchFinishedEventSummaryPROCESSED) GetCountOk() (*int32, bool)
 }
 
 // SetCount sets field value
-func (o *WithdrawBatchFinishedEventSummaryPROCESSED) SetCount(v int32) {
+func (o *WithdrawBatchFinishedEventSummaryProcessed) SetCount(v int32) {
 	o.Count = v
 }
 
 // GetAmount returns the Amount field value
-func (o *WithdrawBatchFinishedEventSummaryPROCESSED) GetAmount() float32 {
+func (o *WithdrawBatchFinishedEventSummaryProcessed) GetAmount() float32 {
 	if o == nil {
 		var ret float32
 		return ret
@@ -84,7 +84,7 @@ func (o *WithdrawBatchFinishedEventSummaryPROCESSED) GetAmount() float32 {
 
 // GetAmountOk returns a tuple with the Amount field value
 // and a boolean to check if the value has been set.
-func (o *WithdrawBatchFinishedEventSummaryPROCESSED) GetAmountOk() (*float32, bool) {
+func (o *WithdrawBatchFinishedEventSummaryProcessed) GetAmountOk() (*float32, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -92,11 +92,11 @@ func (o *WithdrawBatchFinishedEventSummaryPROCESSED) GetAmountOk() (*float32, bo
 }
 
 // SetAmount sets field value
-func (o *WithdrawBatchFinishedEventSummaryPROCESSED) SetAmount(v float32) {
+func (o *WithdrawBatchFinishedEventSummaryProcessed) SetAmount(v float32) {
 	o.Amount = v
 }
 
-func (o WithdrawBatchFinishedEventSummaryPROCESSED) MarshalJSON() ([]byte, error) {
+func (o WithdrawBatchFinishedEventSummaryProcessed) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
@@ -104,14 +104,14 @@ func (o WithdrawBatchFinishedEventSummaryPROCESSED) MarshalJSON() ([]byte, error
 	return json.Marshal(toSerialize)
 }
 
-func (o WithdrawBatchFinishedEventSummaryPROCESSED) ToMap() (map[string]interface{}, error) {
+func (o WithdrawBatchFinishedEventSummaryProcessed) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["count"] = o.Count
 	toSerialize["amount"] = o.Amount
 	return toSerialize, nil
 }
 
-func (o *WithdrawBatchFinishedEventSummaryPROCESSED) UnmarshalJSON(data []byte) (err error) {
+func (o *WithdrawBatchFinishedEventSummaryProcessed) UnmarshalJSON(data []byte) (err error) {
 	// This validates that all required properties are included in the JSON object
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
@@ -134,53 +134,53 @@ func (o *WithdrawBatchFinishedEventSummaryPROCESSED) UnmarshalJSON(data []byte) 
 		}
 	}
 
-	varWithdrawBatchFinishedEventSummaryPROCESSED := _WithdrawBatchFinishedEventSummaryPROCESSED{}
+	varWithdrawBatchFinishedEventSummaryProcessed := _WithdrawBatchFinishedEventSummaryProcessed{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
 	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varWithdrawBatchFinishedEventSummaryPROCESSED)
+	err = decoder.Decode(&varWithdrawBatchFinishedEventSummaryProcessed)
 
 	if err != nil {
 		return err
 	}
 
-	*o = WithdrawBatchFinishedEventSummaryPROCESSED(varWithdrawBatchFinishedEventSummaryPROCESSED)
+	*o = WithdrawBatchFinishedEventSummaryProcessed(varWithdrawBatchFinishedEventSummaryProcessed)
 
 	return err
 }
 
-type NullableWithdrawBatchFinishedEventSummaryPROCESSED struct {
-	value *WithdrawBatchFinishedEventSummaryPROCESSED
+type NullableWithdrawBatchFinishedEventSummaryProcessed struct {
+	value *WithdrawBatchFinishedEventSummaryProcessed
 	isSet bool
 }
 
-func (v NullableWithdrawBatchFinishedEventSummaryPROCESSED) Get() *WithdrawBatchFinishedEventSummaryPROCESSED {
+func (v NullableWithdrawBatchFinishedEventSummaryProcessed) Get() *WithdrawBatchFinishedEventSummaryProcessed {
 	return v.value
 }
 
-func (v *NullableWithdrawBatchFinishedEventSummaryPROCESSED) Set(val *WithdrawBatchFinishedEventSummaryPROCESSED) {
+func (v *NullableWithdrawBatchFinishedEventSummaryProcessed) Set(val *WithdrawBatchFinishedEventSummaryProcessed) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableWithdrawBatchFinishedEventSummaryPROCESSED) IsSet() bool {
+func (v NullableWithdrawBatchFinishedEventSummaryProcessed) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableWithdrawBatchFinishedEventSummaryPROCESSED) Unset() {
+func (v *NullableWithdrawBatchFinishedEventSummaryProcessed) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableWithdrawBatchFinishedEventSummaryPROCESSED(val *WithdrawBatchFinishedEventSummaryPROCESSED) *NullableWithdrawBatchFinishedEventSummaryPROCESSED {
-	return &NullableWithdrawBatchFinishedEventSummaryPROCESSED{value: val, isSet: true}
+func NewNullableWithdrawBatchFinishedEventSummaryProcessed(val *WithdrawBatchFinishedEventSummaryProcessed) *NullableWithdrawBatchFinishedEventSummaryProcessed {
+	return &NullableWithdrawBatchFinishedEventSummaryProcessed{value: val, isSet: true}
 }
 
-func (v NullableWithdrawBatchFinishedEventSummaryPROCESSED) MarshalJSON() ([]byte, error) {
+func (v NullableWithdrawBatchFinishedEventSummaryProcessed) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableWithdrawBatchFinishedEventSummaryPROCESSED) UnmarshalJSON(src []byte) error {
+func (v *NullableWithdrawBatchFinishedEventSummaryProcessed) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

@@ -41,8 +41,8 @@ module PayZuPix
     # Attribute type mapping.
     def self.openapi_types
       {
-        :'processed' => :'WithdrawBatchFinishedEventSummaryPROCESSED',
-        :'refused' => :'WithdrawBatchFinishedEventSummaryREFUSED'
+        :'processed' => :'WithdrawBatchFinishedEventSummaryProcessed',
+        :'refused' => :'WithdrawBatchFinishedEventSummaryRefused'
       }
     end
 

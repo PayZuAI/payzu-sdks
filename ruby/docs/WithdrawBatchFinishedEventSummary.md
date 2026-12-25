@@ -4,8 +4,8 @@
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **processed** | [**WithdrawBatchFinishedEventSummaryPROCESSED**](WithdrawBatchFinishedEventSummaryPROCESSED.md) |  | [optional] |
-| **refused** | [**WithdrawBatchFinishedEventSummaryREFUSED**](WithdrawBatchFinishedEventSummaryREFUSED.md) |  | [optional] |
+| **processed** | [**WithdrawBatchFinishedEventSummaryProcessed**](WithdrawBatchFinishedEventSummaryProcessed.md) |  | [optional] |
+| **refused** | [**WithdrawBatchFinishedEventSummaryRefused**](WithdrawBatchFinishedEventSummaryRefused.md) |  | [optional] |
 
 ## Example
 

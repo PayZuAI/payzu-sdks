@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "4.3.0"
+__version__ = "4.4.0"
 
 # Define package exports
 __all__ = [
@@ -126,8 +126,8 @@ __all__ = [
     "WebhookWithSecret",
     "WithdrawBatchFinishedEvent",
     "WithdrawBatchFinishedEventSummary",
-    "WithdrawBatchFinishedEventSummaryPROCESSED",
-    "WithdrawBatchFinishedEventSummaryREFUSED",
+    "WithdrawBatchFinishedEventSummaryProcessed",
+    "WithdrawBatchFinishedEventSummaryRefused",
     "WithdrawBatchItemRefusedEvent",
     "WithdrawBatchItemRefusedEventRefusal",
 ]
@@ -245,8 +245,8 @@ from payzu_pix.models.webhook_update_request import WebhookUpdateRequest as Webh
 from payzu_pix.models.webhook_with_secret import WebhookWithSecret as WebhookWithSecret
 from payzu_pix.models.withdraw_batch_finished_event import WithdrawBatchFinishedEvent as WithdrawBatchFinishedEvent
 from payzu_pix.models.withdraw_batch_finished_event_summary import WithdrawBatchFinishedEventSummary as WithdrawBatchFinishedEventSummary
-from payzu_pix.models.withdraw_batch_finished_event_summary_processed import WithdrawBatchFinishedEventSummaryPROCESSED as WithdrawBatchFinishedEventSummaryPROCESSED
-from payzu_pix.models.withdraw_batch_finished_event_summary_refused import WithdrawBatchFinishedEventSummaryREFUSED as WithdrawBatchFinishedEventSummaryREFUSED
+from payzu_pix.models.withdraw_batch_finished_event_summary_processed import WithdrawBatchFinishedEventSummaryProcessed as WithdrawBatchFinishedEventSummaryProcessed
+from payzu_pix.models.withdraw_batch_finished_event_summary_refused import WithdrawBatchFinishedEventSummaryRefused as WithdrawBatchFinishedEventSummaryRefused
 from payzu_pix.models.withdraw_batch_item_refused_event import WithdrawBatchItemRefusedEvent as WithdrawBatchItemRefusedEvent
 from payzu_pix.models.withdraw_batch_item_refused_event_refusal import WithdrawBatchItemRefusedEventRefusal as WithdrawBatchItemRefusedEventRefusal
 

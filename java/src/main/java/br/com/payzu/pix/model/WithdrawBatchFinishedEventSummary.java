@@ -19,8 +19,8 @@ import java.util.StringJoiner;
 import java.util.Objects;
 import java.util.Map;
 import java.util.HashMap;
-import br.com.payzu.pix.model.WithdrawBatchFinishedEventSummaryPROCESSED;
-import br.com.payzu.pix.model.WithdrawBatchFinishedEventSummaryREFUSED;
+import br.com.payzu.pix.model.WithdrawBatchFinishedEventSummaryProcessed;
+import br.com.payzu.pix.model.WithdrawBatchFinishedEventSummaryRefused;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
@@ -35,67 +35,67 @@ import br.com.payzu.pix.ApiClient;
  * Quantidade e valor dos itens por situação. Só vêm as situações com algum item.
  */
 @JsonPropertyOrder({
-  WithdrawBatchFinishedEventSummary.JSON_PROPERTY_P_R_O_C_E_S_S_E_D,
-  WithdrawBatchFinishedEventSummary.JSON_PROPERTY_R_E_F_U_S_E_D
+  WithdrawBatchFinishedEventSummary.JSON_PROPERTY_PROCESSED,
+  WithdrawBatchFinishedEventSummary.JSON_PROPERTY_REFUSED
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.22.0")
 public class WithdrawBatchFinishedEventSummary {
-  public static final String JSON_PROPERTY_P_R_O_C_E_S_S_E_D = "PROCESSED";
+  public static final String JSON_PROPERTY_PROCESSED = "PROCESSED";
   @javax.annotation.Nullable
-  private WithdrawBatchFinishedEventSummaryPROCESSED PROCESSED;
+  private WithdrawBatchFinishedEventSummaryProcessed processed;
 
-  public static final String JSON_PROPERTY_R_E_F_U_S_E_D = "REFUSED";
+  public static final String JSON_PROPERTY_REFUSED = "REFUSED";
   @javax.annotation.Nullable
-  private WithdrawBatchFinishedEventSummaryREFUSED REFUSED;
+  private WithdrawBatchFinishedEventSummaryRefused refused;
 
   public WithdrawBatchFinishedEventSummary() { 
   }
 
-  public WithdrawBatchFinishedEventSummary PROCESSED(@javax.annotation.Nullable WithdrawBatchFinishedEventSummaryPROCESSED PROCESSED) {
-    this.PROCESSED = PROCESSED;
+  public WithdrawBatchFinishedEventSummary processed(@javax.annotation.Nullable WithdrawBatchFinishedEventSummaryProcessed processed) {
+    this.processed = processed;
     return this;
   }
 
   /**
-   * Get PROCESSED
-   * @return PROCESSED
+   * Get processed
+   * @return processed
    */
   @javax.annotation.Nullable
-  @JsonProperty(value = JSON_PROPERTY_P_R_O_C_E_S_S_E_D, required = false)
+  @JsonProperty(value = JSON_PROPERTY_PROCESSED, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public WithdrawBatchFinishedEventSummaryPROCESSED getPROCESSED() {
-    return PROCESSED;
+  public WithdrawBatchFinishedEventSummaryProcessed getProcessed() {
+    return processed;
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_P_R_O_C_E_S_S_E_D, required = false)
+  @JsonProperty(value = JSON_PROPERTY_PROCESSED, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setPROCESSED(@javax.annotation.Nullable WithdrawBatchFinishedEventSummaryPROCESSED PROCESSED) {
-    this.PROCESSED = PROCESSED;
+  public void setProcessed(@javax.annotation.Nullable WithdrawBatchFinishedEventSummaryProcessed processed) {
+    this.processed = processed;
   }
 
 
-  public WithdrawBatchFinishedEventSummary REFUSED(@javax.annotation.Nullable WithdrawBatchFinishedEventSummaryREFUSED REFUSED) {
-    this.REFUSED = REFUSED;
+  public WithdrawBatchFinishedEventSummary refused(@javax.annotation.Nullable WithdrawBatchFinishedEventSummaryRefused refused) {
+    this.refused = refused;
     return this;
   }
 
   /**
-   * Get REFUSED
-   * @return REFUSED
+   * Get refused
+   * @return refused
    */
   @javax.annotation.Nullable
-  @JsonProperty(value = JSON_PROPERTY_R_E_F_U_S_E_D, required = false)
+  @JsonProperty(value = JSON_PROPERTY_REFUSED, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public WithdrawBatchFinishedEventSummaryREFUSED getREFUSED() {
-    return REFUSED;
+  public WithdrawBatchFinishedEventSummaryRefused getRefused() {
+    return refused;
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_R_E_F_U_S_E_D, required = false)
+  @JsonProperty(value = JSON_PROPERTY_REFUSED, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setREFUSED(@javax.annotation.Nullable WithdrawBatchFinishedEventSummaryREFUSED REFUSED) {
-    this.REFUSED = REFUSED;
+  public void setRefused(@javax.annotation.Nullable WithdrawBatchFinishedEventSummaryRefused refused) {
+    this.refused = refused;
   }
 
 
@@ -111,21 +111,21 @@ public class WithdrawBatchFinishedEventSummary {
       return false;
     }
     WithdrawBatchFinishedEventSummary withdrawBatchFinishedEventSummary = (WithdrawBatchFinishedEventSummary) o;
-    return Objects.equals(this.PROCESSED, withdrawBatchFinishedEventSummary.PROCESSED) &&
-        Objects.equals(this.REFUSED, withdrawBatchFinishedEventSummary.REFUSED);
+    return Objects.equals(this.processed, withdrawBatchFinishedEventSummary.processed) &&
+        Objects.equals(this.refused, withdrawBatchFinishedEventSummary.refused);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(PROCESSED, REFUSED);
+    return Objects.hash(processed, refused);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class WithdrawBatchFinishedEventSummary {\n");
-    sb.append("    PROCESSED: ").append(toIndentedString(PROCESSED)).append("\n");
-    sb.append("    REFUSED: ").append(toIndentedString(REFUSED)).append("\n");
+    sb.append("    processed: ").append(toIndentedString(processed)).append("\n");
+    sb.append("    refused: ").append(toIndentedString(refused)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -171,13 +171,13 @@ public class WithdrawBatchFinishedEventSummary {
     StringJoiner joiner = new StringJoiner("&");
 
     // add `PROCESSED` to the URL query string
-    if (getPROCESSED() != null) {
-      joiner.add(getPROCESSED().toUrlQueryString(prefix + "PROCESSED" + suffix));
+    if (getProcessed() != null) {
+      joiner.add(getProcessed().toUrlQueryString(prefix + "PROCESSED" + suffix));
     }
 
     // add `REFUSED` to the URL query string
-    if (getREFUSED() != null) {
-      joiner.add(getREFUSED().toUrlQueryString(prefix + "REFUSED" + suffix));
+    if (getRefused() != null) {
+      joiner.add(getRefused().toUrlQueryString(prefix + "REFUSED" + suffix));
     }
 
     return joiner.toString();

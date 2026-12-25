@@ -1,4 +1,4 @@
-# WithdrawBatchFinishedEventSummaryREFUSED
+# WithdrawBatchFinishedEventSummaryRefused
 
 ## Properties
 

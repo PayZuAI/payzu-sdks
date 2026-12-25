@@ -17,7 +17,8 @@ for (const schema of Object.values(spec.components.schemas)) {
 fs.writeFileSync(process.argv[1], JSON.stringify(spec, null, 2));
 " "$SPEC_DIR/openapi.json"
 
-GENERATOR=(npx --yes @openapitools/openapi-generator-cli@2.39.1 generate -i "$SPEC_DIR/openapi.json")
+GENERATOR=(npx --yes @openapitools/openapi-generator-cli@2.39.1 generate -i "$SPEC_DIR/openapi.json"
+  --inline-schema-name-mappings "WithdrawBatchFinishedEvent_summary_PROCESSED=WithdrawBatchFinishedEventSummaryProcessed,WithdrawBatchFinishedEvent_summary_REFUSED=WithdrawBatchFinishedEventSummaryRefused")
 
 rm -rf nodejs-gen
 "${GENERATOR[@]}" -c config/nodejs.yaml

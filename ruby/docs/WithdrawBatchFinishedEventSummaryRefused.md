@@ -1,4 +1,4 @@
-# PayZuPix::WithdrawBatchFinishedEventSummaryPROCESSED
+# PayZuPix::WithdrawBatchFinishedEventSummaryRefused
 
 ## Properties
 
@@ -12,7 +12,7 @@
 ```ruby
 require 'payzu-pix'
 
-instance = PayZuPix::WithdrawBatchFinishedEventSummaryPROCESSED.new(
+instance = PayZuPix::WithdrawBatchFinishedEventSummaryRefused.new(
   count: null,
   amount: null
 )

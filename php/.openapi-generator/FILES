@@ -103,8 +103,8 @@ docs/Model/WebhookUpdateRequest.md
 docs/Model/WebhookWithSecret.md
 docs/Model/WithdrawBatchFinishedEvent.md
 docs/Model/WithdrawBatchFinishedEventSummary.md
-docs/Model/WithdrawBatchFinishedEventSummaryPROCESSED.md
-docs/Model/WithdrawBatchFinishedEventSummaryREFUSED.md
+docs/Model/WithdrawBatchFinishedEventSummaryProcessed.md
+docs/Model/WithdrawBatchFinishedEventSummaryRefused.md
 docs/Model/WithdrawBatchItemRefusedEvent.md
 docs/Model/WithdrawBatchItemRefusedEventRefusal.md
 git_push.sh
@@ -212,8 +212,8 @@ lib/Model/WebhookUpdateRequest.php
 lib/Model/WebhookWithSecret.php
 lib/Model/WithdrawBatchFinishedEvent.php
 lib/Model/WithdrawBatchFinishedEventSummary.php
-lib/Model/WithdrawBatchFinishedEventSummaryPROCESSED.php
-lib/Model/WithdrawBatchFinishedEventSummaryREFUSED.php
+lib/Model/WithdrawBatchFinishedEventSummaryProcessed.php
+lib/Model/WithdrawBatchFinishedEventSummaryRefused.php
 lib/Model/WithdrawBatchItemRefusedEvent.php
 lib/Model/WithdrawBatchItemRefusedEventRefusal.php
 lib/ObjectSerializer.php

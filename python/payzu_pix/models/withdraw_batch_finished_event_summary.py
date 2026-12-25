@@ -19,8 +19,8 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
-from payzu_pix.models.withdraw_batch_finished_event_summary_processed import WithdrawBatchFinishedEventSummaryPROCESSED
-from payzu_pix.models.withdraw_batch_finished_event_summary_refused import WithdrawBatchFinishedEventSummaryREFUSED
+from payzu_pix.models.withdraw_batch_finished_event_summary_processed import WithdrawBatchFinishedEventSummaryProcessed
+from payzu_pix.models.withdraw_batch_finished_event_summary_refused import WithdrawBatchFinishedEventSummaryRefused
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -29,8 +29,8 @@ class WithdrawBatchFinishedEventSummary(BaseModel):
     """
     Quantidade e valor dos itens por situação. Só vêm as situações com algum item.
     """ # noqa: E501
-    processed: Optional[WithdrawBatchFinishedEventSummaryPROCESSED] = Field(default=None, alias="PROCESSED")
-    refused: Optional[WithdrawBatchFinishedEventSummaryREFUSED] = Field(default=None, alias="REFUSED")
+    processed: Optional[WithdrawBatchFinishedEventSummaryProcessed] = Field(default=None, alias="PROCESSED")
+    refused: Optional[WithdrawBatchFinishedEventSummaryRefused] = Field(default=None, alias="REFUSED")
     __properties: ClassVar[List[str]] = ["PROCESSED", "REFUSED"]
 
     model_config = ConfigDict(
@@ -90,8 +90,8 @@ class WithdrawBatchFinishedEventSummary(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "PROCESSED": WithdrawBatchFinishedEventSummaryPROCESSED.from_dict(obj["PROCESSED"]) if obj.get("PROCESSED") is not None else None,
-            "REFUSED": WithdrawBatchFinishedEventSummaryREFUSED.from_dict(obj["REFUSED"]) if obj.get("REFUSED") is not None else None
+            "PROCESSED": WithdrawBatchFinishedEventSummaryProcessed.from_dict(obj["PROCESSED"]) if obj.get("PROCESSED") is not None else None,
+            "REFUSED": WithdrawBatchFinishedEventSummaryRefused.from_dict(obj["REFUSED"]) if obj.get("REFUSED") is not None else None
         })
         return _obj
 

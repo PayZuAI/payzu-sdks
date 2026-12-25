@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**PROCESSED** | Pointer to [**WithdrawBatchFinishedEventSummaryPROCESSED**](WithdrawBatchFinishedEventSummaryPROCESSED.md) |  | [optional] 
-**REFUSED** | Pointer to [**WithdrawBatchFinishedEventSummaryREFUSED**](WithdrawBatchFinishedEventSummaryREFUSED.md) |  | [optional] 
+**Processed** | Pointer to [**WithdrawBatchFinishedEventSummaryProcessed**](WithdrawBatchFinishedEventSummaryProcessed.md) |  | [optional] 
+**Refused** | Pointer to [**WithdrawBatchFinishedEventSummaryRefused**](WithdrawBatchFinishedEventSummaryRefused.md) |  | [optional] 
 
 ## Methods
 
@@ -26,55 +26,55 @@ NewWithdrawBatchFinishedEventSummaryWithDefaults instantiates a new WithdrawBatc
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
-### GetPROCESSED
+### GetProcessed
 
-`func (o *WithdrawBatchFinishedEventSummary) GetPROCESSED() WithdrawBatchFinishedEventSummaryPROCESSED`
+`func (o *WithdrawBatchFinishedEventSummary) GetProcessed() WithdrawBatchFinishedEventSummaryProcessed`
 
-GetPROCESSED returns the PROCESSED field if non-nil, zero value otherwise.
+GetProcessed returns the Processed field if non-nil, zero value otherwise.
 
-### GetPROCESSEDOk
+### GetProcessedOk
 
-`func (o *WithdrawBatchFinishedEventSummary) GetPROCESSEDOk() (*WithdrawBatchFinishedEventSummaryPROCESSED, bool)`
+`func (o *WithdrawBatchFinishedEventSummary) GetProcessedOk() (*WithdrawBatchFinishedEventSummaryProcessed, bool)`
 
-GetPROCESSEDOk returns a tuple with the PROCESSED field if it's non-nil, zero value otherwise
+GetProcessedOk returns a tuple with the Processed field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetPROCESSED
+### SetProcessed
 
-`func (o *WithdrawBatchFinishedEventSummary) SetPROCESSED(v WithdrawBatchFinishedEventSummaryPROCESSED)`
+`func (o *WithdrawBatchFinishedEventSummary) SetProcessed(v WithdrawBatchFinishedEventSummaryProcessed)`
 
-SetPROCESSED sets PROCESSED field to given value.
+SetProcessed sets Processed field to given value.
 
-### HasPROCESSED
+### HasProcessed
 
-`func (o *WithdrawBatchFinishedEventSummary) HasPROCESSED() bool`
+`func (o *WithdrawBatchFinishedEventSummary) HasProcessed() bool`
 
-HasPROCESSED returns a boolean if a field has been set.
+HasProcessed returns a boolean if a field has been set.
 
-### GetREFUSED
+### GetRefused
 
-`func (o *WithdrawBatchFinishedEventSummary) GetREFUSED() WithdrawBatchFinishedEventSummaryREFUSED`
+`func (o *WithdrawBatchFinishedEventSummary) GetRefused() WithdrawBatchFinishedEventSummaryRefused`
 
-GetREFUSED returns the REFUSED field if non-nil, zero value otherwise.
+GetRefused returns the Refused field if non-nil, zero value otherwise.
 
-### GetREFUSEDOk
+### GetRefusedOk
 
-`func (o *WithdrawBatchFinishedEventSummary) GetREFUSEDOk() (*WithdrawBatchFinishedEventSummaryREFUSED, bool)`
+`func (o *WithdrawBatchFinishedEventSummary) GetRefusedOk() (*WithdrawBatchFinishedEventSummaryRefused, bool)`
 
-GetREFUSEDOk returns a tuple with the REFUSED field if it's non-nil, zero value otherwise
+GetRefusedOk returns a tuple with the Refused field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetREFUSED
+### SetRefused
 
-`func (o *WithdrawBatchFinishedEventSummary) SetREFUSED(v WithdrawBatchFinishedEventSummaryREFUSED)`
+`func (o *WithdrawBatchFinishedEventSummary) SetRefused(v WithdrawBatchFinishedEventSummaryRefused)`
 
-SetREFUSED sets REFUSED field to given value.
+SetRefused sets Refused field to given value.
 
-### HasREFUSED
+### HasRefused
 
-`func (o *WithdrawBatchFinishedEventSummary) HasREFUSED() bool`
+`func (o *WithdrawBatchFinishedEventSummary) HasRefused() bool`
 
-HasREFUSED returns a boolean if a field has been set.
+HasRefused returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

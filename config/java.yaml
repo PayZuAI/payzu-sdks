@@ -3,12 +3,17 @@ outputDir: java
 templateDir: templates/java
 gitUserId: PayZuAI
 gitRepoId: payzu-sdks
+nameMappings:
+  PROCESSED: processed
+  REFUSED: refused
+enumNameMappings:
+  REFUSED: REFUSED
 additionalProperties:
   enumUnknownDefaultCase: true
   library: native
   groupId: br.com.payzu
   artifactId: payzu-pix
-  artifactVersion: 4.3.0
+  artifactVersion: 4.4.0
   artifactDescription: "SDK oficial Java da API PayZu Pix: depósitos, saques, transferências internas, infrações, relatórios e callbacks."
   artifactUrl: https://docs.payzu.com.br
   invokerPackage: br.com.payzu.pix

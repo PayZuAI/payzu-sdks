@@ -1,7 +1,7 @@
 /*
 PayZu Pix API
 
-API REST para operações Pix na plataforma PayZu, depósitos, saques, transferências internas, infrações, relatórios e inspeção de callback. Todos os valores estão em BRL (reais), salvo indicação explícita. A autenticação usa um token Bearer emitido durante o onboarding.  ## SDKs oficiais  - Node.js: `npm install @payzu/pix` - Python: `pip install payzu-pix` - PHP: `composer require payzu/pix` - Ruby: `gem install payzu-pix` - Java: `br.com.payzu:payzu-pix` (Maven Central) - Go: `go get github.com/PayZuAI/payzu-sdks/go/v4`  Repo: https://github.com/PayZuAI/payzu-sdks
+API REST para operações Pix na plataforma PayZu, depósitos, saques, transferências internas, infrações, relatórios e inspeção de callback. Todos os valores estão em BRL (reais), salvo indicação explícita. No painel Web, selecione o ambiente e abra Desenvolvedores → Credenciais. Envie o token do ambiente em `Authorization: Bearer SEU_TOKEN`.  ## SDKs oficiais  - Node.js: `npm install @payzu/pix` - Python: `pip install payzu-pix` - PHP: `composer require payzu/pix` - Ruby: `gem install payzu-pix` - Java: `br.com.payzu:payzu-pix` (Maven Central) - Go: `go get github.com/PayZuAI/payzu-sdks/go/v4`  Repo: https://github.com/PayZuAI/payzu-sdks
 
 API version: 1.8.0
 */
@@ -30,6 +30,8 @@ const (
 	TRANSACTION_SUSPECTED_FRAUD WebhookEventType = "TRANSACTION_SUSPECTED_FRAUD"
 	TRANSACTION_SUSPECTED_FRAUD_REVERSAL WebhookEventType = "TRANSACTION_SUSPECTED_FRAUD_REVERSAL"
 	INFRACTION_CHANGED WebhookEventType = "INFRACTION_CHANGED"
+	WITHDRAW_BATCH_ITEM_REFUSED WebhookEventType = "WITHDRAW_BATCH_ITEM_REFUSED"
+	WITHDRAW_BATCH_FINISHED WebhookEventType = "WITHDRAW_BATCH_FINISHED"
 	UNKNOWN_DEFAULT_OPEN_API WebhookEventType = "unknown_default_open_api"
 )
 
@@ -45,6 +47,8 @@ var AllowedWebhookEventTypeEnumValues = []WebhookEventType{
 	"TRANSACTION_SUSPECTED_FRAUD",
 	"TRANSACTION_SUSPECTED_FRAUD_REVERSAL",
 	"INFRACTION_CHANGED",
+	"WITHDRAW_BATCH_ITEM_REFUSED",
+	"WITHDRAW_BATCH_FINISHED",
 	"unknown_default_open_api",
 }
 

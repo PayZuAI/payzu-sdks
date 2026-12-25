@@ -1,7 +1,7 @@
 =begin
 #PayZu Pix API
 
-#API REST para operações Pix na plataforma PayZu, depósitos, saques, transferências internas, infrações, relatórios e inspeção de callback. Todos os valores estão em BRL (reais), salvo indicação explícita. A autenticação usa um token Bearer emitido durante o onboarding.  ## SDKs oficiais  - Node.js: `npm install @payzu/pix` - Python: `pip install payzu-pix` - PHP: `composer require payzu/pix` - Ruby: `gem install payzu-pix` - Java: `br.com.payzu:payzu-pix` (Maven Central) - Go: `go get github.com/PayZuAI/payzu-sdks/go/v4`  Repo: https://github.com/PayZuAI/payzu-sdks
+#API REST para operações Pix na plataforma PayZu, depósitos, saques, transferências internas, infrações, relatórios e inspeção de callback. Todos os valores estão em BRL (reais), salvo indicação explícita. No painel Web, selecione o ambiente e abra Desenvolvedores → Credenciais. Envie o token do ambiente em `Authorization: Bearer SEU_TOKEN`.  ## SDKs oficiais  - Node.js: `npm install @payzu/pix` - Python: `pip install payzu-pix` - PHP: `composer require payzu/pix` - Ruby: `gem install payzu-pix` - Java: `br.com.payzu:payzu-pix` (Maven Central) - Go: `go get github.com/PayZuAI/payzu-sdks/go/v4`  Repo: https://github.com/PayZuAI/payzu-sdks
 
 The version of the OpenAPI document: 1.8.0
 
@@ -104,6 +104,12 @@ require 'payzu-pix/models/webhook_event_type'
 require 'payzu-pix/models/webhook_list_response'
 require 'payzu-pix/models/webhook_update_request'
 require 'payzu-pix/models/webhook_with_secret'
+require 'payzu-pix/models/withdraw_batch_finished_event'
+require 'payzu-pix/models/withdraw_batch_finished_event_summary'
+require 'payzu-pix/models/withdraw_batch_finished_event_summary_processed'
+require 'payzu-pix/models/withdraw_batch_finished_event_summary_refused'
+require 'payzu-pix/models/withdraw_batch_item_refused_event'
+require 'payzu-pix/models/withdraw_batch_item_refused_event_refusal'
 
 # APIs
 require 'payzu-pix/api/account_api'

@@ -100,6 +100,12 @@ docs/WebhookListResponse.md
 docs/WebhookUpdateRequest.md
 docs/WebhookWithSecret.md
 docs/WebhooksApi.md
+docs/WithdrawBatchFinishedEvent.md
+docs/WithdrawBatchFinishedEventSummary.md
+docs/WithdrawBatchFinishedEventSummaryPROCESSED.md
+docs/WithdrawBatchFinishedEventSummaryREFUSED.md
+docs/WithdrawBatchItemRefusedEvent.md
+docs/WithdrawBatchItemRefusedEventRefusal.md
 docs/WithdrawalsApi.md
 git_push.sh
 payzu_pix/__init__.py
@@ -206,6 +212,12 @@ payzu_pix/models/webhook_event_type.py
 payzu_pix/models/webhook_list_response.py
 payzu_pix/models/webhook_update_request.py
 payzu_pix/models/webhook_with_secret.py
+payzu_pix/models/withdraw_batch_finished_event.py
+payzu_pix/models/withdraw_batch_finished_event_summary.py
+payzu_pix/models/withdraw_batch_finished_event_summary_processed.py
+payzu_pix/models/withdraw_batch_finished_event_summary_refused.py
+payzu_pix/models/withdraw_batch_item_refused_event.py
+payzu_pix/models/withdraw_batch_item_refused_event_refusal.py
 payzu_pix/py.typed
 payzu_pix/rest.py
 pyproject.toml

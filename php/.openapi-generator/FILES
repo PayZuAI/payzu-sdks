@@ -101,6 +101,12 @@ docs/Model/WebhookEventType.md
 docs/Model/WebhookListResponse.md
 docs/Model/WebhookUpdateRequest.md
 docs/Model/WebhookWithSecret.md
+docs/Model/WithdrawBatchFinishedEvent.md
+docs/Model/WithdrawBatchFinishedEventSummary.md
+docs/Model/WithdrawBatchFinishedEventSummaryPROCESSED.md
+docs/Model/WithdrawBatchFinishedEventSummaryREFUSED.md
+docs/Model/WithdrawBatchItemRefusedEvent.md
+docs/Model/WithdrawBatchItemRefusedEventRefusal.md
 git_push.sh
 lib/Api/AccountApi.php
 lib/Api/AllowlistApi.php
@@ -204,5 +210,11 @@ lib/Model/WebhookEventType.php
 lib/Model/WebhookListResponse.php
 lib/Model/WebhookUpdateRequest.php
 lib/Model/WebhookWithSecret.php
+lib/Model/WithdrawBatchFinishedEvent.php
+lib/Model/WithdrawBatchFinishedEventSummary.php
+lib/Model/WithdrawBatchFinishedEventSummaryPROCESSED.php
+lib/Model/WithdrawBatchFinishedEventSummaryREFUSED.php
+lib/Model/WithdrawBatchItemRefusedEvent.php
+lib/Model/WithdrawBatchItemRefusedEventRefusal.php
 lib/ObjectSerializer.php
 phpunit.xml.dist

@@ -21,9 +21,9 @@ var _ MappedNullable = &GetUser200ResponseDailyWithdrawLimit{}
 // GetUser200ResponseDailyWithdrawLimit Controle do teto diário de saída.
 type GetUser200ResponseDailyWithdrawLimit struct {
 	// Teto diário de saída, em reais, somando saques e transferências internas.
-	Limit *float32 `json:"limit,omitempty"`
+	Limit *float64 `json:"limit,omitempty"`
 	// Total consumido do teto no dia, em reais, por saques e transferências internas.
-	Used *float32 `json:"used,omitempty"`
+	Used *float64 `json:"used,omitempty"`
 	// Data e hora da última alteração do limite diário.
 	UpdatedAt *time.Time `json:"updatedAt,omitempty"`
 	// Momento da última zeragem do consumo diário.
@@ -48,9 +48,9 @@ func NewGetUser200ResponseDailyWithdrawLimitWithDefaults() *GetUser200ResponseDa
 }
 
 // GetLimit returns the Limit field value if set, zero value otherwise.
-func (o *GetUser200ResponseDailyWithdrawLimit) GetLimit() float32 {
+func (o *GetUser200ResponseDailyWithdrawLimit) GetLimit() float64 {
 	if o == nil || IsNil(o.Limit) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.Limit
@@ -58,7 +58,7 @@ func (o *GetUser200ResponseDailyWithdrawLimit) GetLimit() float32 {
 
 // GetLimitOk returns a tuple with the Limit field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GetUser200ResponseDailyWithdrawLimit) GetLimitOk() (*float32, bool) {
+func (o *GetUser200ResponseDailyWithdrawLimit) GetLimitOk() (*float64, bool) {
 	if o == nil || IsNil(o.Limit) {
 		return nil, false
 	}
@@ -74,15 +74,15 @@ func (o *GetUser200ResponseDailyWithdrawLimit) HasLimit() bool {
 	return false
 }
 
-// SetLimit gets a reference to the given float32 and assigns it to the Limit field.
-func (o *GetUser200ResponseDailyWithdrawLimit) SetLimit(v float32) {
+// SetLimit gets a reference to the given float64 and assigns it to the Limit field.
+func (o *GetUser200ResponseDailyWithdrawLimit) SetLimit(v float64) {
 	o.Limit = &v
 }
 
 // GetUsed returns the Used field value if set, zero value otherwise.
-func (o *GetUser200ResponseDailyWithdrawLimit) GetUsed() float32 {
+func (o *GetUser200ResponseDailyWithdrawLimit) GetUsed() float64 {
 	if o == nil || IsNil(o.Used) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.Used
@@ -90,7 +90,7 @@ func (o *GetUser200ResponseDailyWithdrawLimit) GetUsed() float32 {
 
 // GetUsedOk returns a tuple with the Used field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GetUser200ResponseDailyWithdrawLimit) GetUsedOk() (*float32, bool) {
+func (o *GetUser200ResponseDailyWithdrawLimit) GetUsedOk() (*float64, bool) {
 	if o == nil || IsNil(o.Used) {
 		return nil, false
 	}
@@ -106,8 +106,8 @@ func (o *GetUser200ResponseDailyWithdrawLimit) HasUsed() bool {
 	return false
 }
 
-// SetUsed gets a reference to the given float32 and assigns it to the Used field.
-func (o *GetUser200ResponseDailyWithdrawLimit) SetUsed(v float32) {
+// SetUsed gets a reference to the given float64 and assigns it to the Used field.
+func (o *GetUser200ResponseDailyWithdrawLimit) SetUsed(v float64) {
 	o.Used = &v
 }
 

@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | **string** | Identificador do lote na PayZu. | 
 **ClientReference** | **string** | Referência do lote. | 
-**Amount** | **float32** | Valor total do lote, em reais. | 
+**Amount** | **float64** | Valor total do lote, em reais. | 
 **Status** | **string** | &#x60;FINISHED&#x60;: todos os itens foram processados ou recusados. | 
 **ItemCount** | **int32** | Quantidade de itens do lote. | 
 **Summary** | [**WithdrawBatchFinishedEventSummary**](WithdrawBatchFinishedEventSummary.md) |  | 
@@ -20,7 +20,7 @@ Name | Type | Description | Notes
 
 ### NewWithdrawBatchFinishedEvent
 
-`func NewWithdrawBatchFinishedEvent(id string, clientReference string, amount float32, status string, itemCount int32, summary WithdrawBatchFinishedEventSummary, createdAt time.Time, queuedAt NullableTime, pendingAt NullableTime, finishedAt NullableTime, updatedAt time.Time, ) *WithdrawBatchFinishedEvent`
+`func NewWithdrawBatchFinishedEvent(id string, clientReference string, amount float64, status string, itemCount int32, summary WithdrawBatchFinishedEventSummary, createdAt time.Time, queuedAt NullableTime, pendingAt NullableTime, finishedAt NullableTime, updatedAt time.Time, ) *WithdrawBatchFinishedEvent`
 
 NewWithdrawBatchFinishedEvent instantiates a new WithdrawBatchFinishedEvent object
 This constructor will assign default values to properties that have it defined,
@@ -77,20 +77,20 @@ SetClientReference sets ClientReference field to given value.
 
 ### GetAmount
 
-`func (o *WithdrawBatchFinishedEvent) GetAmount() float32`
+`func (o *WithdrawBatchFinishedEvent) GetAmount() float64`
 
 GetAmount returns the Amount field if non-nil, zero value otherwise.
 
 ### GetAmountOk
 
-`func (o *WithdrawBatchFinishedEvent) GetAmountOk() (*float32, bool)`
+`func (o *WithdrawBatchFinishedEvent) GetAmountOk() (*float64, bool)`
 
 GetAmountOk returns a tuple with the Amount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAmount
 
-`func (o *WithdrawBatchFinishedEvent) SetAmount(v float32)`
+`func (o *WithdrawBatchFinishedEvent) SetAmount(v float64)`
 
 SetAmount sets Amount field to given value.
 

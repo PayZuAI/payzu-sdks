@@ -7,13 +7,13 @@ Name | Type | Description | Notes
 **AccountNumber** | Pointer to **NullableString** | Identificador público da conta. | [optional] 
 **Branch** | Pointer to **string** | Agência da conta. | [optional] 
 **Name** | Pointer to **string** | Nome cadastrado da conta. | [optional] 
-**BalanceAvailable** | Pointer to **float32** | Saldo livre para saques e transferências, em reais. | [optional] 
-**BalanceBlocked** | Pointer to **float32** | Parte do saldo retida, em reais. | [optional] 
+**BalanceAvailable** | Pointer to **float64** | Saldo livre para saques e transferências, em reais. | [optional] 
+**BalanceBlocked** | Pointer to **float64** | Parte do saldo retida, em reais. | [optional] 
 **Status** | Pointer to **string** | Situação da conta. | [optional] 
-**CashInTicketMin** | Pointer to **float32** | Valor mínimo aceito em cada cobrança de entrada, em reais; abaixo do piso a criação é recusada. | [optional] 
-**CashInTicketMax** | Pointer to **float32** | Valor máximo aceito em cada cobrança de entrada, em reais; acima do teto a criação é recusada. | [optional] 
-**CashOutTicketMin** | Pointer to **float32** | Valor mínimo por saque ou transferência interna, em reais; abaixo do piso o pedido é recusado. | [optional] 
-**CashOutTicketMax** | Pointer to **float32** | Valor máximo por saque ou transferência interna, em reais; acima do teto o pedido é recusado. | [optional] 
+**CashInTicketMin** | Pointer to **float64** | Valor mínimo aceito em cada cobrança de entrada, em reais; abaixo do piso a criação é recusada. | [optional] 
+**CashInTicketMax** | Pointer to **float64** | Valor máximo aceito em cada cobrança de entrada, em reais; acima do teto a criação é recusada. | [optional] 
+**CashOutTicketMin** | Pointer to **float64** | Valor mínimo por saque ou transferência interna, em reais; abaixo do piso o pedido é recusado. | [optional] 
+**CashOutTicketMax** | Pointer to **float64** | Valor máximo por saque ou transferência interna, em reais; acima do teto o pedido é recusado. | [optional] 
 **ServiceFee** | Pointer to [**GetUser200ResponseServiceFee**](GetUser200ResponseServiceFee.md) |  | [optional] 
 **DailyWithdrawLimit** | Pointer to [**GetUser200ResponseDailyWithdrawLimit**](GetUser200ResponseDailyWithdrawLimit.md) |  | [optional] 
 
@@ -123,20 +123,20 @@ HasName returns a boolean if a field has been set.
 
 ### GetBalanceAvailable
 
-`func (o *GetUser200Response) GetBalanceAvailable() float32`
+`func (o *GetUser200Response) GetBalanceAvailable() float64`
 
 GetBalanceAvailable returns the BalanceAvailable field if non-nil, zero value otherwise.
 
 ### GetBalanceAvailableOk
 
-`func (o *GetUser200Response) GetBalanceAvailableOk() (*float32, bool)`
+`func (o *GetUser200Response) GetBalanceAvailableOk() (*float64, bool)`
 
 GetBalanceAvailableOk returns a tuple with the BalanceAvailable field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetBalanceAvailable
 
-`func (o *GetUser200Response) SetBalanceAvailable(v float32)`
+`func (o *GetUser200Response) SetBalanceAvailable(v float64)`
 
 SetBalanceAvailable sets BalanceAvailable field to given value.
 
@@ -148,20 +148,20 @@ HasBalanceAvailable returns a boolean if a field has been set.
 
 ### GetBalanceBlocked
 
-`func (o *GetUser200Response) GetBalanceBlocked() float32`
+`func (o *GetUser200Response) GetBalanceBlocked() float64`
 
 GetBalanceBlocked returns the BalanceBlocked field if non-nil, zero value otherwise.
 
 ### GetBalanceBlockedOk
 
-`func (o *GetUser200Response) GetBalanceBlockedOk() (*float32, bool)`
+`func (o *GetUser200Response) GetBalanceBlockedOk() (*float64, bool)`
 
 GetBalanceBlockedOk returns a tuple with the BalanceBlocked field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetBalanceBlocked
 
-`func (o *GetUser200Response) SetBalanceBlocked(v float32)`
+`func (o *GetUser200Response) SetBalanceBlocked(v float64)`
 
 SetBalanceBlocked sets BalanceBlocked field to given value.
 
@@ -198,20 +198,20 @@ HasStatus returns a boolean if a field has been set.
 
 ### GetCashInTicketMin
 
-`func (o *GetUser200Response) GetCashInTicketMin() float32`
+`func (o *GetUser200Response) GetCashInTicketMin() float64`
 
 GetCashInTicketMin returns the CashInTicketMin field if non-nil, zero value otherwise.
 
 ### GetCashInTicketMinOk
 
-`func (o *GetUser200Response) GetCashInTicketMinOk() (*float32, bool)`
+`func (o *GetUser200Response) GetCashInTicketMinOk() (*float64, bool)`
 
 GetCashInTicketMinOk returns a tuple with the CashInTicketMin field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCashInTicketMin
 
-`func (o *GetUser200Response) SetCashInTicketMin(v float32)`
+`func (o *GetUser200Response) SetCashInTicketMin(v float64)`
 
 SetCashInTicketMin sets CashInTicketMin field to given value.
 
@@ -223,20 +223,20 @@ HasCashInTicketMin returns a boolean if a field has been set.
 
 ### GetCashInTicketMax
 
-`func (o *GetUser200Response) GetCashInTicketMax() float32`
+`func (o *GetUser200Response) GetCashInTicketMax() float64`
 
 GetCashInTicketMax returns the CashInTicketMax field if non-nil, zero value otherwise.
 
 ### GetCashInTicketMaxOk
 
-`func (o *GetUser200Response) GetCashInTicketMaxOk() (*float32, bool)`
+`func (o *GetUser200Response) GetCashInTicketMaxOk() (*float64, bool)`
 
 GetCashInTicketMaxOk returns a tuple with the CashInTicketMax field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCashInTicketMax
 
-`func (o *GetUser200Response) SetCashInTicketMax(v float32)`
+`func (o *GetUser200Response) SetCashInTicketMax(v float64)`
 
 SetCashInTicketMax sets CashInTicketMax field to given value.
 
@@ -248,20 +248,20 @@ HasCashInTicketMax returns a boolean if a field has been set.
 
 ### GetCashOutTicketMin
 
-`func (o *GetUser200Response) GetCashOutTicketMin() float32`
+`func (o *GetUser200Response) GetCashOutTicketMin() float64`
 
 GetCashOutTicketMin returns the CashOutTicketMin field if non-nil, zero value otherwise.
 
 ### GetCashOutTicketMinOk
 
-`func (o *GetUser200Response) GetCashOutTicketMinOk() (*float32, bool)`
+`func (o *GetUser200Response) GetCashOutTicketMinOk() (*float64, bool)`
 
 GetCashOutTicketMinOk returns a tuple with the CashOutTicketMin field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCashOutTicketMin
 
-`func (o *GetUser200Response) SetCashOutTicketMin(v float32)`
+`func (o *GetUser200Response) SetCashOutTicketMin(v float64)`
 
 SetCashOutTicketMin sets CashOutTicketMin field to given value.
 
@@ -273,20 +273,20 @@ HasCashOutTicketMin returns a boolean if a field has been set.
 
 ### GetCashOutTicketMax
 
-`func (o *GetUser200Response) GetCashOutTicketMax() float32`
+`func (o *GetUser200Response) GetCashOutTicketMax() float64`
 
 GetCashOutTicketMax returns the CashOutTicketMax field if non-nil, zero value otherwise.
 
 ### GetCashOutTicketMaxOk
 
-`func (o *GetUser200Response) GetCashOutTicketMaxOk() (*float32, bool)`
+`func (o *GetUser200Response) GetCashOutTicketMaxOk() (*float64, bool)`
 
 GetCashOutTicketMaxOk returns a tuple with the CashOutTicketMax field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCashOutTicketMax
 
-`func (o *GetUser200Response) SetCashOutTicketMax(v float32)`
+`func (o *GetUser200Response) SetCashOutTicketMax(v float64)`
 
 SetCashOutTicketMax sets CashOutTicketMax field to given value.
 

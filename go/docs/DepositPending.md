@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | Pointer to **string** | Identificador do depósito pendente. | [optional] 
 **Status** | Pointer to **string** | Situação do depósito: PENDING, COMPLETED ou REJECTED. | [optional] 
-**Amount** | Pointer to **float32** | Valor recebido. | [optional] 
+**Amount** | Pointer to **float64** | Valor recebido. | [optional] 
 **PayerDocument** | Pointer to **string** | CNPJ de quem enviou o Pix. | [optional] 
 **PayerName** | Pointer to **NullableString** | Nome de quem enviou o Pix. | [optional] 
 **PayerAccountNumber** | Pointer to **NullableString** | Número da conta do pagador dentro da plataforma. | [optional] 
@@ -99,20 +99,20 @@ HasStatus returns a boolean if a field has been set.
 
 ### GetAmount
 
-`func (o *DepositPending) GetAmount() float32`
+`func (o *DepositPending) GetAmount() float64`
 
 GetAmount returns the Amount field if non-nil, zero value otherwise.
 
 ### GetAmountOk
 
-`func (o *DepositPending) GetAmountOk() (*float32, bool)`
+`func (o *DepositPending) GetAmountOk() (*float64, bool)`
 
 GetAmountOk returns a tuple with the Amount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAmount
 
-`func (o *DepositPending) SetAmount(v float32)`
+`func (o *DepositPending) SetAmount(v float64)`
 
 SetAmount sets Amount field to given value.
 

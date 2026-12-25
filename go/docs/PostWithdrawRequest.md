@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Amount** | **float32** | Valor em BRL, com no máximo 2 casas decimais. Mínimo de 0,01. | 
+**Amount** | **float64** | Valor em BRL, com no máximo 2 casas decimais. Mínimo de 0,01. | 
 **PixKey** | **string** | Chave Pix de destino no formato do pixType: CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas) com dígitos verificadores válidos e sem pontuação, celular como +55 seguido de DDD e número, e-mail ou chave aleatória (EVP). | 
 **PixType** | **string** | Tipo da chave Pix. | 
 **CallbackUrl** | Pointer to **string** | URL para notificações da transação: http ou https, pública, sem usuário e senha e sem IPv6 literal. | [optional] 
@@ -16,7 +16,7 @@ Name | Type | Description | Notes
 
 ### NewPostWithdrawRequest
 
-`func NewPostWithdrawRequest(amount float32, pixKey string, pixType string, ) *PostWithdrawRequest`
+`func NewPostWithdrawRequest(amount float64, pixKey string, pixType string, ) *PostWithdrawRequest`
 
 NewPostWithdrawRequest instantiates a new PostWithdrawRequest object
 This constructor will assign default values to properties that have it defined,
@@ -33,20 +33,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetAmount
 
-`func (o *PostWithdrawRequest) GetAmount() float32`
+`func (o *PostWithdrawRequest) GetAmount() float64`
 
 GetAmount returns the Amount field if non-nil, zero value otherwise.
 
 ### GetAmountOk
 
-`func (o *PostWithdrawRequest) GetAmountOk() (*float32, bool)`
+`func (o *PostWithdrawRequest) GetAmountOk() (*float64, bool)`
 
 GetAmountOk returns a tuple with the Amount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAmount
 
-`func (o *PostWithdrawRequest) SetAmount(v float32)`
+`func (o *PostWithdrawRequest) SetAmount(v float64)`
 
 SetAmount sets Amount field to given value.
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## 4.4.1
+
+### Correção
+
+- Go: valores a partir de R$ 131.072,00 podiam perder centavos, na leitura e no envio. Um saque de `150000.01` saía como `150000.02`. Os campos de valor passam de `float32` para `float64`.
+- Go: se o seu código declara esses valores como `float32`, troque por `float64` ao atualizar. Constantes, como em `NewPostPixRequest(150.75)`, não mudam.
+- Go: atualize com `go get github.com/PayZuAI/payzu-sdks/go/v4@v4.4.1`.
+
 ## 4.4.0
 
 ### Novo

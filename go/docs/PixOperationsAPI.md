@@ -246,7 +246,7 @@ import (
 )
 
 func main() {
-	postPixRequest := *openapiclient.NewPostPixRequest(float32(10.9)) // PostPixRequest | 
+	postPixRequest := *openapiclient.NewPostPixRequest(float64(10.9)) // PostPixRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)

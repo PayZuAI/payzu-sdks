@@ -26,7 +26,7 @@ type PostInternalTransferRequest struct {
 	// Conta de destino.
 	ReceiverAccountNumber string `json:"receiverAccountNumber" validate:"regexp=^\\\\d{6}$"`
 	// Valor da transferência em BRL, com no máximo 2 casas decimais.
-	Amount float32 `json:"amount"`
+	Amount float64 `json:"amount"`
 	// Descrição opcional da transferência.
 	Description *string `json:"description,omitempty"`
 	// URL para notificações da transação: http ou https, pública, sem usuário e senha e sem IPv6 literal.
@@ -43,7 +43,7 @@ type _PostInternalTransferRequest PostInternalTransferRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewPostInternalTransferRequest(payerAccountNumber string, receiverAccountNumber string, amount float32) *PostInternalTransferRequest {
+func NewPostInternalTransferRequest(payerAccountNumber string, receiverAccountNumber string, amount float64) *PostInternalTransferRequest {
 	this := PostInternalTransferRequest{}
 	this.PayerAccountNumber = payerAccountNumber
 	this.ReceiverAccountNumber = receiverAccountNumber
@@ -108,9 +108,9 @@ func (o *PostInternalTransferRequest) SetReceiverAccountNumber(v string) {
 }
 
 // GetAmount returns the Amount field value
-func (o *PostInternalTransferRequest) GetAmount() float32 {
+func (o *PostInternalTransferRequest) GetAmount() float64 {
 	if o == nil {
-		var ret float32
+		var ret float64
 		return ret
 	}
 
@@ -119,7 +119,7 @@ func (o *PostInternalTransferRequest) GetAmount() float32 {
 
 // GetAmountOk returns a tuple with the Amount field value
 // and a boolean to check if the value has been set.
-func (o *PostInternalTransferRequest) GetAmountOk() (*float32, bool) {
+func (o *PostInternalTransferRequest) GetAmountOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -127,7 +127,7 @@ func (o *PostInternalTransferRequest) GetAmountOk() (*float32, bool) {
 }
 
 // SetAmount sets field value
-func (o *PostInternalTransferRequest) SetAmount(v float32) {
+func (o *PostInternalTransferRequest) SetAmount(v float64) {
 	o.Amount = v
 }
 

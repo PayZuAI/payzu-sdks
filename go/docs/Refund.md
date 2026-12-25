@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | Pointer to **string** | Identificador da devolução. | [optional] 
-**Amount** | Pointer to **float32** | Valor devolvido em BRL. | [optional] 
+**Amount** | Pointer to **float64** | Valor devolvido em BRL. | [optional] 
 **Reason** | Pointer to **string** | Motivo da devolução: CUSTOMER_REQUEST (pedida pelo cliente, pela API ou pelo painel), INFRACTION (MED), DENY_COMPANY_DEPOSIT (Pix pago por CNPJ numa conta que não aceita depósito de CNPJ, devolvido sem pedido) ou ADMIN_REQUEST (feita pela PayZu). | [optional] 
 **Description** | Pointer to **NullableString** | Descrição da devolução. | [optional] 
 **Status** | Pointer to **string** | Status da devolução. | [optional] 
@@ -60,20 +60,20 @@ HasId returns a boolean if a field has been set.
 
 ### GetAmount
 
-`func (o *Refund) GetAmount() float32`
+`func (o *Refund) GetAmount() float64`
 
 GetAmount returns the Amount field if non-nil, zero value otherwise.
 
 ### GetAmountOk
 
-`func (o *Refund) GetAmountOk() (*float32, bool)`
+`func (o *Refund) GetAmountOk() (*float64, bool)`
 
 GetAmountOk returns a tuple with the Amount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAmount
 
-`func (o *Refund) SetAmount(v float32)`
+`func (o *Refund) SetAmount(v float64)`
 
 SetAmount sets Amount field to given value.
 

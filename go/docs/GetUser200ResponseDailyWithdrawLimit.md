@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Limit** | Pointer to **float32** | Teto diário de saída, em reais, somando saques e transferências internas. | [optional] 
-**Used** | Pointer to **float32** | Total consumido do teto no dia, em reais, por saques e transferências internas. | [optional] 
+**Limit** | Pointer to **float64** | Teto diário de saída, em reais, somando saques e transferências internas. | [optional] 
+**Used** | Pointer to **float64** | Total consumido do teto no dia, em reais, por saques e transferências internas. | [optional] 
 **UpdatedAt** | Pointer to **time.Time** | Data e hora da última alteração do limite diário. | [optional] 
 **LastReset** | Pointer to **NullableTime** | Momento da última zeragem do consumo diário. | [optional] 
 
@@ -30,20 +30,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetLimit
 
-`func (o *GetUser200ResponseDailyWithdrawLimit) GetLimit() float32`
+`func (o *GetUser200ResponseDailyWithdrawLimit) GetLimit() float64`
 
 GetLimit returns the Limit field if non-nil, zero value otherwise.
 
 ### GetLimitOk
 
-`func (o *GetUser200ResponseDailyWithdrawLimit) GetLimitOk() (*float32, bool)`
+`func (o *GetUser200ResponseDailyWithdrawLimit) GetLimitOk() (*float64, bool)`
 
 GetLimitOk returns a tuple with the Limit field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLimit
 
-`func (o *GetUser200ResponseDailyWithdrawLimit) SetLimit(v float32)`
+`func (o *GetUser200ResponseDailyWithdrawLimit) SetLimit(v float64)`
 
 SetLimit sets Limit field to given value.
 
@@ -55,20 +55,20 @@ HasLimit returns a boolean if a field has been set.
 
 ### GetUsed
 
-`func (o *GetUser200ResponseDailyWithdrawLimit) GetUsed() float32`
+`func (o *GetUser200ResponseDailyWithdrawLimit) GetUsed() float64`
 
 GetUsed returns the Used field if non-nil, zero value otherwise.
 
 ### GetUsedOk
 
-`func (o *GetUser200ResponseDailyWithdrawLimit) GetUsedOk() (*float32, bool)`
+`func (o *GetUser200ResponseDailyWithdrawLimit) GetUsedOk() (*float64, bool)`
 
 GetUsedOk returns a tuple with the Used field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetUsed
 
-`func (o *GetUser200ResponseDailyWithdrawLimit) SetUsed(v float32)`
+`func (o *GetUser200ResponseDailyWithdrawLimit) SetUsed(v float64)`
 
 SetUsed sets Used field to given value.
 

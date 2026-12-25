@@ -186,8 +186,8 @@ func main() {
 	operation := "operation_example" // string | Tipo de operação.  `INCREMENT` `DECREMENT` (optional)
 	reason := "PIX_DEPOSIT" // string | Razão do lançamento. (optional)
 	transactionId := "PAYZU20260814T6NX1CV9MK000000" // string | ID da transação. (optional)
-	amountFrom := float32(10.9) // float32 | Valor mínimo. (optional)
-	amountTo := float32(500) // float32 | Valor máximo. (optional)
+	amountFrom := float64(10.9) // float64 | Valor mínimo. (optional)
+	amountTo := float64(500) // float64 | Valor máximo. (optional)
 	page := int32(56) // int32 | Número da página. (optional) (default to 1)
 	limit := int32(56) // int32 | Itens por página. (optional) (default to 10)
 	sortBy := "sortBy_example" // string | Campo de ordenação. (optional) (default to "createdAt")
@@ -222,8 +222,8 @@ Name | Type | Description  | Notes
  **operation** | **string** | Tipo de operação.  &#x60;INCREMENT&#x60; &#x60;DECREMENT&#x60; | 
  **reason** | **string** | Razão do lançamento. | 
  **transactionId** | **string** | ID da transação. | 
- **amountFrom** | **float32** | Valor mínimo. | 
- **amountTo** | **float32** | Valor máximo. | 
+ **amountFrom** | **float64** | Valor mínimo. | 
+ **amountTo** | **float64** | Valor máximo. | 
  **page** | **int32** | Número da página. | [default to 1]
  **limit** | **int32** | Itens por página. | [default to 10]
  **sortBy** | **string** | Campo de ordenação. | [default to &quot;createdAt&quot;]
@@ -273,8 +273,8 @@ func main() {
 	document := "12345678901" // string | CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato. (optional)
 	name := "John Doe" // string | Nome do pagador ou recebedor. (optional)
 	endToEndId := "E00000000202508172159kZ8dQ2mNb1x" // string | ID end-to-end do Pix. (optional)
-	amountMin := float32(10.9) // float32 | Valor mínimo. (optional)
-	amountMax := float32(500) // float32 | Valor máximo. (optional)
+	amountMin := float64(10.9) // float64 | Valor mínimo. (optional)
+	amountMax := float64(500) // float64 | Valor máximo. (optional)
 	createdAtFrom := time.Now() // time.Time | Data de criação inicial. (optional)
 	createdAtTo := time.Now() // time.Time | Data de criação final. (optional)
 	page := int32(56) // int32 | Número da página. Valor inválido vira 1. (optional) (default to 1)
@@ -307,8 +307,8 @@ Name | Type | Description  | Notes
  **document** | **string** | CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato. | 
  **name** | **string** | Nome do pagador ou recebedor. | 
  **endToEndId** | **string** | ID end-to-end do Pix. | 
- **amountMin** | **float32** | Valor mínimo. | 
- **amountMax** | **float32** | Valor máximo. | 
+ **amountMin** | **float64** | Valor mínimo. | 
+ **amountMax** | **float64** | Valor máximo. | 
  **createdAtFrom** | **time.Time** | Data de criação inicial. | 
  **createdAtTo** | **time.Time** | Data de criação final. | 
  **page** | **int32** | Número da página. Valor inválido vira 1. | [default to 1]
@@ -645,7 +645,7 @@ func main() {
 	status := "COMPLETED" // string | Status da transação, vários separados por vírgula.  `PENDING` `COMPLETED` `CANCELED` `WAITING_FOR_REFUND` `REFUNDED` `EXPIRED` `ERROR` (optional)
 	type_ := "DEPOSIT" // string | Tipo da transação. Aceita CSV: DEPOSIT,WITHDRAW,COMMISSION,LIQUIDATION,ADJUSTMENT. (optional)
 	method := "PIX" // string | Trilho da transação, vários separados por vírgula.  `PIX` `INTERNAL_TRANSFER` `BANK_SLIP` `TED` (optional)
-	amount := float32(15000) // float32 | Filtro por valor. Mínimo 0.01. (optional)
+	amount := float64(15000) // float64 | Filtro por valor. Mínimo 0.01. (optional)
 	document := "12345678901" // string | CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato. (optional)
 	name := "Alice" // string | Filtro por nome. (optional)
 	endToEndId := "E00000000202508172159kZ8dQ2mNb1x" // string | ID end-to-end do Pix. (optional)
@@ -686,7 +686,7 @@ Name | Type | Description  | Notes
  **status** | **string** | Status da transação, vários separados por vírgula.  &#x60;PENDING&#x60; &#x60;COMPLETED&#x60; &#x60;CANCELED&#x60; &#x60;WAITING_FOR_REFUND&#x60; &#x60;REFUNDED&#x60; &#x60;EXPIRED&#x60; &#x60;ERROR&#x60; | 
  **type_** | **string** | Tipo da transação. Aceita CSV: DEPOSIT,WITHDRAW,COMMISSION,LIQUIDATION,ADJUSTMENT. | 
  **method** | **string** | Trilho da transação, vários separados por vírgula.  &#x60;PIX&#x60; &#x60;INTERNAL_TRANSFER&#x60; &#x60;BANK_SLIP&#x60; &#x60;TED&#x60; | 
- **amount** | **float32** | Filtro por valor. Mínimo 0.01. | 
+ **amount** | **float64** | Filtro por valor. Mínimo 0.01. | 
  **document** | **string** | CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato. | 
  **name** | **string** | Filtro por nome. | 
  **endToEndId** | **string** | ID end-to-end do Pix. | 

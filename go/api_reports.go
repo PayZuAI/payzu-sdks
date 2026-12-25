@@ -336,8 +336,8 @@ type ApiGetUserBankStatementsRequest struct {
 	operation *string
 	reason *string
 	transactionId *string
-	amountFrom *float32
-	amountTo *float32
+	amountFrom *float64
+	amountTo *float64
 	page *int32
 	limit *int32
 	sortBy *string
@@ -381,13 +381,13 @@ func (r ApiGetUserBankStatementsRequest) TransactionId(transactionId string) Api
 }
 
 // Valor mínimo.
-func (r ApiGetUserBankStatementsRequest) AmountFrom(amountFrom float32) ApiGetUserBankStatementsRequest {
+func (r ApiGetUserBankStatementsRequest) AmountFrom(amountFrom float64) ApiGetUserBankStatementsRequest {
 	r.amountFrom = &amountFrom
 	return r
 }
 
 // Valor máximo.
-func (r ApiGetUserBankStatementsRequest) AmountTo(amountTo float32) ApiGetUserBankStatementsRequest {
+func (r ApiGetUserBankStatementsRequest) AmountTo(amountTo float64) ApiGetUserBankStatementsRequest {
 	r.amountTo = &amountTo
 	return r
 }
@@ -603,8 +603,8 @@ type ApiGetUserDepositPendingRequest struct {
 	document *string
 	name *string
 	endToEndId *string
-	amountMin *float32
-	amountMax *float32
+	amountMin *float64
+	amountMax *float64
 	createdAtFrom *time.Time
 	createdAtTo *time.Time
 	page *int32
@@ -636,13 +636,13 @@ func (r ApiGetUserDepositPendingRequest) EndToEndId(endToEndId string) ApiGetUse
 }
 
 // Valor mínimo.
-func (r ApiGetUserDepositPendingRequest) AmountMin(amountMin float32) ApiGetUserDepositPendingRequest {
+func (r ApiGetUserDepositPendingRequest) AmountMin(amountMin float64) ApiGetUserDepositPendingRequest {
 	r.amountMin = &amountMin
 	return r
 }
 
 // Valor máximo.
-func (r ApiGetUserDepositPendingRequest) AmountMax(amountMax float32) ApiGetUserDepositPendingRequest {
+func (r ApiGetUserDepositPendingRequest) AmountMax(amountMax float64) ApiGetUserDepositPendingRequest {
 	r.amountMax = &amountMax
 	return r
 }
@@ -1437,7 +1437,7 @@ type ApiGetUserTransactionsRequest struct {
 	status *string
 	type_ *string
 	method *string
-	amount *float32
+	amount *float64
 	document *string
 	name *string
 	endToEndId *string
@@ -1497,7 +1497,7 @@ func (r ApiGetUserTransactionsRequest) Method(method string) ApiGetUserTransacti
 }
 
 // Filtro por valor. Mínimo 0.01.
-func (r ApiGetUserTransactionsRequest) Amount(amount float32) ApiGetUserTransactionsRequest {
+func (r ApiGetUserTransactionsRequest) Amount(amount float64) ApiGetUserTransactionsRequest {
 	r.amount = &amount
 	return r
 }

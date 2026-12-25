@@ -3,6 +3,10 @@ outputDir: go
 templateDir: templates/go
 gitUserId: PayZuAI
 gitRepoId: payzu-sdks/go/v4
+# O padrão, float32, perde centavos a partir de R$ 131.072,00.
+typeMappings:
+  float: float64
+  number: float64
 nameMappings:
   hasSecret: HasSecretConfigured
   PROCESSED: Processed
@@ -10,7 +14,7 @@ nameMappings:
 additionalProperties:
   enumUnknownDefaultCase: true
   packageName: payzupix
-  packageVersion: 4.4.0
+  packageVersion: 4.4.1
 globalProperties:
   apis: ""
   models: ""

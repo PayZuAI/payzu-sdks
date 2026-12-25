@@ -31,7 +31,7 @@ type WithdrawBatchItemRefusedEvent struct {
 	// Referência do item.
 	ClientReference string `json:"clientReference"`
 	// Valor do item, em reais.
-	Amount float32 `json:"amount"`
+	Amount float64 `json:"amount"`
 	// Chave Pix de destino.
 	PixKey string `json:"pixKey"`
 	// Tipo da chave: `cpf`, `cnpj`, `email`, `phone` ou `evp` (chave aleatória).
@@ -59,7 +59,7 @@ type _WithdrawBatchItemRefusedEvent WithdrawBatchItemRefusedEvent
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewWithdrawBatchItemRefusedEvent(id string, batchId string, position int32, clientReference string, amount float32, pixKey string, pixType string, description NullableString, virtualAccount NullableString, status string, refusal WithdrawBatchItemRefusedEventRefusal, createdAt time.Time, queuedAt NullableTime, refusedAt time.Time, updatedAt time.Time) *WithdrawBatchItemRefusedEvent {
+func NewWithdrawBatchItemRefusedEvent(id string, batchId string, position int32, clientReference string, amount float64, pixKey string, pixType string, description NullableString, virtualAccount NullableString, status string, refusal WithdrawBatchItemRefusedEventRefusal, createdAt time.Time, queuedAt NullableTime, refusedAt time.Time, updatedAt time.Time) *WithdrawBatchItemRefusedEvent {
 	this := WithdrawBatchItemRefusedEvent{}
 	this.Id = id
 	this.BatchId = batchId
@@ -184,9 +184,9 @@ func (o *WithdrawBatchItemRefusedEvent) SetClientReference(v string) {
 }
 
 // GetAmount returns the Amount field value
-func (o *WithdrawBatchItemRefusedEvent) GetAmount() float32 {
+func (o *WithdrawBatchItemRefusedEvent) GetAmount() float64 {
 	if o == nil {
-		var ret float32
+		var ret float64
 		return ret
 	}
 
@@ -195,7 +195,7 @@ func (o *WithdrawBatchItemRefusedEvent) GetAmount() float32 {
 
 // GetAmountOk returns a tuple with the Amount field value
 // and a boolean to check if the value has been set.
-func (o *WithdrawBatchItemRefusedEvent) GetAmountOk() (*float32, bool) {
+func (o *WithdrawBatchItemRefusedEvent) GetAmountOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -203,7 +203,7 @@ func (o *WithdrawBatchItemRefusedEvent) GetAmountOk() (*float32, bool) {
 }
 
 // SetAmount sets field value
-func (o *WithdrawBatchItemRefusedEvent) SetAmount(v float32) {
+func (o *WithdrawBatchItemRefusedEvent) SetAmount(v float64) {
 	o.Amount = v
 }
 

@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **BatchId** | **string** | Identificador do lote. É o &#x60;id&#x60; do aviso &#x60;WITHDRAW_BATCH_FINISHED&#x60;. | 
 **Position** | **int32** | Posição do item no lote. | 
 **ClientReference** | **string** | Referência do item. | 
-**Amount** | **float32** | Valor do item, em reais. | 
+**Amount** | **float64** | Valor do item, em reais. | 
 **PixKey** | **string** | Chave Pix de destino. | 
 **PixType** | **string** | Tipo da chave: &#x60;cpf&#x60;, &#x60;cnpj&#x60;, &#x60;email&#x60;, &#x60;phone&#x60; ou &#x60;evp&#x60; (chave aleatória). | 
 **Description** | **NullableString** | Descrição informada no item. | 
@@ -24,7 +24,7 @@ Name | Type | Description | Notes
 
 ### NewWithdrawBatchItemRefusedEvent
 
-`func NewWithdrawBatchItemRefusedEvent(id string, batchId string, position int32, clientReference string, amount float32, pixKey string, pixType string, description NullableString, virtualAccount NullableString, status string, refusal WithdrawBatchItemRefusedEventRefusal, createdAt time.Time, queuedAt NullableTime, refusedAt time.Time, updatedAt time.Time, ) *WithdrawBatchItemRefusedEvent`
+`func NewWithdrawBatchItemRefusedEvent(id string, batchId string, position int32, clientReference string, amount float64, pixKey string, pixType string, description NullableString, virtualAccount NullableString, status string, refusal WithdrawBatchItemRefusedEventRefusal, createdAt time.Time, queuedAt NullableTime, refusedAt time.Time, updatedAt time.Time, ) *WithdrawBatchItemRefusedEvent`
 
 NewWithdrawBatchItemRefusedEvent instantiates a new WithdrawBatchItemRefusedEvent object
 This constructor will assign default values to properties that have it defined,
@@ -121,20 +121,20 @@ SetClientReference sets ClientReference field to given value.
 
 ### GetAmount
 
-`func (o *WithdrawBatchItemRefusedEvent) GetAmount() float32`
+`func (o *WithdrawBatchItemRefusedEvent) GetAmount() float64`
 
 GetAmount returns the Amount field if non-nil, zero value otherwise.
 
 ### GetAmountOk
 
-`func (o *WithdrawBatchItemRefusedEvent) GetAmountOk() (*float32, bool)`
+`func (o *WithdrawBatchItemRefusedEvent) GetAmountOk() (*float64, bool)`
 
 GetAmountOk returns a tuple with the Amount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAmount
 
-`func (o *WithdrawBatchItemRefusedEvent) SetAmount(v float32)`
+`func (o *WithdrawBatchItemRefusedEvent) SetAmount(v float64)`
 
 SetAmount sets Amount field to given value.
 

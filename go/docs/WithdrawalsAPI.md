@@ -176,7 +176,7 @@ import (
 )
 
 func main() {
-	postWithdrawRequest := *openapiclient.NewPostWithdrawRequest(float32(2), "teste@teste.com", "email") // PostWithdrawRequest | 
+	postWithdrawRequest := *openapiclient.NewPostWithdrawRequest(float64(2), "teste@teste.com", "email") // PostWithdrawRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)

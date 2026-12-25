@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **PayerAccountNumber** | **string** | Conta do pagador. | 
 **ReceiverAccountNumber** | **string** | Conta de destino. | 
-**Amount** | **float32** | Valor da transferência em BRL, com no máximo 2 casas decimais. | 
+**Amount** | **float64** | Valor da transferência em BRL, com no máximo 2 casas decimais. | 
 **Description** | Pointer to **string** | Descrição opcional da transferência. | [optional] 
 **CallbackUrl** | Pointer to **string** | URL para notificações da transação: http ou https, pública, sem usuário e senha e sem IPv6 literal. | [optional] 
 **ClientReference** | Pointer to **string** | Referência externa para idempotência / reconciliação. | [optional] 
@@ -16,7 +16,7 @@ Name | Type | Description | Notes
 
 ### NewPostInternalTransferRequest
 
-`func NewPostInternalTransferRequest(payerAccountNumber string, receiverAccountNumber string, amount float32, ) *PostInternalTransferRequest`
+`func NewPostInternalTransferRequest(payerAccountNumber string, receiverAccountNumber string, amount float64, ) *PostInternalTransferRequest`
 
 NewPostInternalTransferRequest instantiates a new PostInternalTransferRequest object
 This constructor will assign default values to properties that have it defined,
@@ -73,20 +73,20 @@ SetReceiverAccountNumber sets ReceiverAccountNumber field to given value.
 
 ### GetAmount
 
-`func (o *PostInternalTransferRequest) GetAmount() float32`
+`func (o *PostInternalTransferRequest) GetAmount() float64`
 
 GetAmount returns the Amount field if non-nil, zero value otherwise.
 
 ### GetAmountOk
 
-`func (o *PostInternalTransferRequest) GetAmountOk() (*float32, bool)`
+`func (o *PostInternalTransferRequest) GetAmountOk() (*float64, bool)`
 
 GetAmountOk returns a tuple with the Amount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAmount
 
-`func (o *PostInternalTransferRequest) SetAmount(v float32)`
+`func (o *PostInternalTransferRequest) SetAmount(v float64)`
 
 SetAmount sets Amount field to given value.
 

@@ -26,19 +26,19 @@ type GetUser200Response struct {
 	// Nome cadastrado da conta.
 	Name *string `json:"name,omitempty"`
 	// Saldo livre para saques e transferências, em reais.
-	BalanceAvailable *float32 `json:"balanceAvailable,omitempty"`
+	BalanceAvailable *float64 `json:"balanceAvailable,omitempty"`
 	// Parte do saldo retida, em reais.
-	BalanceBlocked *float32 `json:"balanceBlocked,omitempty"`
+	BalanceBlocked *float64 `json:"balanceBlocked,omitempty"`
 	// Situação da conta.
 	Status *string `json:"status,omitempty"`
 	// Valor mínimo aceito em cada cobrança de entrada, em reais; abaixo do piso a criação é recusada.
-	CashInTicketMin *float32 `json:"cashInTicketMin,omitempty"`
+	CashInTicketMin *float64 `json:"cashInTicketMin,omitempty"`
 	// Valor máximo aceito em cada cobrança de entrada, em reais; acima do teto a criação é recusada.
-	CashInTicketMax *float32 `json:"cashInTicketMax,omitempty"`
+	CashInTicketMax *float64 `json:"cashInTicketMax,omitempty"`
 	// Valor mínimo por saque ou transferência interna, em reais; abaixo do piso o pedido é recusado.
-	CashOutTicketMin *float32 `json:"cashOutTicketMin,omitempty"`
+	CashOutTicketMin *float64 `json:"cashOutTicketMin,omitempty"`
 	// Valor máximo por saque ou transferência interna, em reais; acima do teto o pedido é recusado.
-	CashOutTicketMax *float32 `json:"cashOutTicketMax,omitempty"`
+	CashOutTicketMax *float64 `json:"cashOutTicketMax,omitempty"`
 	ServiceFee *GetUser200ResponseServiceFee `json:"ServiceFee,omitempty"`
 	DailyWithdrawLimit *GetUser200ResponseDailyWithdrawLimit `json:"DailyWithdrawLimit,omitempty"`
 }
@@ -167,9 +167,9 @@ func (o *GetUser200Response) SetName(v string) {
 }
 
 // GetBalanceAvailable returns the BalanceAvailable field value if set, zero value otherwise.
-func (o *GetUser200Response) GetBalanceAvailable() float32 {
+func (o *GetUser200Response) GetBalanceAvailable() float64 {
 	if o == nil || IsNil(o.BalanceAvailable) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.BalanceAvailable
@@ -177,7 +177,7 @@ func (o *GetUser200Response) GetBalanceAvailable() float32 {
 
 // GetBalanceAvailableOk returns a tuple with the BalanceAvailable field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GetUser200Response) GetBalanceAvailableOk() (*float32, bool) {
+func (o *GetUser200Response) GetBalanceAvailableOk() (*float64, bool) {
 	if o == nil || IsNil(o.BalanceAvailable) {
 		return nil, false
 	}
@@ -193,15 +193,15 @@ func (o *GetUser200Response) HasBalanceAvailable() bool {
 	return false
 }
 
-// SetBalanceAvailable gets a reference to the given float32 and assigns it to the BalanceAvailable field.
-func (o *GetUser200Response) SetBalanceAvailable(v float32) {
+// SetBalanceAvailable gets a reference to the given float64 and assigns it to the BalanceAvailable field.
+func (o *GetUser200Response) SetBalanceAvailable(v float64) {
 	o.BalanceAvailable = &v
 }
 
 // GetBalanceBlocked returns the BalanceBlocked field value if set, zero value otherwise.
-func (o *GetUser200Response) GetBalanceBlocked() float32 {
+func (o *GetUser200Response) GetBalanceBlocked() float64 {
 	if o == nil || IsNil(o.BalanceBlocked) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.BalanceBlocked
@@ -209,7 +209,7 @@ func (o *GetUser200Response) GetBalanceBlocked() float32 {
 
 // GetBalanceBlockedOk returns a tuple with the BalanceBlocked field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GetUser200Response) GetBalanceBlockedOk() (*float32, bool) {
+func (o *GetUser200Response) GetBalanceBlockedOk() (*float64, bool) {
 	if o == nil || IsNil(o.BalanceBlocked) {
 		return nil, false
 	}
@@ -225,8 +225,8 @@ func (o *GetUser200Response) HasBalanceBlocked() bool {
 	return false
 }
 
-// SetBalanceBlocked gets a reference to the given float32 and assigns it to the BalanceBlocked field.
-func (o *GetUser200Response) SetBalanceBlocked(v float32) {
+// SetBalanceBlocked gets a reference to the given float64 and assigns it to the BalanceBlocked field.
+func (o *GetUser200Response) SetBalanceBlocked(v float64) {
 	o.BalanceBlocked = &v
 }
 
@@ -263,9 +263,9 @@ func (o *GetUser200Response) SetStatus(v string) {
 }
 
 // GetCashInTicketMin returns the CashInTicketMin field value if set, zero value otherwise.
-func (o *GetUser200Response) GetCashInTicketMin() float32 {
+func (o *GetUser200Response) GetCashInTicketMin() float64 {
 	if o == nil || IsNil(o.CashInTicketMin) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.CashInTicketMin
@@ -273,7 +273,7 @@ func (o *GetUser200Response) GetCashInTicketMin() float32 {
 
 // GetCashInTicketMinOk returns a tuple with the CashInTicketMin field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GetUser200Response) GetCashInTicketMinOk() (*float32, bool) {
+func (o *GetUser200Response) GetCashInTicketMinOk() (*float64, bool) {
 	if o == nil || IsNil(o.CashInTicketMin) {
 		return nil, false
 	}
@@ -289,15 +289,15 @@ func (o *GetUser200Response) HasCashInTicketMin() bool {
 	return false
 }
 
-// SetCashInTicketMin gets a reference to the given float32 and assigns it to the CashInTicketMin field.
-func (o *GetUser200Response) SetCashInTicketMin(v float32) {
+// SetCashInTicketMin gets a reference to the given float64 and assigns it to the CashInTicketMin field.
+func (o *GetUser200Response) SetCashInTicketMin(v float64) {
 	o.CashInTicketMin = &v
 }
 
 // GetCashInTicketMax returns the CashInTicketMax field value if set, zero value otherwise.
-func (o *GetUser200Response) GetCashInTicketMax() float32 {
+func (o *GetUser200Response) GetCashInTicketMax() float64 {
 	if o == nil || IsNil(o.CashInTicketMax) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.CashInTicketMax
@@ -305,7 +305,7 @@ func (o *GetUser200Response) GetCashInTicketMax() float32 {
 
 // GetCashInTicketMaxOk returns a tuple with the CashInTicketMax field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GetUser200Response) GetCashInTicketMaxOk() (*float32, bool) {
+func (o *GetUser200Response) GetCashInTicketMaxOk() (*float64, bool) {
 	if o == nil || IsNil(o.CashInTicketMax) {
 		return nil, false
 	}
@@ -321,15 +321,15 @@ func (o *GetUser200Response) HasCashInTicketMax() bool {
 	return false
 }
 
-// SetCashInTicketMax gets a reference to the given float32 and assigns it to the CashInTicketMax field.
-func (o *GetUser200Response) SetCashInTicketMax(v float32) {
+// SetCashInTicketMax gets a reference to the given float64 and assigns it to the CashInTicketMax field.
+func (o *GetUser200Response) SetCashInTicketMax(v float64) {
 	o.CashInTicketMax = &v
 }
 
 // GetCashOutTicketMin returns the CashOutTicketMin field value if set, zero value otherwise.
-func (o *GetUser200Response) GetCashOutTicketMin() float32 {
+func (o *GetUser200Response) GetCashOutTicketMin() float64 {
 	if o == nil || IsNil(o.CashOutTicketMin) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.CashOutTicketMin
@@ -337,7 +337,7 @@ func (o *GetUser200Response) GetCashOutTicketMin() float32 {
 
 // GetCashOutTicketMinOk returns a tuple with the CashOutTicketMin field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GetUser200Response) GetCashOutTicketMinOk() (*float32, bool) {
+func (o *GetUser200Response) GetCashOutTicketMinOk() (*float64, bool) {
 	if o == nil || IsNil(o.CashOutTicketMin) {
 		return nil, false
 	}
@@ -353,15 +353,15 @@ func (o *GetUser200Response) HasCashOutTicketMin() bool {
 	return false
 }
 
-// SetCashOutTicketMin gets a reference to the given float32 and assigns it to the CashOutTicketMin field.
-func (o *GetUser200Response) SetCashOutTicketMin(v float32) {
+// SetCashOutTicketMin gets a reference to the given float64 and assigns it to the CashOutTicketMin field.
+func (o *GetUser200Response) SetCashOutTicketMin(v float64) {
 	o.CashOutTicketMin = &v
 }
 
 // GetCashOutTicketMax returns the CashOutTicketMax field value if set, zero value otherwise.
-func (o *GetUser200Response) GetCashOutTicketMax() float32 {
+func (o *GetUser200Response) GetCashOutTicketMax() float64 {
 	if o == nil || IsNil(o.CashOutTicketMax) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.CashOutTicketMax
@@ -369,7 +369,7 @@ func (o *GetUser200Response) GetCashOutTicketMax() float32 {
 
 // GetCashOutTicketMaxOk returns a tuple with the CashOutTicketMax field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GetUser200Response) GetCashOutTicketMaxOk() (*float32, bool) {
+func (o *GetUser200Response) GetCashOutTicketMaxOk() (*float64, bool) {
 	if o == nil || IsNil(o.CashOutTicketMax) {
 		return nil, false
 	}
@@ -385,8 +385,8 @@ func (o *GetUser200Response) HasCashOutTicketMax() bool {
 	return false
 }
 
-// SetCashOutTicketMax gets a reference to the given float32 and assigns it to the CashOutTicketMax field.
-func (o *GetUser200Response) SetCashOutTicketMax(v float32) {
+// SetCashOutTicketMax gets a reference to the given float64 and assigns it to the CashOutTicketMax field.
+func (o *GetUser200Response) SetCashOutTicketMax(v float64) {
 	o.CashOutTicketMax = &v
 }
 

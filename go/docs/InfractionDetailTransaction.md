@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | Pointer to **string** |  | [optional] 
-**Amount** | Pointer to **float32** | Valor da transação contestada, em reais com casas decimais. | [optional] 
+**Amount** | Pointer to **float64** | Valor da transação contestada, em reais com casas decimais. | [optional] 
 **PayerName** | Pointer to **NullableString** | Nome do pagador do Pix, conforme informado pelo provedor. | [optional] 
 **PayerDocument** | Pointer to **NullableString** | CPF ou CNPJ do pagador do Pix, conforme informado pelo provedor. | [optional] 
 **ReceiverName** | Pointer to **NullableString** | Nome do recebedor do Pix, conforme informado pelo provedor. | [optional] 
@@ -58,20 +58,20 @@ HasId returns a boolean if a field has been set.
 
 ### GetAmount
 
-`func (o *InfractionDetailTransaction) GetAmount() float32`
+`func (o *InfractionDetailTransaction) GetAmount() float64`
 
 GetAmount returns the Amount field if non-nil, zero value otherwise.
 
 ### GetAmountOk
 
-`func (o *InfractionDetailTransaction) GetAmountOk() (*float32, bool)`
+`func (o *InfractionDetailTransaction) GetAmountOk() (*float64, bool)`
 
 GetAmountOk returns a tuple with the Amount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAmount
 
-`func (o *InfractionDetailTransaction) SetAmount(v float32)`
+`func (o *InfractionDetailTransaction) SetAmount(v float64)`
 
 SetAmount sets Amount field to given value.
 

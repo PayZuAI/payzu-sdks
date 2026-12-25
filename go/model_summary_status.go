@@ -22,9 +22,9 @@ type SummaryStatus struct {
 	// Quantidade de transações nessa situação dentro do período.
 	Count *int32 `json:"count,omitempty"`
 	// Soma dos valores dessas transações.
-	Amount *float32 `json:"amount,omitempty"`
+	Amount *float64 `json:"amount,omitempty"`
 	// Soma das taxas cobradas nessas transações, em reais.
-	ServiceFeeCharged *float32 `json:"serviceFeeCharged,omitempty"`
+	ServiceFeeCharged *float64 `json:"serviceFeeCharged,omitempty"`
 }
 
 // NewSummaryStatus instantiates a new SummaryStatus object
@@ -77,9 +77,9 @@ func (o *SummaryStatus) SetCount(v int32) {
 }
 
 // GetAmount returns the Amount field value if set, zero value otherwise.
-func (o *SummaryStatus) GetAmount() float32 {
+func (o *SummaryStatus) GetAmount() float64 {
 	if o == nil || IsNil(o.Amount) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.Amount
@@ -87,7 +87,7 @@ func (o *SummaryStatus) GetAmount() float32 {
 
 // GetAmountOk returns a tuple with the Amount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *SummaryStatus) GetAmountOk() (*float32, bool) {
+func (o *SummaryStatus) GetAmountOk() (*float64, bool) {
 	if o == nil || IsNil(o.Amount) {
 		return nil, false
 	}
@@ -103,15 +103,15 @@ func (o *SummaryStatus) HasAmount() bool {
 	return false
 }
 
-// SetAmount gets a reference to the given float32 and assigns it to the Amount field.
-func (o *SummaryStatus) SetAmount(v float32) {
+// SetAmount gets a reference to the given float64 and assigns it to the Amount field.
+func (o *SummaryStatus) SetAmount(v float64) {
 	o.Amount = &v
 }
 
 // GetServiceFeeCharged returns the ServiceFeeCharged field value if set, zero value otherwise.
-func (o *SummaryStatus) GetServiceFeeCharged() float32 {
+func (o *SummaryStatus) GetServiceFeeCharged() float64 {
 	if o == nil || IsNil(o.ServiceFeeCharged) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.ServiceFeeCharged
@@ -119,7 +119,7 @@ func (o *SummaryStatus) GetServiceFeeCharged() float32 {
 
 // GetServiceFeeChargedOk returns a tuple with the ServiceFeeCharged field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *SummaryStatus) GetServiceFeeChargedOk() (*float32, bool) {
+func (o *SummaryStatus) GetServiceFeeChargedOk() (*float64, bool) {
 	if o == nil || IsNil(o.ServiceFeeCharged) {
 		return nil, false
 	}
@@ -135,8 +135,8 @@ func (o *SummaryStatus) HasServiceFeeCharged() bool {
 	return false
 }
 
-// SetServiceFeeCharged gets a reference to the given float32 and assigns it to the ServiceFeeCharged field.
-func (o *SummaryStatus) SetServiceFeeCharged(v float32) {
+// SetServiceFeeCharged gets a reference to the given float64 and assigns it to the ServiceFeeCharged field.
+func (o *SummaryStatus) SetServiceFeeCharged(v float64) {
 	o.ServiceFeeCharged = &v
 }
 

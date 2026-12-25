@@ -20,7 +20,7 @@ var _ MappedNullable = &RefundRequest{}
 // RefundRequest Só aceita amount, description e clientReference; outro campo é recusado com 400.
 type RefundRequest struct {
 	// Valor a devolver, em reais, com no máximo 2 casas decimais.
-	Amount *float32 `json:"amount,omitempty"`
+	Amount *float64 `json:"amount,omitempty"`
 	// Descrição livre da devolução.
 	Description *string `json:"description,omitempty"`
 	// Chave de idempotência.
@@ -48,9 +48,9 @@ func NewRefundRequestWithDefaults() *RefundRequest {
 }
 
 // GetAmount returns the Amount field value if set, zero value otherwise.
-func (o *RefundRequest) GetAmount() float32 {
+func (o *RefundRequest) GetAmount() float64 {
 	if o == nil || IsNil(o.Amount) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.Amount
@@ -58,7 +58,7 @@ func (o *RefundRequest) GetAmount() float32 {
 
 // GetAmountOk returns a tuple with the Amount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *RefundRequest) GetAmountOk() (*float32, bool) {
+func (o *RefundRequest) GetAmountOk() (*float64, bool) {
 	if o == nil || IsNil(o.Amount) {
 		return nil, false
 	}
@@ -74,8 +74,8 @@ func (o *RefundRequest) HasAmount() bool {
 	return false
 }
 
-// SetAmount gets a reference to the given float32 and assigns it to the Amount field.
-func (o *RefundRequest) SetAmount(v float32) {
+// SetAmount gets a reference to the given float64 and assigns it to the Amount field.
+func (o *RefundRequest) SetAmount(v float64) {
 	o.Amount = &v
 }
 

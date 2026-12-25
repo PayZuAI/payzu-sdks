@@ -27,7 +27,7 @@ type WithdrawBatchFinishedEvent struct {
 	// Referência do lote.
 	ClientReference string `json:"clientReference"`
 	// Valor total do lote, em reais.
-	Amount float32 `json:"amount"`
+	Amount float64 `json:"amount"`
 	// `FINISHED`: todos os itens foram processados ou recusados.
 	Status string `json:"status"`
 	// Quantidade de itens do lote.
@@ -51,7 +51,7 @@ type _WithdrawBatchFinishedEvent WithdrawBatchFinishedEvent
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewWithdrawBatchFinishedEvent(id string, clientReference string, amount float32, status string, itemCount int32, summary WithdrawBatchFinishedEventSummary, createdAt time.Time, queuedAt NullableTime, pendingAt NullableTime, finishedAt NullableTime, updatedAt time.Time) *WithdrawBatchFinishedEvent {
+func NewWithdrawBatchFinishedEvent(id string, clientReference string, amount float64, status string, itemCount int32, summary WithdrawBatchFinishedEventSummary, createdAt time.Time, queuedAt NullableTime, pendingAt NullableTime, finishedAt NullableTime, updatedAt time.Time) *WithdrawBatchFinishedEvent {
 	this := WithdrawBatchFinishedEvent{}
 	this.Id = id
 	this.ClientReference = clientReference
@@ -124,9 +124,9 @@ func (o *WithdrawBatchFinishedEvent) SetClientReference(v string) {
 }
 
 // GetAmount returns the Amount field value
-func (o *WithdrawBatchFinishedEvent) GetAmount() float32 {
+func (o *WithdrawBatchFinishedEvent) GetAmount() float64 {
 	if o == nil {
-		var ret float32
+		var ret float64
 		return ret
 	}
 
@@ -135,7 +135,7 @@ func (o *WithdrawBatchFinishedEvent) GetAmount() float32 {
 
 // GetAmountOk returns a tuple with the Amount field value
 // and a boolean to check if the value has been set.
-func (o *WithdrawBatchFinishedEvent) GetAmountOk() (*float32, bool) {
+func (o *WithdrawBatchFinishedEvent) GetAmountOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -143,7 +143,7 @@ func (o *WithdrawBatchFinishedEvent) GetAmountOk() (*float32, bool) {
 }
 
 // SetAmount sets field value
-func (o *WithdrawBatchFinishedEvent) SetAmount(v float32) {
+func (o *WithdrawBatchFinishedEvent) SetAmount(v float64) {
 	o.Amount = v
 }
 

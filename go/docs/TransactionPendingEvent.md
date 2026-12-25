@@ -40,15 +40,15 @@ Name | Type | Description | Notes
 **CreatedAt** | **time.Time** | Criação da transação. | 
 **UpdatedAt** | **time.Time** | Última alteração da transação. Com &#x60;id&#x60;, serve para deduplicar e ordenar os avisos de transação. | 
 **CallbackUrl** | **NullableString** | A URL de aviso enviada na criação da transação. | 
-**Amount** | **float32** | Valor da transação, em reais. | 
-**ServiceFeeCharged** | Pointer to **float32** | Tarifa PayZu, em reais, que pode ter mais de duas casas decimais. No saque, a tarifa é gravada depois do envio à instituição e até lá vem &#x60;0&#x60;. Pode não vir, conforme a configuração da conta. | [optional] 
+**Amount** | **float64** | Valor da transação, em reais. | 
+**ServiceFeeCharged** | Pointer to **float64** | Tarifa PayZu, em reais, que pode ter mais de duas casas decimais. No saque, a tarifa é gravada depois do envio à instituição e até lá vem &#x60;0&#x60;. Pode não vir, conforme a configuração da conta. | [optional] 
 **ReceiverAccountNumber** | Pointer to **NullableString** | Conta PayZu de destino. Não vem no saque para chave pago como transferência entre contas PayZu. | [optional] 
 
 ## Methods
 
 ### NewTransactionPendingEvent
 
-`func NewTransactionPendingEvent(id string, type_ string, status string, method string, clientReference NullableString, virtualAccount NullableString, qrCodeText NullableString, qrCodeUrl NullableString, generatedName NullableString, generatedDocument NullableString, generatedEmail NullableString, payerName NullableString, payerDocument NullableString, payerAccountNumber NullableString, payerInstitutionIspb NullableString, payerInstitutionName NullableString, receiverName NullableString, receiverDocument NullableString, receiverInstitutionIspb NullableString, receiverInstitutionName NullableString, withdrawPixKey NullableString, withdrawPixType NullableString, withdrawQrCodeText NullableString, endToEndId NullableString, cancellationReason NullableString, paidAt NullableTime, refundEndToEndId NullableString, refundAmount NullableString, refundStatus NullableString, refundReason NullableString, refundDescription NullableString, refundedAt NullableTime, qrCodeBase64 NullableString, createdAt time.Time, updatedAt time.Time, callbackUrl NullableString, amount float32, ) *TransactionPendingEvent`
+`func NewTransactionPendingEvent(id string, type_ string, status string, method string, clientReference NullableString, virtualAccount NullableString, qrCodeText NullableString, qrCodeUrl NullableString, generatedName NullableString, generatedDocument NullableString, generatedEmail NullableString, payerName NullableString, payerDocument NullableString, payerAccountNumber NullableString, payerInstitutionIspb NullableString, payerInstitutionName NullableString, receiverName NullableString, receiverDocument NullableString, receiverInstitutionIspb NullableString, receiverInstitutionName NullableString, withdrawPixKey NullableString, withdrawPixType NullableString, withdrawQrCodeText NullableString, endToEndId NullableString, cancellationReason NullableString, paidAt NullableTime, refundEndToEndId NullableString, refundAmount NullableString, refundStatus NullableString, refundReason NullableString, refundDescription NullableString, refundedAt NullableTime, qrCodeBase64 NullableString, createdAt time.Time, updatedAt time.Time, callbackUrl NullableString, amount float64, ) *TransactionPendingEvent`
 
 NewTransactionPendingEvent instantiates a new TransactionPendingEvent object
 This constructor will assign default values to properties that have it defined,
@@ -1085,40 +1085,40 @@ SetCallbackUrl sets CallbackUrl field to given value.
 UnsetCallbackUrl ensures that no value is present for CallbackUrl, not even an explicit nil
 ### GetAmount
 
-`func (o *TransactionPendingEvent) GetAmount() float32`
+`func (o *TransactionPendingEvent) GetAmount() float64`
 
 GetAmount returns the Amount field if non-nil, zero value otherwise.
 
 ### GetAmountOk
 
-`func (o *TransactionPendingEvent) GetAmountOk() (*float32, bool)`
+`func (o *TransactionPendingEvent) GetAmountOk() (*float64, bool)`
 
 GetAmountOk returns a tuple with the Amount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAmount
 
-`func (o *TransactionPendingEvent) SetAmount(v float32)`
+`func (o *TransactionPendingEvent) SetAmount(v float64)`
 
 SetAmount sets Amount field to given value.
 
 
 ### GetServiceFeeCharged
 
-`func (o *TransactionPendingEvent) GetServiceFeeCharged() float32`
+`func (o *TransactionPendingEvent) GetServiceFeeCharged() float64`
 
 GetServiceFeeCharged returns the ServiceFeeCharged field if non-nil, zero value otherwise.
 
 ### GetServiceFeeChargedOk
 
-`func (o *TransactionPendingEvent) GetServiceFeeChargedOk() (*float32, bool)`
+`func (o *TransactionPendingEvent) GetServiceFeeChargedOk() (*float64, bool)`
 
 GetServiceFeeChargedOk returns a tuple with the ServiceFeeCharged field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetServiceFeeCharged
 
-`func (o *TransactionPendingEvent) SetServiceFeeCharged(v float32)`
+`func (o *TransactionPendingEvent) SetServiceFeeCharged(v float64)`
 
 SetServiceFeeCharged sets ServiceFeeCharged field to given value.
 

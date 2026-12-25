@@ -20,9 +20,9 @@ var _ MappedNullable = &GetUserBalance200Response{}
 // GetUserBalance200Response struct for GetUserBalance200Response
 type GetUserBalance200Response struct {
 	// Saldo livre para saques e transferências, em reais, da conta dona do token.
-	BalanceAvailable *float32 `json:"balanceAvailable,omitempty"`
+	BalanceAvailable *float64 `json:"balanceAvailable,omitempty"`
 	// Saldo retido e indisponível, em reais.
-	BalanceBlocked *float32 `json:"balanceBlocked,omitempty"`
+	BalanceBlocked *float64 `json:"balanceBlocked,omitempty"`
 }
 
 // NewGetUserBalance200Response instantiates a new GetUserBalance200Response object
@@ -43,9 +43,9 @@ func NewGetUserBalance200ResponseWithDefaults() *GetUserBalance200Response {
 }
 
 // GetBalanceAvailable returns the BalanceAvailable field value if set, zero value otherwise.
-func (o *GetUserBalance200Response) GetBalanceAvailable() float32 {
+func (o *GetUserBalance200Response) GetBalanceAvailable() float64 {
 	if o == nil || IsNil(o.BalanceAvailable) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.BalanceAvailable
@@ -53,7 +53,7 @@ func (o *GetUserBalance200Response) GetBalanceAvailable() float32 {
 
 // GetBalanceAvailableOk returns a tuple with the BalanceAvailable field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GetUserBalance200Response) GetBalanceAvailableOk() (*float32, bool) {
+func (o *GetUserBalance200Response) GetBalanceAvailableOk() (*float64, bool) {
 	if o == nil || IsNil(o.BalanceAvailable) {
 		return nil, false
 	}
@@ -69,15 +69,15 @@ func (o *GetUserBalance200Response) HasBalanceAvailable() bool {
 	return false
 }
 
-// SetBalanceAvailable gets a reference to the given float32 and assigns it to the BalanceAvailable field.
-func (o *GetUserBalance200Response) SetBalanceAvailable(v float32) {
+// SetBalanceAvailable gets a reference to the given float64 and assigns it to the BalanceAvailable field.
+func (o *GetUserBalance200Response) SetBalanceAvailable(v float64) {
 	o.BalanceAvailable = &v
 }
 
 // GetBalanceBlocked returns the BalanceBlocked field value if set, zero value otherwise.
-func (o *GetUserBalance200Response) GetBalanceBlocked() float32 {
+func (o *GetUserBalance200Response) GetBalanceBlocked() float64 {
 	if o == nil || IsNil(o.BalanceBlocked) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.BalanceBlocked
@@ -85,7 +85,7 @@ func (o *GetUserBalance200Response) GetBalanceBlocked() float32 {
 
 // GetBalanceBlockedOk returns a tuple with the BalanceBlocked field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GetUserBalance200Response) GetBalanceBlockedOk() (*float32, bool) {
+func (o *GetUserBalance200Response) GetBalanceBlockedOk() (*float64, bool) {
 	if o == nil || IsNil(o.BalanceBlocked) {
 		return nil, false
 	}
@@ -101,8 +101,8 @@ func (o *GetUserBalance200Response) HasBalanceBlocked() bool {
 	return false
 }
 
-// SetBalanceBlocked gets a reference to the given float32 and assigns it to the BalanceBlocked field.
-func (o *GetUserBalance200Response) SetBalanceBlocked(v float32) {
+// SetBalanceBlocked gets a reference to the given float64 and assigns it to the BalanceBlocked field.
+func (o *GetUserBalance200Response) SetBalanceBlocked(v float64) {
 	o.BalanceBlocked = &v
 }
 

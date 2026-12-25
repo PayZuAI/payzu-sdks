@@ -137,6 +137,7 @@ jobs:
         run: pipx run twine==7.0.0 upload --skip-existing package/*
 
       # A conta exige o segundo fator, e por isso não há chave: o RubyGems confia neste workflow.
+      # `owner` é a conta que fica dona do pacote. Sem ele, o RubyGems recusa a primeira versão.
       - uses: ruby/setup-ruby@v1
         if: matrix.registry == 'gem'
         with:
@@ -146,7 +147,7 @@ jobs:
         run: |
           identity=$(curl -sf -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
             "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=rubygems.org" | jq -r .value)
-          GEM_HOST_API_KEY=$(jq -n --arg jwt "$identity" '{$jwt}' | curl -sS --fail-with-body -H 'Content-Type: application/json' \
+          GEM_HOST_API_KEY=$(jq -n --arg jwt "$identity" --arg owner 252626 '{$jwt, $owner}' | curl -sS --fail-with-body -H 'Content-Type: application/json' \
             -d @- https://rubygems.org/api/v1/oidc/trusted_publisher/exchange_token | jq -r .rubygems_api_key)
           export GEM_HOST_API_KEY
           gem push package/package.gem

@@ -6492,7 +6492,7 @@
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 128,
-                "description": "PaymentToken efêmero de uso único emitido pelo tokenizador no navegador. Mutuamente exclusivo com card_token, saved_card_id, provider_card_token e card."
+                "description": "PaymentToken efêmero de uso único emitido pela tokenização na adquirente, no navegador. Mutuamente exclusivo com card_token, saved_card_id, provider_card_token e card."
               },
               "provider_card_token": {
                 "type": "string",
@@ -6531,7 +6531,7 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 128,
-            "description": "PaymentToken efêmero de uso único emitido pelo tokenizador no navegador. Mutuamente exclusivo com card_token, saved_card_id, provider_card_token e card."
+            "description": "PaymentToken efêmero de uso único emitido pela tokenização na adquirente, no navegador. Mutuamente exclusivo com card_token, saved_card_id, provider_card_token e card."
           },
           "provider_card_token": {
             "type": "string",
@@ -7186,7 +7186,7 @@
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 128,
-                "description": "PaymentToken efêmero de uso único emitido pelo tokenizador no navegador. Mutuamente exclusivo com card_token, saved_card_id, provider_card_token e card."
+                "description": "PaymentToken efêmero de uso único emitido pela tokenização na adquirente, no navegador. Mutuamente exclusivo com card_token, saved_card_id, provider_card_token e card."
               }
             },
             "description": "Cartão da assinatura.",
@@ -7237,7 +7237,7 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 128,
-            "description": "PaymentToken efêmero de uso único emitido pelo tokenizador no navegador. Mutuamente exclusivo com card_token, saved_card_id, provider_card_token e card."
+            "description": "PaymentToken efêmero de uso único emitido pela tokenização na adquirente, no navegador. Mutuamente exclusivo com card_token, saved_card_id, provider_card_token e card."
           }
         },
         "required": [
@@ -12688,7 +12688,7 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 128,
-            "description": "CardToken permanente emitido pelo tokenizador no navegador. Mutuamente exclusivo com card_token e card."
+            "description": "CardToken permanente, emitido pela tokenização na adquirente na sessão criada com tokenize=true. Mutuamente exclusivo com card_token e card."
           },
           "last_digits": {
             "type": "string",
@@ -12698,13 +12698,13 @@
           "bin": {
             "type": "string",
             "pattern": "^\\d{6}$",
-            "description": "6 primeiros dígitos (BIN) retornados pelo tokenizador no navegador."
+            "description": "6 primeiros dígitos (BIN) retornados pela tokenização na adquirente."
           },
           "brand": {
             "type": "string",
             "minLength": 1,
             "maxLength": 32,
-            "description": "Bandeira do cartão (ex.: Visa, Master, Elo) informada pelo tokenizador no navegador."
+            "description": "Bandeira do cartão (ex.: Visa, Master, Elo) informada pela tokenização na adquirente."
           },
           "expiration_month": {
             "type": "integer",
@@ -14664,7 +14664,7 @@
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 128,
-                "description": "PaymentToken efêmero de uso único emitido pelo tokenizador no navegador. Mutuamente exclusivo com card_token, saved_card_id, provider_card_token e card."
+                "description": "PaymentToken efêmero de uso único emitido pela tokenização na adquirente, no navegador. Mutuamente exclusivo com card_token, saved_card_id, provider_card_token e card."
               }
             },
             "description": "Dados do cartão usado na operação."
@@ -14761,7 +14761,7 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 128,
-            "description": "PaymentToken efêmero de uso único emitido pelo tokenizador no navegador. Mutuamente exclusivo com card_token, saved_card_id, provider_card_token e card."
+            "description": "PaymentToken efêmero de uso único emitido pela tokenização na adquirente, no navegador. Mutuamente exclusivo com card_token, saved_card_id, provider_card_token e card."
           }
         },
         "required": [
@@ -15051,7 +15051,7 @@
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 128,
-                "description": "PaymentToken efêmero de uso único emitido pelo tokenizador no navegador. Mutuamente exclusivo com card_token, saved_card_id, provider_card_token e card."
+                "description": "PaymentToken efêmero de uso único emitido pela tokenização na adquirente, no navegador. Mutuamente exclusivo com card_token, saved_card_id, provider_card_token e card."
               }
             },
             "description": "Dados do cartão na adesão pelo checkout (card_token, three_d_secure e fraud_analysis)."
@@ -15196,7 +15196,7 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 128,
-            "description": "PaymentToken efêmero de uso único emitido pelo tokenizador no navegador. Mutuamente exclusivo com card_token, saved_card_id, provider_card_token e card."
+            "description": "PaymentToken efêmero de uso único emitido pela tokenização na adquirente, no navegador. Mutuamente exclusivo com card_token, saved_card_id, provider_card_token e card."
           }
         },
         "required": [
@@ -15349,11 +15349,11 @@
                   },
                   "silent_order_post": {
                     "type": "object",
-                    "description": "Disponibilidade do tokenizador no navegador para a conta.",
+                    "description": "Disponibilidade da tokenização na adquirente para a conta.",
                     "properties": {
                       "enabled": {
                         "type": "boolean",
-                        "description": "Indica se a conta pode emitir sessões e cobrar pelo tokenizador no navegador."
+                        "description": "Indica se a conta pode emitir sessões e cobrar pela tokenização na adquirente."
                       }
                     },
                     "required": [
@@ -20526,7 +20526,7 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 128,
-            "description": "PaymentToken efêmero de uso único emitido pelo tokenizador no navegador. Mutuamente exclusivo com card_token, saved_card_id, provider_card_token e card."
+            "description": "PaymentToken efêmero de uso único emitido pela tokenização na adquirente, no navegador. Mutuamente exclusivo com card_token, saved_card_id, provider_card_token e card."
           }
         },
         "required": [
@@ -21724,7 +21724,7 @@
         "properties": {
           "tokenize": {
             "type": "boolean",
-            "description": "Quando verdadeiro, orienta o tokenizador no navegador a gerar CardToken reutilizável em vez de PaymentToken efêmero."
+            "description": "Quando verdadeiro, pede um CardToken reutilizável em vez de PaymentToken efêmero."
           }
         },
         "additionalProperties": false
@@ -22801,11 +22801,11 @@
                     }
                   },
                   "PZ039": {
-                    "summary": "Silent Order Post não habilitado (PZ039)",
+                    "summary": "Tokenização na adquirente não habilitada (PZ039)",
                     "value": {
                       "statusCode": 422,
                       "error": "Unprocessable Entity",
-                      "message": "Silent Order Post não está habilitado para esta conta.",
+                      "message": "Silent Order Post não está disponível para o provedor configurado nesta conta.",
                       "code": "PZ039"
                     }
                   }
@@ -25448,11 +25448,11 @@
                     }
                   },
                   "PZ039": {
-                    "summary": "Silent Order Post não habilitado (PZ039)",
+                    "summary": "Tokenização na adquirente não habilitada (PZ039)",
                     "value": {
                       "statusCode": 422,
                       "error": "Unprocessable Entity",
-                      "message": "Silent Order Post não está habilitado para esta conta.",
+                      "message": "Silent Order Post não está disponível para o provedor configurado nesta conta.",
                       "code": "PZ039"
                     }
                   }
@@ -27411,11 +27411,11 @@
                     }
                   },
                   "PZ039": {
-                    "summary": "Silent Order Post não habilitado (PZ039)",
+                    "summary": "Tokenização na adquirente não habilitada (PZ039)",
                     "value": {
                       "statusCode": 422,
                       "error": "Unprocessable Entity",
-                      "message": "Silent Order Post não está habilitado para esta conta.",
+                      "message": "Silent Order Post não está disponível para o provedor configurado nesta conta.",
                       "code": "PZ039"
                     }
                   }
@@ -32636,8 +32636,8 @@
                     "card_token": "UTYi5E0smwqD8P5U8pupcDtT1aIAbpgkc5HLQFGkb3I"
                   }
                 },
-                "Cartão salvo": {
-                  "summary": "Cartão salvo",
+                "Cartão salvo na adquirente": {
+                  "summary": "Cartão salvo na adquirente",
                   "value": {
                     "provider_card_token": "6e1bf77a-b28b-4660-b14f-455e2a1c95e9",
                     "last_digits": "1111",
@@ -40812,11 +40812,11 @@
                     }
                   },
                   "PZ039": {
-                    "summary": "Silent Order Post não habilitado (PZ039)",
+                    "summary": "Tokenização na adquirente não habilitada (PZ039)",
                     "value": {
                       "statusCode": 422,
                       "error": "Unprocessable Entity",
-                      "message": "Silent Order Post não está habilitado para esta conta.",
+                      "message": "Silent Order Post não está disponível para o provedor configurado nesta conta.",
                       "code": "PZ039"
                     }
                   }
@@ -45458,11 +45458,11 @@
                     }
                   },
                   "PZ039": {
-                    "summary": "Silent Order Post não habilitado (PZ039)",
+                    "summary": "Tokenização na adquirente não habilitada (PZ039)",
                     "value": {
                       "statusCode": 422,
                       "error": "Unprocessable Entity",
-                      "message": "Silent Order Post não está habilitado para esta conta.",
+                      "message": "Silent Order Post não está disponível para o provedor configurado nesta conta.",
                       "code": "PZ039"
                     }
                   }
@@ -53733,11 +53733,11 @@
                     }
                   },
                   "PZ039": {
-                    "summary": "Silent Order Post não habilitado (PZ039)",
+                    "summary": "Tokenização na adquirente não habilitada (PZ039)",
                     "value": {
                       "statusCode": 422,
                       "error": "Unprocessable Entity",
-                      "message": "Silent Order Post não está habilitado para esta conta.",
+                      "message": "Silent Order Post não está disponível para o provedor configurado nesta conta.",
                       "code": "PZ039"
                     }
                   }

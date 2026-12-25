@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0",
+  "version": "0.1.1",
   "title": "PayZu Gateway",
   "description": "faturas, assinaturas, planos, clientes, cartões, links de pagamento, contestações e webhooks",
   "docs": "https://docs.payzu.com.br",
@@ -106,16 +106,5 @@
   "omit": [
     "createSopSession",
     "SopSessionResponseSchema"
-  ],
-  "wording": {
-    "CardToken permanente emitido pelo Silent Order Post (Cartão Protegido) com EnableTokenize=true": "CardToken permanente emitido pelo tokenizador no navegador",
-    "CardToken permanente (Cartão Protegido) já salvo": "CardToken permanente já salvo",
-    "emitido pelo Silent Order Post no navegador": "emitido pelo tokenizador no navegador",
-    "retornados pelo BinQuery do Silent Order Post": "retornados pelo tokenizador no navegador",
-    "informada pelo Silent Order Post": "informada pelo tokenizador no navegador",
-    "Disponibilidade do Silent Order Post na conta": "Disponibilidade do tokenizador no navegador para a conta",
-    "emitir sessões e cobrar via Silent Order Post": "emitir sessões e cobrar pelo tokenizador no navegador",
-    "orienta o fluxo de Silent Order Post a gerar CardToken reutilizável (Cartão Protegido)": "orienta o tokenizador no navegador a gerar CardToken reutilizável",
-    "Cartão Protegido (SOP)": "Cartão salvo"
-  }
+  ]
 }

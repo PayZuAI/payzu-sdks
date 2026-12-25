@@ -24,3 +24,25 @@ func TestLargeAmountKeepsItsCents(t *testing.T) {
 		}
 	}
 }
+
+func TestBatchNoticeKeepsItsCents(t *testing.T) {
+	body := `{
+		"id": "batch", "clientReference": "batch", "status": "FINISHED", "itemCount": 4,
+		"amount": 150000.01,
+		"summary": {"PROCESSED": {"count": 4, "amount": 150000.01}},
+		"createdAt": "2026-12-25T14:31:44.095Z", "queuedAt": "2026-12-25T14:31:44.095Z",
+		"pendingAt": "2026-12-25T14:31:44.095Z", "finishedAt": "2026-12-25T14:31:44.095Z",
+		"updatedAt": "2026-12-25T14:31:44.095Z"
+	}`
+	var notice pix.WithdrawBatchFinishedEvent
+
+	if err := json.Unmarshal([]byte(body), &notice); err != nil {
+		t.Fatal(err)
+	}
+	if got := float64(notice.Amount); got != 150000.01 {
+		t.Errorf("amount = %v", got)
+	}
+	if got := float64(notice.Summary.Processed.Amount); got != 150000.01 {
+		t.Errorf("summary amount = %v", got)
+	}
+}

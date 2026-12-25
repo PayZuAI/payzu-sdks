@@ -10,10 +10,12 @@ enumNameMappings:
   REFUSED: REFUSED
 additionalProperties:
   enumUnknownDefaultCase: true
+  # Por padrão, a lista que o cliente não informou vai como [] e apaga a que estava salva.
+  containerDefaultToNull: true
   library: native
   groupId: br.com.payzu
   artifactId: payzu-pix
-  artifactVersion: 4.4.2
+  artifactVersion: 4.4.3
   artifactDescription: "SDK oficial Java da API PayZu Pix: depósitos, saques, transferências internas, infrações, relatórios e callbacks."
   artifactUrl: https://docs.payzu.com.br
   invokerPackage: br.com.payzu.pix

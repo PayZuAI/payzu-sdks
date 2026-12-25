@@ -43,6 +43,14 @@ final class RequestParametersTest extends TestCase
         }
     }
 
+    public function testBodyThatCannotBeEncodedIsAnInvalidArgument(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+
+        $report = new PostUserReportRequest(['date_from' => "\xB1\x31", 'date_to' => '2026-12-01T00:00:00-03:00']);
+        $this->sentRequest(static fn (ReportsApi $api) => $api->postUserReport($report));
+    }
+
     private function sentQuery(callable $call): array
     {
         return Query::parse($this->sentRequest($call)->getUri()->getQuery());

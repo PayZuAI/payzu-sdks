@@ -1,5 +1,16 @@
 # Changelog
 
+## 4.4.3
+
+### Correção
+
+- Java: a lista que você não informa deixa de ir como `[]`. Antes, `new WebhookUpdateRequest().active(true)` enviava também `"events":[]`, e o webhook ficava sem nenhum evento. Para esvaziar uma lista, informe `List.of()`.
+- Java: uma lista ou um mapa que a API não devolveu vem como `null`, e não mais vazio. Confira antes de percorrer.
+- Java: a defesa de uma infração chega com acentos e símbolos. Antes, `“`, `€` e outros viravam `?`. O envio sem arquivo deixa de dar `NullPointerException`.
+- Java: os exemplos da pasta `docs` compilam.
+- PHP: as chamadas com corpo deixam de gerar o aviso de função obsoleta com as versões novas do Guzzle.
+- Go: atualize com `go get github.com/PayZuAI/payzu-sdks/go/v4@v4.4.3`.
+
 ## 4.4.2
 
 ### Correção

@@ -10,6 +10,7 @@ const onboarding = {
   repository: 'payzu-onboarding',
   pypi: 'payzu-onboarding',
   gem: 'payzu-onboarding',
+  mavenGroup: 'br.com.payzu',
   maven: 'payzu-onboarding',
   composer: 'payzu/onboarding',
 };
@@ -31,7 +32,8 @@ const REGISTRIES = {
   gem: { language: 'ruby', has: (name, version) => exists(`https://rubygems.org/api/v2/rubygems/${name}/versions/${version}.json`) },
   maven: {
     language: 'java',
-    has: (name, version) => exists(`https://repo1.maven.org/maven2/br/com/payzu/${name}/${version}/${name}-${version}.pom`),
+    has: (name, version, { mavenGroup }) =>
+      exists(`https://repo1.maven.org/maven2/${mavenGroup.replaceAll('.', '/')}/${name}/${version}/${name}-${version}.pom`),
   },
   composer: {
     language: 'php',
@@ -53,7 +55,7 @@ const missingFrom = async (product, registry) => {
   const { language, has } = REGISTRIES[registry];
   const repository = `${product.repository}-${language}`;
   const tag = await latestTag(repository);
-  if (!tag || (await has(product[registry], tag))) return [];
+  if (!tag || (await has(product[registry], tag, product))) return [];
   return [{ registry, package: product[registry], repository, tag }];
 };
 

@@ -1,0 +1,155 @@
+{
+  "version": "0.1.0",
+  "title": "PayzuCell",
+  "description": "planos, linhas, eSIM, portabilidade, cobranças, faturas, carteira e webhooks",
+  "docs": "https://docs.payzucell.com.br",
+  "contract": "https://docs.payzucell.com.br/openapi/cell.json",
+  "npm": "payzucell",
+  "pypi": "payzucell",
+  "python": "payzucell",
+  "composer": "payzucell/payzucell",
+  "phpNamespace": "PayzuCell",
+  "module": "PayzuCell",
+  "gem": "payzucell",
+  "mavenGroup": "br.com.payzucell",
+  "maven": "payzucell",
+  "javaPackage": "br.com.payzucell",
+  "goPackage": "payzucell",
+  "repository": "payzucell",
+  "groups": {
+    "Conta": "Account",
+    "Planos": "Plans",
+    "Compras": "Activations",
+    "Linhas": "Lines",
+    "Cobranças": "Charges",
+    "Faturas": "Invoices",
+    "Carteira": "Wallet",
+    "Centros de custo": "CostCenters",
+    "Grupos de linhas": "LineGroups",
+    "Tarefas": "Tasks",
+    "Status do serviço": "Status"
+  },
+  "models": {
+    "GetMeResponse": "Account",
+    "ListPlansResponse": "PlanPage",
+    "GetPlanResponse": "Plan",
+    "ListAreaCodesResponse": "AreaCodePage",
+    "CreateActivationResponse": "Activation",
+    "GetActivationResponse": "Activation",
+    "GetLineResponse": "Line",
+    "UpdateLineResponse": "Line",
+    "ReplaceLineSimResponse": "Line",
+    "ListLinesResponse": "LinePage",
+    "SearchLinesResponse": "LinePage",
+    "GetLineBalanceResponse": "LineBalance",
+    "GetLineConsumptionResponse": "LineConsumption",
+    "GetLineBiometryResponse": "Biometry",
+    "GetLineEsimResponse": "LineEsim",
+    "RenewLineResponse": "Charge",
+    "ChangeLinePlanResponse": "Charge",
+    "BlockLineResponse": "LineOperation",
+    "CreateLineSecurityCodeResponse": "LineSecurityCode",
+    "GetLinePortabilityResponse": "LinePortability",
+    "ListChargesResponse": "ChargePage",
+    "GetChargeResponse": "Charge",
+    "ReissueChargeResponse": "Payment",
+    "ListInvoicesResponse": "InvoicePage",
+    "GetInvoiceResponse": "Invoice",
+    "ListInvoiceLinesResponse": "InvoiceLinePage",
+    "GetWalletResponse": "Wallet",
+    "ListWalletEntriesResponse": "WalletEntryPage",
+    "CreateWalletTopUpResponse": "WalletTopUp",
+    "ListCostCentersResponse": "CostCenterPage",
+    "GetCostCenterResponse": "CostCenter",
+    "UpdateLinesCostCenterResponse": "Task",
+    "GetTaskResponse": "Task",
+    "ListLineGroupsResponse": "LineGroupPage",
+    "GetLineGroupResponse": "LineGroup",
+    "ListTaskResultsResponse": "TaskResultPage",
+    "ListWebhooksResponse": "WebhookPage",
+    "GetWebhookResponse": "Webhook",
+    "CreateWebhookResponse": "Webhook",
+    "ListDeliveriesResponse": "WebhookDeliveryPage",
+    "GetDeliveryResponse": "WebhookDelivery",
+    "ListDeliveryAttemptsResponse": "WebhookDeliveryAttemptPage",
+    "GetAttemptResponse": "WebhookDeliveryAttempt",
+    "GetHealthzResponse": "ServiceStatus",
+    "CreateCostCenterResponse": "CostCenter",
+    "CreateLineGroupResponse": "LineGroup",
+    "ResendDeliveryResponse": "WebhookDeliveryAttempt",
+    "LineGroup": "LineGroupReference"
+  },
+  "keywords": [
+    "payzucell",
+    "telefonia",
+    "linhas",
+    "esim",
+    "brasil",
+    "sdk",
+    "api"
+  ],
+  "goNames": {
+    "has_secret": "SecretDefined"
+  },
+  "support": "https://docs.payzucell.com.br",
+  "organization": {
+    "name": "PayzuCell",
+    "url": "https://payzucell.com.br",
+    "email": "faleconosco@payzucell.com.br",
+    "legalName": "PAYZU CELL LTDA"
+  },
+  "guide": {
+    "production": "https://api.payzucell.com.br",
+    "tokenEnv": "PAYZUCELL_TOKEN",
+    "errorCode": "code",
+    "noSandbox": "O endereço é um só. A chave de teste não cobra nem ativa linha de verdade: nela, o Pix é simulado.",
+    "about": "the PayzuCell API: mobile lines, plans, SIMs and eSIMs, portability, charges, invoices, wallet and webhooks",
+    "rules": [
+      "**The key decides the environment.** `environment` is `test` or `live`. IDs belong to one environment: a plan or line of the test key does not exist for the live key.",
+      "**Amounts are text** in BRL with two decimals: `\"50.00\"`. Phone numbers carry 55 and the area code: `5511987654321`.",
+      "**Send one `external_id` per request**, up to 64 characters. When repeating the same request, send the same value and the same body: nothing is bought twice.",
+      "**Accepted is not done.** Actions on a line return `pending`. Read the line before saying that it is finished.",
+      "**Cancelling now is final.** Offer the end of the cycle first: it can be undone.",
+      "**Check the signature of every webhook** before trusting it, on the raw body: https://docs.payzucell.com.br/docs/cell/assinatura-dos-webhooks.md",
+      "**Lists have pages.** Send `next_cursor` as `cursor` until it is `null`."
+    ],
+    "errors": [
+      [
+        "PZC001",
+        "Fix the fields listed in `details`."
+      ],
+      [
+        "PZC004",
+        "This `external_id` was used with other data. For a new request, use a new one."
+      ],
+      [
+        "PZC005",
+        "Wait before calling again."
+      ],
+      [
+        "PZC010",
+        "The key is missing, wrong or revoked."
+      ],
+      [
+        "PZC200",
+        "The current state does not allow it. Read the line again."
+      ],
+      [
+        "PZC201",
+        "Another action is running on this line. Wait for it to finish."
+      ],
+      [
+        "PZC305",
+        "Not enough balance. Use Pix or a top-up."
+      ],
+      [
+        "PZC901",
+        "The carrier did not answer. Read the state before repeating."
+      ]
+    ],
+    "read": [
+      "Documentation: https://docs.payzucell.com.br/docs/cell/sobre"
+    ],
+    "amounts": "Valores são textos em reais, com duas casas: `\"50.00\"`."
+  }
+}

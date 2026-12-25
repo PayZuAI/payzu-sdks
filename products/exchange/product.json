@@ -11,6 +11,7 @@
   "phpNamespace": "PayZu\\Exchange",
   "module": "PayZuExchange",
   "gem": "payzu-exchange",
+  "mavenGroup": "br.com.payzu",
   "maven": "payzu-exchange",
   "javaPackage": "br.com.payzu.exchange",
   "goPackage": "payzuexchange",

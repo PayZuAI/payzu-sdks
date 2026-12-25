@@ -270,7 +270,7 @@ end
 api_instance = PayZuPix::ReportsApi.new
 opts = {
   status: 'PENDING', # String | Status do depósito, vários separados por vírgula.  `PENDING` `APPROVED` `REJECTED` `EXPIRED` `COMPLETED`
-  document: '12345678901', # String | CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato.
+  document: '12345678909', # String | CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato.
   name: 'John Doe', # String | Nome do pagador ou recebedor.
   end_to_end_id: 'E00000000202508172159kZ8dQ2mNb1x', # String | ID end-to-end do Pix.
   amount_min: 10.9, # Float | Valor mínimo.
@@ -651,7 +651,7 @@ opts = {
   type: 'DEPOSIT', # String | Tipo da transação. Aceita CSV: DEPOSIT,WITHDRAW,COMMISSION,LIQUIDATION,ADJUSTMENT.
   method: 'PIX', # String | Trilho da transação, vários separados por vírgula.  `PIX` `INTERNAL_TRANSFER` `BANK_SLIP` `TED`
   amount: 15000, # Float | Filtro por valor. Mínimo 0.01.
-  document: '12345678901', # String | CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato.
+  document: '12345678909', # String | CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato.
   name: 'Alice', # String | Filtro por nome.
   end_to_end_id: 'E00000000202508172159kZ8dQ2mNb1x', # String | ID end-to-end do Pix.
   sort_by: 'createdAt', # String | Campo pelo qual ordenar

@@ -44,7 +44,7 @@ func main() {
 	amountMax := float64(500) // float64 | Valor máximo. (optional)
 	analysisResult := "AGREED" // string | AnalysisResult separados por vírgula: AGREED, DISAGREED. (optional)
 	reportedBy := "DEBITED_PARTICIPANT" // string | Quem abriu a infração, vários separados por vírgula.  `DEBITED_PARTICIPANT` `CREDITED_PARTICIPANT` (optional)
-	participantDocument := "12345678901" // string | CPF ou CNPJ do participante. (optional)
+	participantDocument := "12345678909" // string | CPF ou CNPJ do participante. (optional)
 	participantName := "John Doe" // string | Nome do participante. (optional)
 	sortBy := "sortBy_example" // string | Campo de ordenação. (optional) (default to "createdAt")
 	sortDirection := "sortDirection_example" // string | Direção da ordenação. (optional) (default to "desc")

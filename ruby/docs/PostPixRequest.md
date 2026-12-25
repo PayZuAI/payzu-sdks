@@ -23,7 +23,7 @@ instance = PayZuPix::PostPixRequest.new(
   callback_url: https://seu-sistema.example.com/webhooks/pix,
   generated_name: John Doe,
   generated_email: john.doe@example.com,
-  generated_document: 12345678901,
+  generated_document: 12345678909,
   expires_in: 600,
   client_reference: order_12345,
   virtual_account: loja-centro-01

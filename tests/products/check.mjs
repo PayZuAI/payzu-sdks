@@ -161,6 +161,8 @@ const respond = (request, response) => {
   request.on('data', (data) => (body += data));
   request.on('end', () => {
     if (operation?.requestBody && !body.startsWith('{"')) problemsOfRequest.push('o corpo não foi enviado');
+    // Em algumas APIs, o corpo que termina em quebra de linha é recusado.
+    if (body !== body.trimEnd()) problemsOfRequest.push('o corpo termina em espaço ou quebra de linha');
     response.end(JSON.stringify(samples[model]?.full ?? {}));
   });
 };

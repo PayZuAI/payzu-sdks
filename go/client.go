@@ -540,7 +540,12 @@ func setBody(body interface{}, contentType string) (bodyBuf *bytes.Buffer, err e
 	} else if s, ok := body.(*string); ok {
 		_, err = bodyBuf.WriteString(*s)
 	} else if JsonCheck.MatchString(contentType) {
-		err = json.NewEncoder(bodyBuf).Encode(body)
+		// json.Encoder ends the body with a line break, which some of the APIs refuse.
+		var bs []byte
+		bs, err = json.Marshal(body)
+		if err == nil {
+			bodyBuf.Write(bs)
+		}
 	} else if XmlCheck.MatchString(contentType) {
 		var bs []byte
 		bs, err = xml.Marshal(body)

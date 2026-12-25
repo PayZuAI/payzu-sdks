@@ -113,7 +113,7 @@
                       "qrCodeBase64": "iVBORw0KGgoAAAANSUhEUgAAAZAAAAGQCAYAAAC...",
                       "qrCodeUrl": "https://pix.payzu.com.br/v1/pix/qr-code/PAYZU20260811R4TZ8WD1NC000000",
                       "generatedName": "John Doe",
-                      "generatedDocument": "12345678901",
+                      "generatedDocument": "12345678909",
                       "generatedEmail": "john.doe@example.com",
                       "serviceFeeCharged": 0.075,
                       "payerName": null,
@@ -387,19 +387,19 @@
             "id": "curl",
             "lang": "bash",
             "label": "cURL",
-            "source": "curl --request POST \\\n  --url 'https://api.pix.sandbox.payzu.dev/v1/pix' \\\n  --header \"Authorization: Bearer $PAYZU_TEST_TOKEN\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n  \"amount\": 10.9,\n  \"callbackUrl\": \"https://seu-sistema.example.com/webhooks/pix\",\n  \"generatedName\": \"John Doe\",\n  \"generatedEmail\": \"john.doe@example.com\",\n  \"generatedDocument\": \"12345678901\",\n  \"expiresIn\": 600,\n  \"clientReference\": \"order_12345\",\n  \"virtualAccount\": \"loja-centro-01\"\n}'"
+            "source": "curl --request POST \\\n  --url 'https://api.pix.sandbox.payzu.dev/v1/pix' \\\n  --header \"Authorization: Bearer $PAYZU_TEST_TOKEN\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n  \"amount\": 10.9,\n  \"callbackUrl\": \"https://seu-sistema.example.com/webhooks/pix\",\n  \"generatedName\": \"John Doe\",\n  \"generatedEmail\": \"john.doe@example.com\",\n  \"generatedDocument\": \"12345678909\",\n  \"expiresIn\": 600,\n  \"clientReference\": \"order_12345\",\n  \"virtualAccount\": \"loja-centro-01\"\n}'"
           },
           {
             "id": "js",
             "lang": "js",
             "label": "Node.js",
-            "source": "const url = 'https://api.pix.sandbox.payzu.dev/v1/pix';\n\nconst response = await fetch(url, {\n  method: 'POST',\n  headers: {\n    Authorization: `Bearer ${process.env.PAYZU_TEST_TOKEN}`,\n    'Content-Type': 'application/json',\n  },\n  body: JSON.stringify({\n    amount: 10.9,\n    callbackUrl: 'https://seu-sistema.example.com/webhooks/pix',\n    generatedName: 'John Doe',\n    generatedEmail: 'john.doe@example.com',\n    generatedDocument: '12345678901',\n    expiresIn: 600,\n    clientReference: 'order_12345',\n    virtualAccount: 'loja-centro-01'\n  }),\n});\n\nconst data = await response.json();\nconsole.log(data);"
+            "source": "const url = 'https://api.pix.sandbox.payzu.dev/v1/pix';\n\nconst response = await fetch(url, {\n  method: 'POST',\n  headers: {\n    Authorization: `Bearer ${process.env.PAYZU_TEST_TOKEN}`,\n    'Content-Type': 'application/json',\n  },\n  body: JSON.stringify({\n    amount: 10.9,\n    callbackUrl: 'https://seu-sistema.example.com/webhooks/pix',\n    generatedName: 'John Doe',\n    generatedEmail: 'john.doe@example.com',\n    generatedDocument: '12345678909',\n    expiresIn: 600,\n    clientReference: 'order_12345',\n    virtualAccount: 'loja-centro-01'\n  }),\n});\n\nconst data = await response.json();\nconsole.log(data);"
           },
           {
             "id": "python",
             "lang": "python",
             "label": "Python",
-            "source": "import os\nimport requests\n\nresponse = requests.post(\n    'https://api.pix.sandbox.payzu.dev/v1/pix',\n    headers={\n        'Authorization': f'Bearer {os.environ[\"PAYZU_TEST_TOKEN\"]}',\n        'Content-Type': 'application/json',\n    },\n    json={\n        'amount': 10.9,\n        'callbackUrl': 'https://seu-sistema.example.com/webhooks/pix',\n        'generatedName': 'John Doe',\n        'generatedEmail': 'john.doe@example.com',\n        'generatedDocument': '12345678901',\n        'expiresIn': 600,\n        'clientReference': 'order_12345',\n        'virtualAccount': 'loja-centro-01'\n    },\n)\n\nprint(response.json())"
+            "source": "import os\nimport requests\n\nresponse = requests.post(\n    'https://api.pix.sandbox.payzu.dev/v1/pix',\n    headers={\n        'Authorization': f'Bearer {os.environ[\"PAYZU_TEST_TOKEN\"]}',\n        'Content-Type': 'application/json',\n    },\n    json={\n        'amount': 10.9,\n        'callbackUrl': 'https://seu-sistema.example.com/webhooks/pix',\n        'generatedName': 'John Doe',\n        'generatedEmail': 'john.doe@example.com',\n        'generatedDocument': '12345678909',\n        'expiresIn': 600,\n        'clientReference': 'order_12345',\n        'virtualAccount': 'loja-centro-01'\n    },\n)\n\nprint(response.json())"
           }
         ]
       },
@@ -479,7 +479,7 @@
                       "qrCodeBase64": "iVBORw0KGgoAAAANSUhEUgAAAZAAAAGQCAYAAAC...",
                       "qrCodeUrl": "https://pix.payzu.com.br/v1/pix/qr-code/PAYZU20260811R4TZ8WD1NC000000",
                       "generatedName": "John Doe",
-                      "generatedDocument": "12345678901",
+                      "generatedDocument": "12345678909",
                       "generatedEmail": "john.doe@example.com",
                       "serviceFeeCharged": 0.075,
                       "payerName": null,
@@ -519,16 +519,16 @@
                       "qrCodeBase64": null,
                       "qrCodeUrl": null,
                       "generatedName": "John Doe",
-                      "generatedDocument": "12345678901",
+                      "generatedDocument": "12345678909",
                       "generatedEmail": "john.doe@example.com",
                       "serviceFeeCharged": 0.075,
                       "payerName": "John Doe",
-                      "payerDocument": "12345678901",
+                      "payerDocument": "12345678909",
                       "payerInstitutionIspb": "12345678",
                       "payerInstitutionName": "Banco X",
                       "payerAccountNumber": null,
                       "receiverName": "PayZu Pagamentos Ltda",
-                      "receiverDocument": "12.345.678/0001-00",
+                      "receiverDocument": "12.345.678/0001-95",
                       "receiverInstitutionIspb": "23066240",
                       "receiverInstitutionName": "PAYZU IP LTDA.",
                       "receiverAccountNumber": "000000",
@@ -749,7 +749,7 @@
                   "pf": {
                     "summary": "Pessoa Física (PF)",
                     "value": {
-                      "pixKey": "12345678901",
+                      "pixKey": "12345678909",
                       "document": "***.456.789-**",
                       "name": "João da Silva",
                       "branch": "****",
@@ -1071,7 +1071,7 @@
                     "value": {
                       "qrCodeType": "DYNAMIC",
                       "name": "LOJA EXEMPLO LTDA",
-                      "document": "12345678000199",
+                      "document": "12345678000195",
                       "amount": 10,
                       "originalAmount": 10,
                       "txid": "c5886b83f0254d0dbfc3900f72d5a8d1",
@@ -1687,14 +1687,14 @@
                       "generatedEmail": null,
                       "serviceFeeCharged": 1,
                       "payerName": "PayZu Pagamentos Ltda",
-                      "payerDocument": "12.345.678/0001-00",
+                      "payerDocument": "12.345.678/0001-95",
                       "payerInstitutionIspb": "23066240",
                       "payerInstitutionName": "PAYZU IP LTDA.",
                       "payerAccountNumber": "000000",
                       "withdrawPixKey": "teste@teste.com",
                       "withdrawPixType": "email",
                       "receiverName": "Maria Santos",
-                      "receiverDocument": "12345678901",
+                      "receiverDocument": "12345678909",
                       "receiverInstitutionIspb": "87654321",
                       "receiverInstitutionName": "Banco Y",
                       "receiverAccountNumber": null,
@@ -2171,14 +2171,14 @@
                       "generatedEmail": null,
                       "serviceFeeCharged": 1,
                       "payerName": "PayZu Pagamentos Ltda",
-                      "payerDocument": "12.345.678/0001-00",
+                      "payerDocument": "12.345.678/0001-95",
                       "payerInstitutionIspb": "23066240",
                       "payerInstitutionName": "PAYZU IP LTDA.",
                       "payerAccountNumber": "000000",
                       "withdrawPixKey": "teste@teste.com",
                       "withdrawPixType": "email",
                       "receiverName": "Maria Santos",
-                      "receiverDocument": "12345678901",
+                      "receiverDocument": "12345678909",
                       "receiverInstitutionIspb": "87654321",
                       "receiverInstitutionName": "Banco Y",
                       "receiverAccountNumber": null,
@@ -2394,7 +2394,7 @@
                       "payerInstitutionIspb": null,
                       "payerInstitutionName": null,
                       "payerAccountNumber": "000000",
-                      "withdrawPixKey": "88888888888",
+                      "withdrawPixKey": "98765432100",
                       "withdrawPixType": "cpf",
                       "receiverName": null,
                       "receiverDocument": null,
@@ -3593,7 +3593,7 @@
               "type": "string",
               "pattern": "^(\\d{11,14}|[0-9A-Z]{12}\\d{2})$"
             },
-            "example": "12345678901"
+            "example": "12345678909"
           },
           {
             "in": "query",
@@ -3762,7 +3762,7 @@
                           "generatedName": null,
                           "generatedEmail": null,
                           "endToEndId": null,
-                          "withdrawPixKey": "88888888888",
+                          "withdrawPixKey": "98765432100",
                           "withdrawPixType": "cpf",
                           "paidAt": null,
                           "createdAt": "2025-11-06T19:08:55.848Z",
@@ -4464,7 +4464,7 @@
             "schema": {
               "type": "string"
             },
-            "example": "12345678901",
+            "example": "12345678909",
             "description": "CPF ou CNPJ do participante."
           },
           {
@@ -4641,9 +4641,9 @@
                             "id": "transaction_id",
                             "amount": 100.5,
                             "payerName": "João Silva",
-                            "payerDocument": "12345678901",
+                            "payerDocument": "12345678909",
                             "receiverName": "Maria Santos",
-                            "receiverDocument": "12345678901",
+                            "receiverDocument": "12345678909",
                             "endToEndId": "E123456782024011510300012a4b6c8d"
                           },
                           "defenseHistory": []
@@ -4821,9 +4821,9 @@
                         "id": "transaction_id",
                         "amount": 100.5,
                         "payerName": "João Silva",
-                        "payerDocument": "12345678901",
+                        "payerDocument": "12345678909",
                         "receiverName": "Maria Santos",
-                        "receiverDocument": "12345678901",
+                        "receiverDocument": "12345678909",
                         "endToEndId": "E123456782024011510300012a4b6c8d"
                       },
                       "defenseHistory": []
@@ -5540,14 +5540,14 @@
                       "generatedEmail": null,
                       "serviceFeeCharged": 0,
                       "payerName": "Joao Silva",
-                      "payerDocument": "12345678901",
+                      "payerDocument": "12345678909",
                       "payerInstitutionIspb": "23066240",
                       "payerInstitutionName": "PAYZU IP LTDA.",
                       "payerAccountNumber": "000000",
                       "withdrawPixKey": null,
                       "withdrawPixType": null,
                       "receiverName": "Maria Santos",
-                      "receiverDocument": "98765432109",
+                      "receiverDocument": "98765432100",
                       "receiverInstitutionIspb": "23066240",
                       "receiverInstitutionName": "PAYZU IP LTDA.",
                       "receiverAccountNumber": "987654",
@@ -6003,14 +6003,14 @@
                       "generatedEmail": null,
                       "serviceFeeCharged": 0,
                       "payerName": "Joao Silva",
-                      "payerDocument": "12345678901",
+                      "payerDocument": "12345678909",
                       "payerInstitutionIspb": "23066240",
                       "payerInstitutionName": "PAYZU IP LTDA.",
                       "payerAccountNumber": "000000",
                       "withdrawPixKey": null,
                       "withdrawPixType": null,
                       "receiverName": "Maria Santos",
-                      "receiverDocument": "98765432109",
+                      "receiverDocument": "98765432100",
                       "receiverInstitutionIspb": "23066240",
                       "receiverInstitutionName": "PAYZU IP LTDA.",
                       "receiverAccountNumber": "987654",
@@ -7946,10 +7946,10 @@
                       "qrCodeBase64": null,
                       "qrCodeUrl": null,
                       "generatedName": "Fulano de Tal",
-                      "generatedDocument": "12345678901",
+                      "generatedDocument": "12345678909",
                       "generatedEmail": null,
                       "payerName": "Fulano de Tal",
-                      "payerDocument": "12345678901",
+                      "payerDocument": "12345678909",
                       "payerInstitutionIspb": "12345678",
                       "payerInstitutionName": "Banco X",
                       "payerAccountNumber": null,
@@ -10999,7 +10999,7 @@
               "type": "string",
               "pattern": "^(\\d{11,14}|[0-9A-Z]{12}\\d{2})$"
             },
-            "example": "12345678901",
+            "example": "12345678909",
             "description": "CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato."
           },
           {
@@ -11109,7 +11109,7 @@
                           "id": "dp_1",
                           "status": "PENDING",
                           "amount": 250.5,
-                          "payerDocument": "12345678901",
+                          "payerDocument": "12345678909",
                           "payerName": "Fulano",
                           "payerAccountNumber": null,
                           "payerInstitutionIspb": "12345678",
@@ -12017,7 +12017,7 @@
                           "cnpj": {
                             "type": "string",
                             "pattern": "^(\\d{11}|[0-9A-Z]{12}\\d{2})$",
-                            "example": "12345678000199"
+                            "example": "12345678000195"
                           },
                           "description": {
                             "type": [
@@ -12061,7 +12061,7 @@
                   "data": [
                     {
                       "id": "cmf0w1t3l0001qk08cnpj0001",
-                      "cnpj": "12345678000199",
+                      "cnpj": "12345678000195",
                       "description": "Empresa Distribuidora",
                       "active": true,
                       "createdAt": "2026-08-08T10:00:00.000Z"
@@ -14395,7 +14395,7 @@
           "generatedDocument": {
             "type": "string",
             "description": "CPF (11 dígitos) ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas) do pagador, sem pontuação e com dígitos verificadores válidos. Obrigatório a partir do valor definido na conta (PZD602).",
-            "example": "12345678901",
+            "example": "12345678909",
             "pattern": "^(\\d{11}|[0-9A-Z]{12}\\d{2})$"
           },
           "expiresIn": {

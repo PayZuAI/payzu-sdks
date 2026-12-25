@@ -270,7 +270,7 @@ import (
 
 func main() {
 	status := "PENDING" // string | Status do depósito, vários separados por vírgula.  `PENDING` `APPROVED` `REJECTED` `EXPIRED` `COMPLETED` (optional)
-	document := "12345678901" // string | CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato. (optional)
+	document := "12345678909" // string | CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato. (optional)
 	name := "John Doe" // string | Nome do pagador ou recebedor. (optional)
 	endToEndId := "E00000000202508172159kZ8dQ2mNb1x" // string | ID end-to-end do Pix. (optional)
 	amountMin := float64(10.9) // float64 | Valor mínimo. (optional)
@@ -646,7 +646,7 @@ func main() {
 	type_ := "DEPOSIT" // string | Tipo da transação. Aceita CSV: DEPOSIT,WITHDRAW,COMMISSION,LIQUIDATION,ADJUSTMENT. (optional)
 	method := "PIX" // string | Trilho da transação, vários separados por vírgula.  `PIX` `INTERNAL_TRANSFER` `BANK_SLIP` `TED` (optional)
 	amount := float64(15000) // float64 | Filtro por valor. Mínimo 0.01. (optional)
-	document := "12345678901" // string | CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato. (optional)
+	document := "12345678909" // string | CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato. (optional)
 	name := "Alice" // string | Filtro por nome. (optional)
 	endToEndId := "E00000000202508172159kZ8dQ2mNb1x" // string | ID end-to-end do Pix. (optional)
 	sortBy := "sortBy_example" // string | Campo pelo qual ordenar (optional) (default to "createdAt")

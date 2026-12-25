@@ -42,7 +42,7 @@ opts = {
   amount_max: 500, # Float | Valor máximo.
   analysis_result: 'AGREED', # String | AnalysisResult separados por vírgula: AGREED, DISAGREED.
   reported_by: 'DEBITED_PARTICIPANT', # String | Quem abriu a infração, vários separados por vírgula.  `DEBITED_PARTICIPANT` `CREDITED_PARTICIPANT`
-  participant_document: '12345678901', # String | CPF ou CNPJ do participante.
+  participant_document: '12345678909', # String | CPF ou CNPJ do participante.
   participant_name: 'John Doe', # String | Nome do participante.
   sort_by: 'createdAt', # String | Campo de ordenação.
   sort_direction: 'asc', # String | Direção da ordenação.

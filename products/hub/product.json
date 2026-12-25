@@ -11,6 +11,7 @@
   "phpNamespace": "PayZu\\Hub",
   "module": "PayZuHub",
   "gem": "payzu-hub",
+  "mavenGroup": "br.com.payzu",
   "maven": "payzu-hub",
   "javaPackage": "br.com.payzu.hub",
   "goPackage": "payzuhub",

@@ -11,6 +11,7 @@
   "phpNamespace": "PayZu\\Gateway",
   "module": "PayZuGateway",
   "gem": "payzu-gateway",
+  "mavenGroup": "br.com.payzu",
   "maven": "payzu-gateway",
   "javaPackage": "br.com.payzu.gateway",
   "goPackage": "payzugateway",

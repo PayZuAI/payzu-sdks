@@ -51,7 +51,7 @@ const languages = {
     generatorName: 'java',
     additionalProperties: {
       // Sem containerDefaultToNull, a lista que o cliente não informou vai como [] e apaga a que estava salva.
-      enumUnknownDefaultCase: true, containerDefaultToNull: true, useSingleRequestParameter: true, library: 'native', groupId: 'br.com.payzu', artifactId: product.maven, artifactVersion: version,
+      enumUnknownDefaultCase: true, containerDefaultToNull: true, useSingleRequestParameter: true, library: 'native', groupId: product.mavenGroup, artifactId: product.maven, artifactVersion: version,
       artifactDescription: summary('Java'), artifactUrl: docs, invokerPackage: product.javaPackage, apiPackage: `${product.javaPackage}.api`,
       modelPackage: `${product.javaPackage}.model`, licenseName: 'MIT', licenseUrl: 'https://opensource.org/licenses/MIT', developerName: organization.name,
       developerEmail: organization.email, developerOrganization: organization.name, developerOrganizationUrl: organization.url,

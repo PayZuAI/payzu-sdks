@@ -70,10 +70,10 @@ end`,
     example: 'Example.java',
     requires: 'Java 11 ou superior',
     requiresEn: 'Java 11 or later',
-    install: ({ maven, version }) => [
+    install: ({ mavenGroup, maven, version }) => [
       'xml',
       `<dependency>
-  <groupId>br.com.payzu</groupId>
+  <groupId>${mavenGroup}</groupId>
   <artifactId>${maven}</artifactId>
   <version>${version}</version>
 </dependency>`,

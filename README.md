@@ -1,6 +1,6 @@
 # PayZu SDKs
 
-SDKs oficiais das APIs PayZu, gerados dos contratos publicados em [docs.payzu.com.br](https://docs.payzu.com.br).
+SDKs oficiais das APIs PayZu e PayzuCell, gerados dos contratos publicados em [docs.payzu.com.br](https://docs.payzu.com.br) e [docs.payzucell.com.br](https://docs.payzucell.com.br).
 
 IA: leia o [AGENTS.md](AGENTS.md).
 
@@ -26,6 +26,17 @@ IA: leia o [AGENTS.md](AGENTS.md).
 | Java      | `br.com.payzu:payzu-gateway` | `br.com.payzu:payzu-exchange` | `br.com.payzu:payzu-hub` |
 | Go        | `go get github.com/payzu/payzu-gateway-go` | `go get github.com/payzu/payzu-exchange-go` | `go get github.com/payzu/payzu-hub-go` |
 
+## PayzuCell
+
+| Linguagem | Instalação |
+| --------- | ---------- |
+| Node.js   | `npm install payzucell` |
+| Python    | `pip install payzucell` |
+| PHP       | `composer require payzucell/payzucell` |
+| Ruby      | `gem install payzucell` |
+| Java      | `br.com.payzucell:payzucell` |
+| Go        | `go get github.com/payzu/payzucell-go` |
+
 ## Uso rápido do Pix (Node.js)
 
 ```ts
@@ -48,7 +59,7 @@ O SDK Node.js tem duas camadas: uma facade escrita à mão (`nodejs/src`), que �
 
 Os SDKs aceitam valor de enum que ainda não está no spec sem falhar a leitura da resposta, para que um valor novo na API não quebre a integração.
 
-Gateway, Câmbio e Conta Hub ficam em `products/`. Cada pasta tem o contrato (`openapi.json`), os nomes dos pacotes (`product.json`) e o exemplo do guia em cada linguagem. O código gerado não é versionado aqui:
+Gateway, Câmbio, Conta Hub e PayzuCell (`cell`) ficam em `products/`. Cada pasta tem o contrato (`openapi.json`), os nomes dos pacotes (`product.json`) e o exemplo do guia em cada linguagem. O código gerado não é versionado aqui:
 
 ```sh
 node scripts/products/generate.mjs products/gateway nodejs   # escreve em products/gateway/build/nodejs
@@ -65,7 +76,7 @@ Todo dia, o workflow `generate.yml` baixa os contratos publicados, gera de novo 
 
 Uma release `X.Y.Z` no GitHub publica Node, Python, Ruby e Java na mesma versão (`publish.yml`). O PHP sai pelo repositório espelho [PayZuAI/payzu-php](https://github.com/PayZuAI/payzu-php), que o Packagist lê: o workflow de lá copia a pasta `php/` de cada release daqui e cria a mesma tag. O Go usa a tag `go/vX.Y.Z`, que o mesmo `publish.yml` cria; a cada versão maior, o caminho do módulo muda (`/go/v2`, `/go/v3`, `/go/v4`).
 
-### Gateway, Câmbio e Conta Hub
+### Gateway, Câmbio, Conta Hub e PayzuCell
 
 Troque `version` em `products/<produto>/product.json` e escreva as notas no `CHANGELOG.md` da pasta. Quando o PR entra na `main`:
 

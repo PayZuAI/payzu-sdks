@@ -29587,6 +29587,27 @@
               }
             }
           },
+          "422": {
+            "description": "Operação recusada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "PZ521": {
+                    "summary": "PZ521",
+                    "value": {
+                      "statusCode": 422,
+                      "error": "Unprocessable Entity",
+                      "message": "Esta assinatura no cartão não pode ser reativada. Crie uma nova assinatura.",
+                      "code": "PZ521"
+                    }
+                  }
+                }
+              }
+            }
+          },
           "500": {
             "description": "Erro interno",
             "content": {

@@ -501,6 +501,17 @@ paths:
                     message: Depósito não permitido para esta conta.
                     statusCode: 422
                     requestId: cmbz0f8qk0001js04hp3e2n0f
+                PZD204:
+                  summary: Limite de saldo disponível da conta atingido. Novos depósitos
+                    voltam quando e...
+                  value:
+                    status: ERROR
+                    error: Unprocessable Entity
+                    errorCode: PZD204
+                    message: "Limite de saldo disponível da conta atingido. Novos\
+                      \ depósitos voltam quando ele baixar para R$ 90.000,00."
+                    statusCode: 422
+                    requestId: cmbz0f8qk0001js04hp3e2n0f
               schema:
                 $ref: "#/components/schemas/ApiError"
           description: Operação recusada
@@ -1957,6 +1968,15 @@ paths:
                     error: Unprocessable Entity
                     errorCode: PZS206
                     message: Limite diário não configurado para esta conta.
+                    statusCode: 422
+                    requestId: cmbz0f8qk0001js04hp3e2n0f
+                PZS208:
+                  summary: Saldo insuficiente para este saque.
+                  value:
+                    status: ERROR
+                    error: Unprocessable Entity
+                    errorCode: PZS208
+                    message: Saldo insuficiente para este saque.
                     statusCode: 422
                     requestId: cmbz0f8qk0001js04hp3e2n0f
                 PZS209:
@@ -7261,6 +7281,28 @@ paths:
                     errorCode: PZC223
                     message: Transação de liquidação de cartão não pode ser reembolsada
                       nem alterada.
+                    statusCode: 422
+                    requestId: cmbz0f8qk0001js04hp3e2n0f
+                PZC226:
+                  summary: Apenas transações concluídas ou aguardando estorno podem
+                    ser reembolsadas.
+                  value:
+                    status: ERROR
+                    error: Unprocessable Entity
+                    errorCode: PZC226
+                    message: Apenas transações concluídas ou aguardando estorno podem
+                      ser reembolsadas.
+                    statusCode: 422
+                    requestId: cmbz0f8qk0001js04hp3e2n0f
+                PZG422:
+                  summary: Estorno de saque não é permitido. Saque malsucedido é revertido
+                    automaticamente.
+                  value:
+                    status: ERROR
+                    error: Unprocessable Entity
+                    errorCode: PZG422
+                    message: Estorno de saque não é permitido. Saque malsucedido é
+                      revertido automaticamente.
                     statusCode: 422
                     requestId: cmbz0f8qk0001js04hp3e2n0f
               schema:
